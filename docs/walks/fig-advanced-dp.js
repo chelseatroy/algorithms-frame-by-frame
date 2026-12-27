@@ -90,7 +90,7 @@
   function tableSteps(knuth) {
     const w = SMALL.map((t) => t[1]), log = [], res = alphabetical(w, knuth, log), n = w.length;
     const steps = [{
-      title: knuth ? 'Only between the neighbours’ splits' : 'Try every split',
+      title: knuth ? 'Only between the neighbors’ splits' : 'Try every split',
       body: knuth
         ? '<p>The same table, filled in the same order. But now, for the letters i to j, only the splits from the best split for i to j − 1 up to the best split for i + 1 to j are tried: the two cells beside it, to the left and below.</p>'
         : `<p>Cell (i, j) will hold the cheapest alphabetical code for the letters from i to j, and the best place to split them: the green number. One letter alone costs 0. Fill in pairs, then threes, and so on, up to all ${n}. Each cell tries every split.</p>`,
@@ -109,7 +109,7 @@
 
   Walk.define('alpha-table', () => ({
     mount(host, mount) {
-      const MODES = { all: 'Try every split (Gilbert and Moore)', knuth: 'Only between neighbours’ splits (Knuth)' };
+      const MODES = { all: 'Try every split (Gilbert and Moore)', knuth: 'Only between neighbors’ splits (Knuth)' };
       const build = (mode) => {
         const w = mount(host, {
           title: 'The best split for every run of letters', w: 560, h: 360, steps: tableSteps(mode === 'knuth'),
@@ -123,8 +123,8 @@
             for (let i = 0; i < n; i++) {
               for (let j = i; j < n; j++) {
                 const e = done.get(`${i},${j}`), isCur = cur && cur.i === i && cur.j === j;
-                const neighbour = cur && ((i === cur.i && j === cur.j - 1) || (i === cur.i + 1 && j === cur.j));
-                const cls = isCur ? 'st-cur' : neighbour ? 'st-front' : e || i === j ? 'st-done' : '';
+                const neighbor = cur && ((i === cur.i && j === cur.j - 1) || (i === cur.i + 1 && j === cur.j));
+                const cls = isCur ? 'st-cur' : neighbor ? 'st-front' : e || i === j ? 'st-done' : '';
                 S.put(`t${i}_${j}`, 'g', { cls: `v-cell ${cls}`, pos: [X0 + j * C, Y0 + i * 40], fadeIn: false }, 'nodes');
                 S.put(`t${i}_${j}:r`, 'rect', { parent: `t${i}_${j}`, width: C - 4, height: 36, rx: 4 });
                 S.put(`t${i}_${j}:t`, 'text', { parent: `t${i}_${j}`, x: (C - 4) / 2, y: 15, 'text-anchor': 'middle', text: i === j ? '0' : e ? e.c.toFixed(3) : '', cls: 'mono' });
@@ -160,17 +160,17 @@
         d.text(S, 'xl', X0 + 13 * C, Y0 + 28 * C + 6, 'last letter of the run →', { cls: 'v-axis', anchor: 'middle' });
         d.text(S, 'yl', 4, 16, 'first letter of the run ↓', { cls: 'v-axis' });
         const lx = X0 + 30 * C;
-        d.text(S, 'l1', lx, 70, 'Colour = where the best split', { cls: 'v-cap' });
+        d.text(S, 'l1', lx, 70, 'Color = where the best split', { cls: 'v-cap' });
         d.text(S, 'l2', lx, 92, 'falls: blue near the start,', { cls: 'v-cap' });
         d.text(S, 'l3', lx, 114, 'red near Z.', { cls: 'v-cap' });
         d.text(S, 'l4', lx, 158, 'Along any row, and down any', { cls: 'v-cap' });
-        d.text(S, 'l5', lx, 180, 'column, the colour only ever', { cls: 'v-cap' });
+        d.text(S, 'l5', lx, 180, 'column, the color only ever', { cls: 'v-cap' });
         d.text(S, 'l6', lx, 202, 'moves toward Z.', { cls: 'v-cap' });
       },
     };
   });
 
-  // ------------------------------------------------------------ divide-and-conquer optimisation
+  // ------------------------------------------------------------ divide-and-conquer optimization
 
   // Split the 27 symbols, in order, into K runs whose totals are as even as possible: the cost of a run is
   // its total squared. Row g of the table: best[g][j] = best way to put the first j symbols into g runs.

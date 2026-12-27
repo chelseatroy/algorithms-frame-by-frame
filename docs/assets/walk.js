@@ -1,7 +1,7 @@
 // The walkthrough engine. A walkthrough is a list of steps, each with a title, some narration and a
 // `state`. A chapter's walk script builds the steps by running the real algorithm and recording what it
 // does, then supplies a render(ctx, state) that draws one state. Drawing goes through a keyed Stage, so an
-// element that exists in two consecutive states is updated in place and its colour and position animate.
+// element that exists in two consecutive states is updated in place and its color and position animate.
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
   const defs = {};
@@ -160,7 +160,7 @@
     text(S, key, x, y, text, o = {}) {
       return S.put(key, 'text', { x, y, cls: o.cls || 'v-cap', 'text-anchor': o.anchor || 'start', text }, o.layer || 'labels');
     },
-    // Figure helpers: a labelled box, an arrow, a haloed label, a dashed region.
+    // Figure helpers: a labeled box, an arrow, a haloed label, a dashed region.
     box(S, key, x, y, w, h, text, cls = '', layer = 'nodes') {
       S.put(key, 'g', { cls: `v-cell ${cls}`, pos: [x, y] }, layer);
       S.put(`${key}:r`, 'rect', { parent: key, width: w, height: h, rx: 6 });

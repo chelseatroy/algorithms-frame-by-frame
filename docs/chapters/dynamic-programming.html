@@ -2,7 +2,7 @@
 <div class="objectives">
   <h4>After this chapter you can</h4>
   <ul>
-    <li>Recognise overlapping subproblems, and estimate how much work memoization saves.</li>
+    <li>Recognize overlapping subproblems, and estimate how much work memoization saves.</li>
     <li>Design a DP in five parts: subproblem, recurrence, base cases, fill order, and where the answer is.</li>
     <li>Fill and trace back the edit-distance and 0/1 knapsack tables by hand.</li>
     <li>Explain why knapsack's \(O(nW)\) running time doesn't make it a polynomial-time algorithm.</li>
@@ -108,7 +108,7 @@ for n, value in memoized.items():
 <p>Spell checkers, <code>diff</code> and DNA alignment all ask the same question: how many single-letter insertions, deletions and substitutions turn string \(A\) into string \(B\)?</p>
 <ol>
   <li><b>Subproblem:</b> \(D[i][j]\) is the edit distance between the first \(i\) letters of \(A\) and the first \(j\) letters of \(B\).</li>
-  <li><b>Recurrence:</b> in pictures first. Each cell is filled from three neighbours that are already done:
+  <li><b>Recurrence:</b> in pictures first. Each cell is filled from three neighbors that are already done:
   <div data-walk="fig-ed-rec" data-caption="To fill a cell, look up, left and diagonally up-left. Coming from above means deleting the last letter of A's prefix, coming from the left means inserting the last letter of B's prefix, and coming diagonally means pairing the two last letters up, which is free if they match and costs one edit if they don't. Take whichever total is smallest."></div>
   <div class="note">
   <p><b>How to read this notation.</b></p>

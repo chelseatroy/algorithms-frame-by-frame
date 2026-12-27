@@ -139,7 +139,7 @@
     }
     d.text(S, 'xl', OX + K * MAXC, OY + 36, 'peanut butter, cents a day →', { cls: 'v-axis', anchor: 'end' });
     d.text(S, 'yl', OX + 10, OY - K * MAXC * 0.92 + 6, '↑ white bread, cents a day', { cls: 'v-axis' });
-    // The three needs, each labelled on its own line.
+    // The three needs, each labeled on its own line.
     const place = { protein: 0.1, iron: 0.88, thiamine: 0.3 };
     NEED2.forEach((c) => {
       const [p, q] = lineEnds(c).map(px);

@@ -223,11 +223,11 @@
           <p class="eyebrow">A walkthrough-first algorithms book</p>
           <h1>Algorithms in Motion</h1>
           <p class="lede">Every algorithm in this book runs in front of you, one step at a time, with the reasoning written beside each step. Step forward, step back, predict what happens next, then run the Python yourself.</p>
-          <div class="legend" aria-label="Colour key">
+          <div class="legend" aria-label="Color key">
             <span><i class="idle"></i>not reached yet</span><span><i class="front"></i>frontier: being considered</span>
             <span><i class="cur"></i>happening right now</span><span><i class="done"></i>finished</span><span><i class="ans"></i>part of the answer</span>
           </div>
-          <p style="color:var(--muted);font-size:15px;margin:0">The colours mean the same thing in every walkthrough in the book.</p>
+          <p style="color:var(--muted);font-size:15px;margin:0">The colors mean the same thing in every walkthrough in the book.</p>
         </div>
         <div class="hero" id="hero"></div>
       </div>
@@ -467,7 +467,7 @@
     });
   }
 
-  // ------------------------------------------------------------ Python syntax colours
+  // ------------------------------------------------------------ Python syntax colors
 
   const KEYWORDS = new Set(('and as assert async await break class continue def del elif else except finally for from global if ' +
     'import in is lambda nonlocal not or pass raise return try while with yield match case').split(' '));
@@ -552,7 +552,7 @@
         out.className = 'out';
         cell.appendChild(out);
         const state = bar.querySelector('.state');
-        // Colours: a highlighted copy of the code sits under a transparent textarea and follows its scrolling.
+        // Colors: a highlighted copy of the code sits under a transparent textarea and follows its scrolling.
         const ed = document.createElement('div');
         ed.className = 'ed';
         const hl = document.createElement('pre');

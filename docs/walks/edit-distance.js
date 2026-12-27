@@ -11,7 +11,7 @@
     steps.push({
       title: `How many edits turn ${A} into ${B}?`,
       body: `<p>An <b>edit</b> is inserting a letter, deleting a letter, or substituting one letter for another. The edit distance is the fewest edits needed.</p>
-        <p>The subproblem: <b>D[i][j]</b> = the edit distance between the first <i>i</i> letters of ${A} and the first <i>j</i> letters of ${B}. Row <i>i</i> is labelled with the <i>i</i>-th letter of ${A}, and column <i>j</i> with the <i>j</i>-th letter of ${B}. The answer will be the bottom-right cell, D[${m}][${n}].</p>`,
+        <p>The subproblem: <b>D[i][j]</b> = the edit distance between the first <i>i</i> letters of ${A} and the first <i>j</i> letters of ${B}. Row <i>i</i> is labeled with the <i>i</i>-th letter of ${A}, and column <i>j</i> with the <i>j</i>-th letter of ${B}. The answer will be the bottom-right cell, D[${m}][${n}].</p>`,
       state: snap(),
     });
     for (let j = 0; j <= n; j++) D[0][j] = j;
@@ -24,7 +24,7 @@
     steps.push({
       title: 'Base case: the left column',
       body: `<p>Column 0 turns the first <i>i</i> letters of ${A} into the empty string: delete all <i>i</i> of them, so D[i][0] = i.</p>
-        <p>Now every other cell can be filled from three neighbours that are already known: the one above, the one to the left, and the one diagonally up-left.</p>`,
+        <p>Now every other cell can be filled from three neighbors that are already known: the one above, the one to the left, and the one diagonally up-left.</p>`,
       state: snap({ hlCol: 0 }),
     });
     for (let i = 1; i <= m; i++) {
@@ -62,8 +62,8 @@
     steps.push({
       title: `The answer: ${D[m][n]} edits`,
       body: `<p>The bottom-right cell says the edit distance is <b>${D[m][n]}</b>. Notice that a naive letter-by-letter comparison would make 3 substitutions (R→E, E→A, A→R). The table found something cheaper.</p>
-        <p>To find <i>which</i> edits, start at the corner and walk backward, each time stepping to a neighbour that could have produced the current value. The green path is one such walk.</p>
-        <p>You've been watching it build all along: the faint arrows in the gaps show which neighbour each cell's number came from. The path just follows them home from the corner.</p>`,
+        <p>To find <i>which</i> edits, start at the corner and walk backward, each time stepping to a neighbor that could have produced the current value. The green path is one such walk.</p>
+        <p>You've been watching it build all along: the faint arrows in the gaps show which neighbor each cell's number came from. The path just follows them home from the corner.</p>`,
       state: snap({ path }),
     });
     steps.push({
@@ -95,7 +95,7 @@
     draw.text(S, 'capc', X0 + ((n + 1) * CW) / 2, 26, `${B}  →`, { cls: 'v-title', anchor: 'middle' });
     draw.text(S, 'capr', 26, Y0 + ((m + 1) * CH) / 2, `${A}`, { cls: 'v-title', anchor: 'middle' }).setAttribute('transform', `rotate(-90 26 ${Y0 + ((m + 1) * CH) / 2})`);
     const ctr = (i, j) => [X0 + j * CW + (CW - 2) / 2, Y0 + i * CH + (CH - 2) / 2];
-    // A faint layer of arrows (after Tufte's layering): every filled cell shows which neighbour its value
+    // A faint layer of arrows (after Tufte's layering): every filled cell shows which neighbor its value
     // came from, drawn across the edge they share. Glance and you see numbers; look closer and you can trace
     // where any number came from. The traceback at the end is just following these arrows home.
     const onPathEdge = (i, j, pi, pj) => onPath.has(`${i},${j}`) && onPath.has(`${pi},${pj}`);

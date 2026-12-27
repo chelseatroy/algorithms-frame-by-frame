@@ -228,7 +228,7 @@
     return {
       title: 'A B-tree with k = 2, keys arriving in order', w: 470, h: 230, steps,
       render({ S }, st) {
-        // Lay out leaves left to right; parents centred over their children.
+        // Lay out leaves left to right; parents centered over their children.
         const CW = 26, GAP = 10, rows = [];
         let x = 10;
         function place(p, d) {

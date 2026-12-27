@@ -122,7 +122,7 @@ for n in [10, 1_000, 1_000_000]:
 </div>
 
 <h2>The most common items: Misra and Gries</h2>
-<p>Which items make up more than a tenth of a stream? Counting every item exactly needs a counter for each different one. Jayadev Misra and David Gries (1982) need only k − 1 counters to find every item that is more than 1/k of the stream. When a new item finds no free counter, it cancels against one copy of each counted item: subtract 1 from every counter. Each cancelling removes k copies from the stream, so it happens at most n / k times. An item that makes up more than n / k of the stream can't be cancelled away entirely.</p>
+<p>Which items make up more than a tenth of a stream? Counting every item exactly needs a counter for each different one. Jayadev Misra and David Gries (1982) need only k − 1 counters to find every item that is more than 1/k of the stream. When a new item finds no free counter, it cancels against one copy of each counted item: subtract 1 from every counter. Each canceling removes k copies from the stream, so it happens at most n / k times. An item that makes up more than n / k of the stream can't be canceled away entirely.</p>
 <div data-walk="misra-gries"></div>
 \[ c - \frac{n}{k} \;\le\; \hat{c} \;\le\; c \]
 <p class="say-it"><b>Say it:</b> “c minus n over k is at most c hat, which is at most c.” The estimate is never too high, and is short by at most n over k.</p>

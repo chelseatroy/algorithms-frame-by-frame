@@ -2,7 +2,7 @@
 VOICE   calm, exact, a little playful: a lab manual you trace with a pencil
 IDEA    an engineering datasheet / drafting sheet: every algorithm is traced on graph paper, one step at a time
 PICTURE the walkthrough stage itself: a gridded drafting panel where the algorithm runs, large, in every chapter
-COLOUR  cobalt strip and accents on white, pale cobalt zones; one state language (amber = frontier, red = current, cobalt = done, green = answer)
+COLOR  cobalt strip and accents on white, pale cobalt zones; one state language (amber = frontier, red = current, cobalt = done, green = answer)
 TYPE    Space Grotesk 600 for titles, Inter for reading, JetBrains Mono for code and numbers
 LAYOUT  narrow title strip, contents rail on the left, reading column with full-width walkthrough panels
 */
@@ -167,7 +167,7 @@ pre.code { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border-rad
 .walk-controls select { font: 14px var(--body); min-height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 0 8px; }
 
 /* Code walkthroughs: the code on the left, one line lit at a time. Lavender is the line that just ran;
-   magenta, with a star, is the one line the example is about. Both come from the code colours. */
+   magenta, with a star, is the one line the example is about. Both come from the code colors. */
 :root {
   --step: light-dark(#ece3ff, #35295f);
   --step-edge: light-dark(#9a78e6, #b9a4ff);
@@ -179,7 +179,9 @@ pre.code { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border-rad
 .walk-code .ln { display: block; padding-right: 12px; border-left: 4px solid transparent; }
 .walk-code .ln i { display: inline-block; width: 26px; margin-right: 10px; text-align: right; font-style: normal; color: var(--tk-c); user-select: none; }
 .walk-code .ln.key i, .walk-code .key-note b { color: var(--key-edge); }
-.walk-code .ln.key i { font-size: 16px; line-height: 1; }
+/* A big star, in the body font because the code font draws a small one; zero line height keeps its row the same height as the others. */
+.walk-code .ln.key i { font-family: var(--body); font-size: 24px; line-height: 0; vertical-align: -3px; }
+.walk-code .key-note b { font-size: 24px; line-height: 0; vertical-align: -3px; }
 .walk-code .ln.on { background: var(--step); border-left-color: var(--step-edge); }
 .walk-code .ln.key.on { background: var(--key); border-left-color: var(--key-edge); }
 .walk-code .key-note { margin: 10px 16px 0; font-size: 13.5px; color: var(--muted); }
@@ -267,7 +269,7 @@ pre.code { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border-rad
 .py textarea.src { position: relative; z-index: 1; background: transparent; color: transparent; caret-color: var(--ink); resize: vertical; overflow: auto; }
 .py textarea.src::selection { background: var(--tk-sel); color: transparent; }
 .py pre.hl { position: absolute; inset: 0; overflow: hidden; color: var(--ink); pointer-events: none; }
-/* Code colours, the same everywhere in the book: soft magenta, lavender, aqua splash, sunflower.
+/* Code colors, the same everywhere in the book: soft magenta, lavender, aqua splash, sunflower.
    Deeper shades in light mode so they read on a pale ground. No bold or italic: the caret must line up. */
 :root {
   --tk-k: light-dark(#b8338a, #f39bd6);

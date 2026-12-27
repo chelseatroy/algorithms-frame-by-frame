@@ -1,6 +1,6 @@
 """John Snow's map of the 1854 Broad Street cholera outbreak: 578 deaths and 13 public pumps.
 
-Coordinates are in the map's own units (not metres). They were digitized in 1992 by Rusty Dodson of the NCGIA,
+Coordinates are in the map's own units (not meters). They were digitized in 1992 by Rusty Dodson of the NCGIA,
 Santa Barbara, from the map reprinted in "Snow on Cholera" (1936), and distributed by Waldo Tobler and later in the
 R package HistData (Friendly and others) as Snow.deaths and Snow.pumps. Rounded here to 3 decimals.
 """

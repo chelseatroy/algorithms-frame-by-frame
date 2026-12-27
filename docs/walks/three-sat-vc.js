@@ -60,7 +60,7 @@
     });
     steps.push({
       title: 'Clause gadgets: one triangle per clause',
-      body: `<p>For each clause, a triangle whose three nodes are labelled with the clause's three literals.</p>
+      body: `<p>For each clause, a triangle whose three nodes are labeled with the clause's three literals.</p>
         <p>Covering a triangle takes <b>at least two</b> of its nodes: leave out two and the edge between them is uncovered.</p>`,
       state: S({ show: ['var', 'tri'] }),
     });

@@ -221,7 +221,7 @@ def check(dist, what):
     tour = list(tour)
     if sorted(tour) != list(range(n)) or tour[0] != 0:
         fail(f"For {what}, find_tour returned {tour}, which isn't a tour: it should list every city 0 to {n - 1} once, starting at 0.\n\n"
-             "After banning, the links left form one loop. Start at 0 and keep going to the neighbour you didn't just come from.")
+             "After banning, the links left form one loop. Start at 0 and keep going to the neighbor you didn't just come from.")
     got = sum(dist[tour[i]][tour[i - 1]] for i in range(n))
     if got != want:
         fail(f"For {what}, your tour {tour} has length {got}, but the shortest tour has length {want}.\n\n"

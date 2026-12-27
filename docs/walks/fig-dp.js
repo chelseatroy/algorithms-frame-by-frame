@@ -10,7 +10,7 @@
 
   // Edit distance: where a cell's value comes from.
   Walk.define('fig-ed-rec', () => ({
-    figure: true, title: 'The three neighbours of an edit-distance cell', w: 620, h: 300, maxw: 620,
+    figure: true, title: 'The three neighbors of an edit-distance cell', w: 620, h: 300, maxw: 620,
     render({ S }) {
       const cw = 150, ch = 56;
       cell(S, 'diag', 40, 30, cw, ch, 'D[i−1][j−1]', 'st-done');

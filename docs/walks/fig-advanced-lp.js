@@ -271,7 +271,7 @@
     });
     return steps;
   }
-  // Tree layout: leaves spread left to right in the order visited; parents centred over their children.
+  // Tree layout: leaves spread left to right in the order visited; parents centered over their children.
   function layout(tree) {
     const kids = {}, pos = {};
     tree.forEach((n) => { if (n.parent !== null) (kids[n.parent] = kids[n.parent] || []).push(n.id); });

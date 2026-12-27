@@ -8,7 +8,7 @@
       steps.push({
         title: shown === 0 ? 'One call on 16 numbers' : `Level ${shown}: ${1 << shown} calls on ${16 >> shown} number${16 >> shown > 1 ? 's' : ''} each`,
         body: shown === 0
-          ? `<p>Each box is one call to merge sort, labelled with how many numbers it handles. Its own work (not counting the calls it makes) is the merge: about one step per number. So the top call does <b>16</b> steps of merging.</p>`
+          ? `<p>Each box is one call to merge sort, labeled with how many numbers it handles. Its own work (not counting the calls it makes) is the merge: about one step per number. So the top call does <b>16</b> steps of merging.</p>`
           : shown < 4
             ? `<p>${1 << shown} boxes, each merging ${16 >> shown} numbers: ${1 << shown} × ${16 >> shown} = <b>16</b> steps on this level too. The boxes get smaller exactly as fast as they multiply.</p>`
             : `<p>The leaves are single numbers: the base case, one step each, 16 in all. Every level does 16 steps.</p>`,

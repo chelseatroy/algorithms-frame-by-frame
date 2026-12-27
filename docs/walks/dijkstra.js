@@ -105,9 +105,9 @@
   }
 
 
-  // The same run, redrawn by distance (after Lima's radial forms): s at the centre, every node at a radius
+  // The same run, redrawn by distance (after Lima's radial forms): s at the center, every node at a radius
   // equal to its true distance from s. Settling nodes in Dijkstra's order is a ripple spreading outward:
-  // the settled region is always a disc, and the shortest-path tree grows as branches from the centre.
+  // the settled region is always a disc, and the shortest-path tree grows as branches from the center.
   (function ripples() {
     const names = Object.keys(G.nodes);
     const dist = {}, par = {}, order = [];
@@ -130,7 +130,7 @@
 
     const steps = [{
       title: 'The same graph, redrawn by distance',
-      body: `<p>Same nodes, same roads, same run of Dijkstra. Only the layout changes: <b>s is at the centre, and every node sits at its true distance from s</b>. The faint circles are distances 2, 4, 6, and so on.</p>
+      body: `<p>Same nodes, same roads, same run of Dijkstra. Only the layout changes: <b>s is at the center, and every node sits at its true distance from s</b>. The faint circles are distances 2, 4, 6, and so on.</p>
         <p>Dijkstra doesn't know these distances yet. Watch what its order of settling looks like in this picture.</p>`,
       state: { k: 0 },
     }];
@@ -146,7 +146,7 @@
     });
     steps.push({
       title: 'A tree of shortest routes, growing outward',
-      body: `<p>The branches are the shortest-path tree: every node's best route back to s. Dijkstra grows it from the centre outward, one ring of distance at a time, and <b>never needs to revisit a node inside the ripple</b>. That's why settling is safe: nothing outside the disc can lead back in with a shorter route, because roads never have negative length.</p>`,
+      body: `<p>The branches are the shortest-path tree: every node's best route back to s. Dijkstra grows it from the center outward, one ring of distance at a time, and <b>never needs to revisit a node inside the ripple</b>. That's why settling is safe: nothing outside the disc can lead back in with a shorter route, because roads never have negative length.</p>`,
       state: { k: order.length, final: true },
     });
 

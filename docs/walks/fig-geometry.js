@@ -127,7 +127,7 @@
       if (kind === 0) { const ys = active.map((j) => yAt(j, x)); let pos = ys.filter((y) => y < yAt(i, x)).length; active.splice(pos, 0, i); if (pos > 0) pairs.push([active[pos - 1], i]); if (pos + 1 < active.length) pairs.push([i, active[pos + 1]]); }
       else { const pos = active.indexOf(i); active.splice(pos, 1); if (pos > 0 && pos < active.length) pairs.push([active[pos - 1], active[pos]]); }
       const hit = pairs.find(([a, b]) => cross(a, b));
-      const what = kind === 0 ? `${names[i]} starts. Insert it in order, and check it against its new neighbours` : `${names[i]} ends. Remove it; the two segments it separated are now neighbours, so check them`;
+      const what = kind === 0 ? `${names[i]} starts. Insert it in order, and check it against its new neighbors` : `${names[i]} ends. Remove it; the two segments it separated are now neighbors, so check them`;
       const checked = pairs.map(([a, b]) => names[a] + ' and ' + names[b]).join(', ');
       steps.push({ title: `x = ${x}: ${names[i]} ${kind === 0 ? 'starts' : 'ends'}`, body: `<p>${what}${checked ? `: ${checked}` : ' (none)'}.${hit ? ` <b>${names[hit[0]]} and ${names[hit[1]]} cross.</b>` : ''}</p><p>Order on the line, bottom to top: ${active.map((j) => names[j]).join(', ') || '(empty)'}.</p>`, state: { x, active: [...active], pair: hit || pairs[pairs.length - 1] || null, found: !!hit } });
       if (hit) found = hit;

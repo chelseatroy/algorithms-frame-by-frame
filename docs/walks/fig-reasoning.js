@@ -134,7 +134,7 @@
     },
   }));
 
-  // Growth rates as things whose size you already know (Chelsea's idea: a bottle, a lava lamp, the Empire State
+  // Growth rates as things whose size you already know (Chelsea's idea: a thumbprint, a lava lamp, the Empire State
   // Building). Bars can't show the real scale on a screen; familiar objects can. The heights are true to each other:
   // the step's thickness is set so that n² at n = 10,000 is the Empire State Building's roof height, 381 m. Then n is
   // 3.8 cm and n log₂ n is 51 cm. Everything else is computed from that.
@@ -146,8 +146,10 @@
     const ink = 'stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round';
     // Each drawing stands on y = 0, centered on x = 0.
     const ART = {
-      n: `<path d="M-9,0 h18 q3,0 3,-3 v-19 q0,-6 -7,-9 v-6 h-10 v6 q-7,3 -7,9 v19 q0,3 3,3 z" style="fill:var(--step);${ink}"/>` +
-        `<rect x="-7" y="-44" width="14" height="8" rx="2" style="fill:var(--step-edge);${ink}"/>`,
+      // A whorl: a pad with ridges looping around a core, and flatter ridges near the joint.
+      n: `<path d="M-15,-9 V-28 C-15,-38 -8,-44 0,-44 C8,-44 15,-38 15,-28 V-9 C15,-3 8,0 0,0 C-8,0 -15,-3 -15,-9 z" style="fill:var(--step)"/>` +
+        `<path d="M-1,-22 C-3,-24 -2,-28 1,-28 C5,-28 5,-19 0,-18 C-7,-17 -8,-33 1,-33 C10,-33 10,-16 3,-13.5 M-1,-13.5 C-12,-15 -12,-38 0,-38 C9,-38 13,-31 12,-21 C11.6,-16 10,-12 6,-10 M-11,-18 C-10,-12 -5,-9 2,-9.5 ` +
+        `M-14.5,-15 V-28 C-14.5,-37 -8,-43 0,-43 C8,-43 14.5,-37 14.5,-28 V-17 M-14,-11 C-10,-5 -3,-5 3,-5.5 C8,-6 12,-9 14.3,-13 M-12,-4.5 C-6,-0.5 6,-0.5 12,-5" style="fill:none;stroke:var(--step-edge);stroke-width:1.7;stroke-linecap:round"/>`,
       nlogn: `<path d="M-13,-32 L-8,-100 H8 L13,-32 z" style="fill:var(--key);${ink}"/>` +
         `<ellipse cx="1" cy="-46" rx="8" ry="7" style="fill:var(--key-edge)"/><circle cx="-2" cy="-66" r="5" style="fill:var(--key-edge)"/><ellipse cx="2" cy="-84" rx="3.5" ry="5" style="fill:var(--key-edge)"/>` +
         `<path d="M-8,-100 L-5,-112 H5 L8,-100 z M-13,-32 H13 L6,-16 L14,0 H-14 L-6,-16 z" style="fill:var(--s-idle);${ink}"/>`,
@@ -163,18 +165,18 @@
     };
     const lightYears = (FS.exp(100) * STEP) / 9.461e15;
     const steps = [
-      { n: N0, show: 1, title: 'n: a tiny bottle',
-        body: '<p>Start with 10,000 items, and stack up the steps as if each one had a tiny bit of thickness, always the same. An algorithm that takes n steps makes a stack as tall as a tiny bottle, the size of a perfume sample.</p>' },
+      { n: N0, show: 1, title: 'n: a thumbprint',
+        body: '<p>Start with 10,000 items, and stack up the steps as if each one had a tiny bit of thickness, always the same. An algorithm that takes n steps makes a stack as tall as a thumbprint: 3.8 cm, if you press down a big thumb from the tip to the first joint.</p>' },
       { n: N0, show: 2, title: 'n log₂ n: a lava lamp',
-        body: '<p>Same 10,000 items, same thickness. An algorithm that takes n log₂ n steps makes a stack as tall as a lava lamp. It\'s bigger than the bottle, but both fit on your desk.</p>' },
+        body: '<p>Same 10,000 items, same thickness. An algorithm that takes n log₂ n steps makes a stack as tall as a lava lamp. It\'s bigger than the thumbprint, but both fit on your desk.</p>' },
       { n: N0, show: 3, title: 'n²: the Empire State Building',
         body: '<p>Still the same 10,000 items. An algorithm that takes n² steps makes a stack as tall as the Empire State Building.</p>' },
       { n: 2 * N0, show: 3, copies: [2, 2, 4], title: 'Double the input, to 20,000 items',
-        body: '<p>The bottle becomes two bottles. The lava lamp becomes two lava lamps, and a little more. The Empire State Building becomes <b>four</b> Empire State Buildings, one on top of another. (They\'re side by side here so they fit.)</p>' },
+        body: '<p>The thumbprint becomes two thumbprints. The lava lamp becomes two lava lamps, and a little more. The Empire State Building becomes <b>four</b> Empire State Buildings, one on top of another. (They\'re side by side here so they fit.)</p>' },
       { n: 1e6, show: 3, times: true, title: 'A million items',
-        body: '<p>The input is 100 times bigger than the one we started with. That\'s 100 bottles, 150 lava lamps, and 10,000 Empire State Buildings. At a billion steps per second, n log₂ n is done in 20 ms, and n² takes 17 minutes.</p>' },
+        body: '<p>The input is 100 times bigger than the one we started with. That\'s 100 thumbprints, 150 lava lamps, and 10,000 Empire State Buildings. At a billion steps per second, n log₂ n is done in 20 ms, and n² takes 17 minutes.</p>' },
       { n: 100, exp: true, title: '2ⁿ: nothing is tall enough',
-        body: `<p>Go back down to only 100 items. Now n² is just the tiny bottle. But 2ⁿ makes a stack about ${Math.round(lightYears / 1e8) * 100} million light-years tall. At a billion steps per second, it would take about 40 trillion years, thousands of times the age of the universe.</p>` },
+        body: `<p>Go back down to only 100 items. Now n² is just the thumbprint. But 2ⁿ makes a stack about ${Math.round(lightYears / 1e8) * 100} million light-years tall. At a billion steps per second, it would take about 40 trillion years, thousands of times the age of the universe.</p>` },
     ];
     return {
       title: 'How fast do they grow?', w: 660, h: 312, stacked: true, speed: 4200,
@@ -366,7 +368,7 @@
           const lx = shape === 'n' ? Math.min(NMAX - 0.3, VMAX / c - 0.3) : Math.sqrt(VMAX) - 0.4;
           d.label(S, `gl${shape}${c}`, shape === 'n' ? px(NMAX) + 12 : px(lx) - 8, shape === 'n' ? py(f(NMAX)) + 5 : py(f(lx)) - 2, on ? `${name}` : '', '', shape === 'n' ? 'start' : 'end');
         });
-        // The dots: both f's, the one being judged in full colour, the other faded.
+        // The dots: both f's, the one being judged in full color, the other faded.
         for (let n = 1; n <= NMAX; n++) {
           [['b', best, 'var(--s-done)', 'best'], ['w', worst, 'var(--s-cur)', 'worst']].forEach(([k, f, col, which]) => {
             const v = f(n), out = v > VMAX;

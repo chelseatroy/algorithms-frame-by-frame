@@ -61,7 +61,7 @@
     };
   });
 
-  // Closest pair: why only a handful of neighbours in the strip need checking.
+  // Closest pair: why only a handful of neighbors in the strip need checking.
   Walk.define('fig-closest', () => ({
     figure: true, title: 'Why the strip check is fast', w: 640, h: 300, maxw: 640,
     render({ S }) {

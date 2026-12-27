@@ -9,9 +9,10 @@
   </ul>
 </div>
 <div class="opener">
-<p>On July 20, 2016, Stack Overflow went down. Programmers go there to ask each other questions, so a lot of them noticed. Its engineers took 10 minutes to find the cause, 14 minutes to write a fix, and 10 more to get the fix onto their servers.</p>
-<p>The cause was one post. Somebody had shared some code, and one line of it was a comment, <code>-- play happy sound for player to enjoy</code>, with about 20,000 spaces in a row. “For us,” the engineers wrote, “the sound was not happy.”</p>
-<p>The post was on the list on the home page. Each time anyone opened that page, the site tidied up the text by trimming the spaces off the ends of each line. With this post on the list, that took so long that the home page stopped answering in time. The system that shares visitors out among Stack Overflow's servers uses the home page to check that each server is healthy. It decided that none of them were, and stopped sending them anyone. The whole site was gone.</p>
+<p>On July 20, 2016, Stack Overflow went down.</p>
+<p>Programmers, who relied on the site to ask each other questions, noticed immediately. Its engineers took 10 minutes to find the cause, 14 minutes to write a fix, and 10 more to get the fix onto their servers.</p>
+<p>The cause: one post. Somebody had shared some code with the comment <code>-- play happy sound for player to enjoy</code> followed by about 20,000 spaces. “For us,” the engineers wrote of the incident, “the sound was not happy.”</p>
+<p>The post made it to the home page, which the site tidied up by trimming spaces off the ends of each line. That step took so long for this post that the home page stopped answering in time. Stack Overflow's load balancer uses the home page to check that each server is healthy. It decided that none of them were, so it stopped sending visits to any of the servers.</p>
 <p>Here's how the trim found the spaces at the end of a line:</p>
 <div data-walk="reel-trim" data-caption="Trimming the end of a short line (␣ is a space). Red is the character being looked at, amber is the spaces found so far on this try, and green is the spaces at the end of the line."></div>
 <p>And here it is in Python, tested on 20,000 random lines against Python's own trim, <code>rstrip</code>:</p>
@@ -47,17 +48,18 @@ print(f"Most spaces checked for any one line: {most}")</textarea>
 <p>Those 20,000 tests can't settle either question, because not one of them tried a line like that. To answer them, you have to work out what's true for <i>any</i> line, including the ones you'd never think of. That's what this chapter teaches, for any algorithm:</p>
 <ol class="lede-questions">
   <li><b>How can you be sure it's right on an input nobody has tested?</b> You'll see how to prove it.</li>
-  <li><b>How much work will it do on an input nobody has timed?</b> You'll count the steps the algorithm takes, and see how the count grows as the input does.</li>
+  <li><b>How much work will it do on an input nobody has timed?</b> You'll count the steps the algorithm takes and see how the count grows as the input does.</li>
 </ol>
 <p>We'll practice both on a short sorting algorithm. Then we'll go back to Stack Overflow, find out what those 20,000 spaces did, and write a trim that can't do it.</p>
 
 <h2>Correctness: the loop invariant</h2>
 <p>Testing shows that an algorithm works on the inputs you tried. To know it works on <i>every</i> input, you need a <b>proof</b>: an explanation, one step at a time, of why the answer has to come out right no matter what the input is.</p>
-<p>For an algorithm built around a loop, the usual proof is built on a <b>loop invariant</b>: a statement that is true every time the loop is about to start another pass. We'll start with insertion sort because you can see its invariant on the screen. The new trim will have one too, and you'll use it at the end of the chapter. Insertion sort goes through a list from left to right, and slides each number left until it's in order with the numbers before it. Its invariant is: <b>the numbers to the left of the current position are in sorted order.</b> Watch the blue region in the walkthrough. That region is the invariant.</p>
+<p>For an algorithm built around a loop, we often use a <b>loop invariant</b>: a statement that is true every time the loop starts another pass. We'll demonstrate this with insertion sort because you can see its invariant on the screen. The new trim will have one too, and you'll use it at the end of the chapter.</p>
+<p>Insertion sort goes through a list from left to right and slides each number left until it's in order with the numbers before it. <b>Its invariant: the numbers to the left of the current position are in sorted order.</b> Watch the blue region in the walkthrough. That region is the invariant.</p>
 
 <div data-walk="insertion-sort"></div>
 
-<p>Proofs that use a loop invariant belong to a broader family called <b>invariant proofs</b>. You'll be shocked to learn how these proofs work: they revolve around a thing remaining, invariably, true. We call the thing that remains true—you guessed it—the <b>invariant</b>. The invariant:</p>
+<p>Proofs that use a loop invariant belong to a broader family called <b>invariant proofs</b>. You'll be shocked to learn how these proofs work: they revolve around a thing remaining, invariably, true. We call the thing that remains true—you guessed it—the <b>invariant</b>. She: </p>
 <ol>
   <li><b>Starts true.</b> Before the first pass, the sorted part is one number, and one number is always in order.</li>
   <li><b>Remains true for every pass.</b> A pass slides the next number left past everything bigger than it, and stops after something no bigger. The sorted part grows by one and stays in order.</li>
@@ -66,7 +68,7 @@ print(f"Most spaces checked for any one line: {most}")</textarea>
 <div class="note"><p>This is <b>induction</b> in disguise. A proof by induction shows that something is true in every case, and it takes two steps. First, show it's true in the first case. Then show that whenever it's true in one case, it's also true in the next. So the first case makes the second one true, the second makes the third one true, and so on, as far as you like.</p>
 <p>Here, the cases are the passes of the loop. Part 1 is the first case (the <b>base case</b>), and part 2 gets you from each pass to the next (the <b>inductive step</b>). Part 3 is the payoff that connects the invariant to what you actually wanted. <a href="#recursion">Recursion and Induction</a>, two chapters from here, teaches it properly.</p></div>
 
-<p>Here's the same sort in Python, with a line that checks the invariant at the start of every pass. Step through it, and watch what's true each time it reaches the starred line:</p>
+<p>Here's the same sort in Python, with a line that checks the invariant at the start of every pass. Step through it and watch what's true each time it reaches the starred line:</p>
 
 <div data-walk="code-insertion-sort"></div>
 <details class="run-it"><summary>Run it, or change it, yourself</summary>
@@ -90,7 +92,8 @@ print(insertion_sort([7, 3, 9, 1]))</textarea>
 </details>
 
 <h2>Speed: count the steps, not the seconds</h2>
-<p>At the start of the chapter, we measured the trim by how many spaces it checked. We could have timed it in seconds instead. But timing a program with a stopwatch doesn't measure only the algorithm. The time also depends on how fast your laptop is, which version of Python you run, and what else the computer was doing at the time. To compare the algorithms themselves, we count the basic steps they take (comparisons, here) as a function of the input size \(n\).</p>
+<p>At the start of the chapter, we measured the trim by how many spaces it checked.</p>
+<p>We could have timed it in seconds instead, but timing a program with a stopwatch doesn't measure only the algorithm. The time also depends on how fast your computer is, which version of Python you run, and what else the computer was doing at the time. To compare the algorithms themselves, we count the basic steps they take (comparisons, here) as a function of the input size \(n\).</p>
 <p>The count usually depends on <i>which</i> input of size \(n\) you get. Insertion sort on already-sorted input makes one comparison for each number after the first, and never shifts anything. On reversed input, every new number has to travel all the way to the front.</p>
 
 <div class="predict" data-key="reversed-8">
@@ -100,7 +103,7 @@ print(insertion_sort([7, 3, 9, 1]))</textarea>
   <p>So on \(n\) numbers, insertion sort's <b>best case</b> takes \(n - 1\) comparisons (7, for 8 sorted numbers) and its <b>worst case</b> takes \((n \div 2) \times (n - 1)\) (28, for 8 reversed numbers: the 4 rows of 7 above). Neither count is exactly \(n\) or \(n^2\). What we care about is how they grow. Double the input to 16 numbers, and the best case roughly doubles, to 15, while the worst case roughly quadruples, to \(8 \times 15 = 120\). That's what we mean by saying the best case <b>grows like \(n\)</b> and the worst case <b>grows like \(n^2\)</b>: they have the same shape as \(n\) and \(n^2\), once you ignore the <span style="white-space:nowrap">"\(- 1\)"</span> and the halving. The Big-O section below makes "grows like" exact. When people quote one running time without saying which, they almost always mean the worst case, because it's a promise: the algorithm will never be slower than that.</p></div>
 </div>
 
-<p>Here's insertion sort counting its own comparisons, on 8 numbers in three different orders:</p>
+<p>Here's insertion sort counting its own comparisons on 8 numbers in three different orders:</p>
 <div class="py" data-title="Insertion sort, counting comparisons">
 <textarea class="src">import random
 
@@ -202,18 +205,19 @@ print("reversed:      ", insertion_sort_counted(range(n, 0, -1))[1], "comparison
   </div>
 </div>
 
-<p>One caution before you use these. Every running time is about some particular inputs: insertion sort is \(\Theta(n)\) on a list that's already sorted, and \(\Theta(n^2)\) on a reversed one. The next chapter, <a href="#which-inputs">Which Inputs?</a>, is about how to tell which inputs a running time means, and whether yours are like them.</p>
+<p>One caution before you use these. Every running time is about some particular inputs: insertion sort is \(\Theta(n)\) on a list that's already sorted, and \(\Theta(n^2)\) on a reversed one. The next chapter, <a href="#which-inputs">Which Inputs?</a>, is about how to tell which inputs a running time means and whether yours are like them.</p>
 
 <h2>Back to Stack Overflow: what 20,000 spaces did</h2>
-<p>The trim tries each position in the line as a starting point. From there it steps right for as long as it sees spaces. If it gets to the end of the line, it has found the spaces to trim. If it runs into anything else, it gives up and tries again from the next position. In the post, the 20,000 spaces weren't at the end of the line. Something came after them.</p>
+<p>The trim tries each position in the line as a starting point. From there it steps right for as long as it sees spaces. If it gets to the end of the line, it has found the spaces to trim. If it runs into anything else, it gives up and tries again from the next position. In the post, the 20,000 spaces weren't at the end of the line; something came after them.</p>
 
 <div class="predict" data-key="spaces-20000">
   <p>A line has 20,000 spaces in a row, and then a letter. About how many spaces does the trim check before it's done?</p>
   <div class="reveal"><p><b>About 200 million.</b> From the first space, it checks all 20,000, runs into the letter, and gives up. From the second space, it checks 19,999 and gives up again. Then 19,998, and so on down to 1.</p>
-  <p>That's the staircase from insertion sort, with rows of 1, 2, 3, … up to 20,000. Pair the shortest row with the longest, as before, and you get 10,000 rows of 20,001: <b>200,010,000</b> checks. For \(n\) spaces it's \((n \div 2) \times (n + 1)\), which is \(\Theta(n^2)\).</p></div>
+  <p>That's the staircase from insertion sort, with rows of 1, 2, 3, … up to 20,000. Pair the shortest row with the longest, as before, and you get 10,000 rows of 20,001: <b>200,010,000</b> checks. For \(n\) spaces it's \((n \div 2) \times (n + 1)\), which is \(\Theta(n^2)\).</p>
+  <p><b>How long does that take?</b> At a billion checks per second, 0.2 seconds. Real pattern matching is slower: when we ran Stack Overflow's pattern on a line like this in Python on a laptop, it took about 1.7 seconds. The engineers didn't publish their own time. A second or two is a short wait for one person, but a busy home page has many visitors at once, and the servers can't keep up.</p></div>
 </div>
 
-<p>So the trim always gave the right answer. It was the growth that hurt. Ten spaces in a row take only 55 checks, so ordinary posts never showed the problem. This post had 2,000 times as many spaces, which took over 3 million times as many checks, and the site did them again every time someone opened the home page.</p>
+<p>So the trim always gave the right answer; the growth, though, hurt. On a line of \(n\) characters, the trim's worst case is \(O(n^2)\): a long run of spaces with something after it. Double the spaces, and it does about four times as many checks. Ten spaces in a row take only 55 checks, so ordinary posts never showed the problem. This post had 2,000 times as many spaces, which took over 3 million times as many checks, and the site did them again every time someone opened the home page.</p>
 
 <h2>Your turn: a trim that's safe on every line</h2>
 <p>The engineers replaced the pattern with what they called “a substring function.” They didn't publish it, so let's write our own. The spaces we want are at the end of the line, so start there and step left. Keep a position, <code>end</code>, that marks where the trimmed line will stop. The invariant to keep: <b>everything from <code>end</code> onward is a space.</b></p>
@@ -266,7 +270,14 @@ print(repr(trim_end("hi   you  ")))</pre>
   <li><b>Remains true for every pass.</b> <code>end</code> moves left only past a character that is a space.</li>
   <li><b>Gives the answer at the end.</b> The loop stops when the character before <code>end</code> isn't a space, or when there are no characters left. Everything from <code>end</code> onward is a space, so we remove nothing we should have kept. The character before it isn't one, so we leave no spaces behind.</li>
 </ol>
-<p><b>How much work does it do?</b> Each check either moves <code>end</code> one place left or stops the loop. So a line of \(n\) characters takes at most \(n\) checks, which is \(O(n)\). Here are the two trims on the kind of line that caused the outage:</p>
+<p>So it's right. How much work does it do?</p>
+
+<div class="predict" data-key="trim-end-work">
+  <p>A line has \(n\) characters. At most how many of them does the new trim check before it's done? What's that in Big-O?</p>
+  <div class="reveal"><p><b>At most \(n\) checks, which is \(O(n)\).</b> Each check either moves <code>end</code> one place left or stops the loop. There are only \(n\) places to move, so there can't be more than \(n\) checks.</p></div>
+</div>
+
+<p>The old trim's worst case was \(O(n^2)\). Here are the two trims on the kind of line that caused the outage:</p>
 
 <div class="py" data-title="Spaces in the middle of a line: both trims">
 <textarea class="src">def slow_checks(line):

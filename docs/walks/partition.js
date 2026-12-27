@@ -70,7 +70,7 @@
       else if (scanned >= 0 && k < st.i) cls = 'st-done';
       return { id: c.id, v: c.v, cls };
     });
-    // The regions: small side (blue), big side (grey), not looked at yet (no region).
+    // The regions: small side (blue), big side (gray), not looked at yet (no region).
     if (scanned >= 0) {
       S.put('small', 'rect', { x: X0 - 6, y: Y - 6, width: Math.max(0, st.i * W - 4), height: 56, rx: 10, cls: 'v-region blue' }, 'bg');
       const bigStart = st.placed ? st.i + 1 : st.i, bigEnd = st.placed ? n : scanned;

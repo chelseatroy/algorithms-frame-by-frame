@@ -120,7 +120,7 @@ print(f"n = 10,000: about {seconds * (10_000 / 300) ** 3 / 3600:,.0f} hours")</t
 
 <h2>The best split only moves right</h2>
 <p>Look at where the best splits fall. Add a letter to the end of a run, and its best split stays put or moves right. Take a letter off the front, and the same. Here are the best splits for every run in all of Table I:</p>
-<div data-walk="fig-monotone" data-caption="Each square is a run of Table I's symbols, from the row's letter to the column's letter. Its colour says where the best split for that run falls."></div>
+<div data-walk="fig-monotone" data-caption="Each square is a run of Table I's symbols, from the row's letter to the column's letter. Its color says where the best split for that run falls."></div>
 \[ \text{best}(i, j-1) \;\le\; \text{best}(i, j) \;\le\; \text{best}(i+1, j) \]
 <p class="say-it"><b>Say it:</b> “best of i, j minus one is at most best of i, j, which is at most best of i plus one, j.” In the table, a cell's best split lies between the best splits of the cell to its left and the cell below it.</p>
 <pre class="code">best[i][j - 1] &lt;= best[i][j] &lt;= best[i + 1][j]</pre>
@@ -135,7 +135,7 @@ for trial in range(5):
     q = [rnd.random() for _ in range(40)]
     print("Random 40 letters:", splits_move_right(best_alphabetical(q, count=True)[1]))</textarea>
 </div>
-<p>Donald Knuth proved in 1971 that it always holds for codes like these, and used it: when filling cell (i, j), the cells to its left and below are already done, so try only the splits between their two answers. Switch the walkthrough above to “Only between neighbours' splits” and compare the count of splits tried.</p>
+<p>Donald Knuth proved in 1971 that it always holds for codes like these, and used it: when filling cell (i, j), the cells to its left and below are already done, so try only the splits between their two answers. Switch the walkthrough above to “Only between neighbors' splits” and compare the count of splits tried.</p>
 <p>Why that's about n² in all: along one diagonal of the table, all the runs of one length d, the ranges tried are from best(i, i + d − 1) to best(i + 1, i + d). Each range ends where the next one starts, so they add up, end to end, to at most the whole alphabet:</p>
 \[ \sum_{i} \big[\, \text{best}(i+1, i+d) - \text{best}(i, i+d-1) + 1 \,\big] \;\le\; 2n \]
 <p class="say-it"><b>Say it:</b> “the sum over i, of best of i plus one, i plus d, minus best of i, i plus d minus one, plus one, is at most two n.” The middle terms cancel in pairs, leaving the last minus the first, plus one per run.</p>

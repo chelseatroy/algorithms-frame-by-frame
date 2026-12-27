@@ -216,8 +216,8 @@ for busy in [('F','G'), ('C','E'), ('C','D')]:
 <div class="quiz">
   <div class="q"><p>A tempting fix: add a big constant \(c\) to every edge so that all lengths become non-negative, then run Dijkstra. Does that give the right shortest paths?</p></div>
   <div class="opts">
-    <button class="opt" data-why="Every path's length goes up by \(c\) times its number of edges, so paths with more edges get penalised more. In the predict card above, s→x gains \(c\) while s→y→x gains \(2c\), so with \(c = 2\) the direct edge wins (4 vs. 5) even though the two-edge route is truly shorter.">Yes, every path shifts by the same amount, so the order is preserved.</button>
-    <button class="opt" data-right data-why="A path with \(k\) edges gains \(kc\). Paths with different numbers of edges shift by different amounts, so the shortest path can change. (Johnson's algorithm makes a reweighting that does work, using vertex potentials found by Bellman–Ford.)">No: paths with more edges get penalised more, so the answer can change.</button>
+    <button class="opt" data-why="Every path's length goes up by \(c\) times its number of edges, so paths with more edges get penalized more. In the predict card above, s→x gains \(c\) while s→y→x gains \(2c\), so with \(c = 2\) the direct edge wins (4 vs. 5) even though the two-edge route is truly shorter.">Yes, every path shifts by the same amount, so the order is preserved.</button>
+    <button class="opt" data-right data-why="A path with \(k\) edges gains \(kc\). Paths with different numbers of edges shift by different amounts, so the shortest path can change. (Johnson's algorithm makes a reweighting that does work, using vertex potentials found by Bellman–Ford.)">No: paths with more edges get penalized more, so the answer can change.</button>
     <button class="opt" data-why="Dijkstra would run fine. The problem is that it would answer a different question than the one we asked.">No, because Dijkstra can't run on the shifted graph.</button>
   </div>
 </div>

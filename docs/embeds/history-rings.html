@@ -470,7 +470,7 @@ SEGMENTS.forEach(seg => {
   const items = [{ text: CHAPTER_TITLES[seg.key], cls: "wedge-chapter-tag" }]
     .concat(CHAPTER_THEMES[seg.key].map(line => ({ text: line, cls: "wedge-theme" })));
   // A slice wider than a half circle (a part page with one slice is the whole circle) would give an arc that
-  // starts and ends at the same point, so its labels sit on a 120° arc centred on the slice instead.
+  // starts and ends at the same point, so its labels sit on a 120° arc centered on the slice instead.
   const wide = seg.end - seg.start > 180;
   const a1 = wide ? mid - 60 : seg.start + ARC_PAD_DEG, a2 = wide ? mid + 60 : seg.end - ARC_PAD_DEG;
   items.forEach((item, idx) => {

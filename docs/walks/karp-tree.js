@@ -1,5 +1,5 @@
 // Karp's 21 NP-complete problems (1972) as a radial tree (after Manuel Lima's The Book of Trees).
-// SAT at the centre; each ring outward is one more reduction away. The tree follows the nesting in
+// SAT at the center; each ring outward is one more reduction away. The tree follows the nesting in
 // Wikipedia's "Karp's 21 NP-complete problems"; each child was reduced FROM its parent.
 (function () {
   const TREE = ['SAT', [
@@ -68,14 +68,14 @@
         body: d === 1
           ? `<p>Karp reduced SAT to three problems. Each one is now NP-complete: a fast algorithm for it would, through the reduction, be a fast algorithm for SAT.</p>`
           : `<p>${ring.map((n) => `<b>${n.name}</b> (from ${n.parent.name})`).join(', ')}.</p>
-             <p>Every new problem is hard because its parent is, and its parent's parent, all the way back to the centre.</p>`,
+             <p>Every new problem is hard because its parent is, and its parent's parent, all the way back to the center.</p>`,
         state: { depth: d, fresh: d },
       });
     }
     out.push({
       title: 'Problems you have met',
       body: `<p>Green marks the problems this chapter has used. Some of its routes differ from Karp's (here, Vertex Cover came from 3SAT), and that's fine: any chain of reductions back to SAT is a proof.</p>
-        <p>Read the tree in the other direction too. <b>A fast algorithm for any one of these problems would run backward through the branches to the centre</b>, and from SAT to every problem in NP. That's why no one expects to find one.</p>`,
+        <p>Read the tree in the other direction too. <b>A fast algorithm for any one of these problems would run backward through the branches to the center</b>, and from SAT to every problem in NP. That's why no one expects to find one.</p>`,
       state: { depth: MAXD, met: true },
     });
     return out;
@@ -98,7 +98,7 @@
       const [x, y] = xy(n.a, n.depth * RING);
       S.put(`n${i}`, 'g', { cls: `v-node ${shown ? cls : ''}`, pos: [x, y], style: `opacity:${shown ? 1 : 0};transition:opacity .5s` }, 'nodes');
       S.put(`n${i}:c`, 'circle', { parent: `n${i}`, r: n.depth ? 7 : 12 });
-      // Labels point outward from the centre; on the left half they read right-to-left from the node.
+      // Labels point outward from the center; on the left half they read right-to-left from the node.
       const right = n.name === '0–1 integer programming' ? false : Math.sin(n.a) >= -0.05;  // that one has room on the left
       const [lx, ly] = n.depth ? xy(n.a, n.depth * RING + 12) : [CX, CY + 30];
       S.put(`l${i}`, 'text', { x: lx, y: ly + 4, 'text-anchor': n.depth ? (right ? 'start' : 'end') : 'middle', text: n.name,

@@ -128,7 +128,7 @@
       else { cancels++; for (const key of Object.keys(c)) { c[key]--; if (!c[key]) delete c[key]; } what = `${x} is new and both counters are taken. ${x} cancels against one of each: subtract 1 from every counter, and free any that reach 0.`; }
       steps.push({ title: `Item ${i + 1}: ${x}`, body: `<p>${what}</p>`, state: { i, c: { ...c } } });
     });
-    steps[steps.length - 1].body += `<p>a appeared 8 times in 15; its counter says 5. There were ${cancels} cancelling steps, and each one threw away 3 items: the newcomer and one copy of each counted item. That can happen at most 15 / 3 = 5 times, so no count is short by more than 5.</p>`;
+    steps[steps.length - 1].body += `<p>a appeared 8 times in 15; its counter says 5. There were ${cancels} canceling steps, and each one threw away 3 items: the newcomer and one copy of each counted item. That can happen at most 15 / 3 = 5 times, so no count is short by more than 5.</p>`;
     return {
       title: 'Misra and Gries’s counters', w: 560, h: 200, steps,
       render({ S }, st) {

@@ -83,8 +83,8 @@
     steps.push({
       title: `Run it ${RUNS.toLocaleString()} more times`,
       body: `<p>Each run picks different pivots, so different squares light up. Now each square shows <b>how often</b> its pair was compared, out of ${RUNS.toLocaleString()} runs.</p>
-        <p>Colours group the squares by chance: blue for two in three or more, amber for 40% up to that, white for less.</p>
-        <p>Neighbours like 4 and 5 are compared every time. Values far apart, like 1 and 8, are compared only about a quarter of the time.</p>`,
+        <p>Colors group the squares by chance: blue for two in three or more, amber for 40% up to that, white for less.</p>
+        <p>Neighbors like 4 and 5 are compared every time. Values far apart, like 1 and 8, are compared only about a quarter of the time.</p>`,
       state: { freq, show: 'freq' },
     });
     steps.push({
