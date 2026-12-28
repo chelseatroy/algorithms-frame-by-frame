@@ -45,6 +45,16 @@ for people in [2, 10, 100, 10_000]:
 <pre class="code">(9 + 5) % 12 == 2</pre>
 <p>Adding, subtracting and multiplying all work as usual, as long as you take the remainder at the end, or at any step along the way; that's what keeps the numbers small. Dividing is different. Dividing by a means multiplying by a number d with a × d ≡ 1, and mod 40, 7 has one (7 × 23 = 161 ≡ 1) but 8 doesn't, because 8 shares a factor with 40.</p>
 
+<div class="quiz">
+  <div class="q"><p>On the 12-hour clock, which of these numbers has an inverse?</p></div>
+  <div class="opts">
+    <button class="opt" data-why="The multiples of 3 mod 12 are 0, 3, 6 and 9, and never 1. 3 shares the factor 3 with 12.">3</button>
+    <button class="opt" data-right data-why="5 × 5 = 25 ≡ 1 (mod 12), so 5 is its own inverse. 5 shares no factor with 12.">5</button>
+    <button class="opt" data-why="The multiples of 8 mod 12 are 0, 4 and 8, and never 1. 8 shares the factor 4 with 12.">8</button>
+    <button class="opt" data-why="The multiples of 10 mod 12 are all even, so never 1. 10 shares the factor 2 with 12.">10</button>
+  </div>
+</div>
+
 <h2>Euclid's algorithm</h2>
 <p>The greatest common divisor of two numbers is found without factoring either one. Any number that divides a and b also divides a − b, and so a mod b. So gcd(a, b) = gcd(b, a mod b), and the numbers shrink fast.</p>
 <div data-walk="euclid"></div>
@@ -52,6 +62,11 @@ for people in [2, 10, 100, 10_000]:
 <p class="say-it"><b>Say it:</b> “g c d of a and b equals g c d of b and a mod b; g c d of a and zero is a.”</p>
 <pre class="code">while b:
     a, b = b, a % b</pre>
+<div class="predict" data-key="gcd-252">
+  <p>Find gcd(252, 198) by hand with Euclid's algorithm. Then write 252/198 in lowest terms.</p>
+  <div class="reveal"><p><b>The gcd is 18, and the fraction is 14/11.</b> The remainders are 252 mod 198 = 54, then 198 mod 54 = 36, then 54 mod 36 = 18, then 36 mod 18 = 0. The last one before 0 is the gcd. Divide the top and the bottom by 18 to get 14/11. You never had to factor either number.</p></div>
+</div>
+
 <p>Run the same steps while tracking how each remainder is built from a and b, and you get numbers x and y with a × x + b × y = gcd(a, b). When the gcd is 1, that x is a's inverse mod b. This is how RSA computes its secret key.</p>
 <div class="py" data-title="Euclid, extended, and inverses">
 <textarea class="src">def gcd(a, b):
@@ -90,6 +105,12 @@ print("inverse of 7 mod 40:", inverse(7, 40), "and 7 ×", inverse(7, 40), "mod 4
 \[ \text{multiplications} \;\le\; 2 \log_2 e \]
 <p class="say-it"><b>Say it:</b> “the number of multiplications is at most two log base two of e.”</p>
 <pre class="code">count &lt;= 2 * math.log2(e)</pre>
+<p>The count in our walkthrough and code can come out up to 2 higher than this. They start from c = 1, so the first squaring and the first multiplication only multiply by 1, and we count those too.</p>
+<div class="predict" data-key="power-100">
+  <p>You want 7<sup>100</sup> mod n. In binary, 100 is 1100100. Start with c = 1, as in the walkthrough. How many times do you square, and how many times do you multiply by 7?</p>
+  <div class="reveal"><p><b>7 squarings and 3 multiplications by 7: 10 steps in all.</b> There's one squaring for each of the 7 binary digits, and one more multiplication for each of the three 1s. Multiplying by 7 over and over would take 99.</p></div>
+</div>
+
 <div class="py" data-title="Repeated squaring">
 <textarea class="src">def power_mod(m, e, n):
     """Rivest, Shamir and Adleman's 'exponentiation by repeated squaring and multiplication': read e's binary digits
@@ -132,6 +153,67 @@ print("cipher:", cipher)
 print("decrypted:", back.to_bytes((back.bit_length() + 7) // 8, "big").decode())</textarea>
 </div>
 
+<h3>Try it: crack a small key</h3>
+<p>RSA is only as safe as its n is hard to factor. This key's n is small enough to factor by trying divisors. Write <code>crack(n, e, cipher)</code>: given only the public key and one locked number, return the number that was locked. In Python, <code>pow(e, -1, phi)</code> gives the inverse of e mod phi. When it works, you can read the message.</p>
+<div class="py exercise" data-title="Try it: crack">
+<textarea class="src">def crack(n, e, cipher):
+    """n = p × q for two different primes, small enough to find. Return the message that was locked with (n, e)."""
+    # Your code here
+    pass
+
+public_key = (3233, 17)
+intercepted = [3165, 1486, 641, 28, 1992, 604, 1307, 1859, 597]
+letters = [crack(*public_key, c) for c in intercepted]
+if None not in letters:
+    print("The message:", "".join(chr(m) if 0 &lt;= m &lt; 1_114_112 else "?" for m in letters))</textarea>
+<pre class="tests">from booktest import fail, line_budget, TooSlow
+
+for p, q, e, m in [(61, 53, 17, 65), (3, 11, 7, 4), (11, 3, 3, 32), (101, 113, 3533, 9726), (61, 53, 17, 0), (61, 53, 17, 61),
+                   (1_009, 2_003, 65_537, 1_234_567)]:
+    n, phi = p * q, (p - 1) * (q - 1)
+    c = pow(m, e, n)
+    got = crack(n, e, c)
+    if got == m:
+        continue
+    call = f"crack({n}, {e}, {c})"
+    if got is None:
+        fail(f"{call} returned None. Return the message you found.")
+    hint = "Three steps: find p and q, compute d = pow(e, -1, phi) with phi = (p - 1) * (q - 1), then compute pow(cipher, d, n)."
+    if got == pow(e, -1, phi):
+        hint = "That's d, the secret key. Use it to unlock the cipher: pow(cipher, d, n)."
+    elif got == pow(c, e, n):
+        hint = "That locks the cipher a second time with e. Unlocking needs d, the inverse of e mod phi."
+    else:
+        for wrong, name in [(n, "n"), (n - 1, "n - 1")]:
+            try:
+                if got == pow(c, pow(e, -1, wrong), n):
+                    hint = f"It looks like you took the inverse of e mod {name}. Take it mod phi = (p - 1) * (q - 1), which needs p and q."
+            except ValueError:
+                pass
+    fail(f"{call} should return {m}, but your code returned {got!r}.\n\n{hint}")
+
+p, q, e, m = 10_007, 10_009, 65_537, 20_231_218
+try:
+    got, _ = line_budget(crack, 300_000, p * q, e, pow(m, e, p * q))
+except TooSlow:
+    fail(f"With n = {p * q:,}, your code ran more than 300,000 lines of Python, and the tests stopped it. "
+         "Look for a number that divides n, starting from 2, and stop at the first one. It's at most the square root of n: about 10,000 here.")
+if got != m:
+    fail(f"With n = {p * q:,}, crack returned {got!r} instead of {m}. The smaller prime is {p:,}, so keep looking that far.")
+print("All tests passed.")</pre>
+<pre class="solution">def crack(n, e, cipher):
+    p = 2
+    while n % p:                      # the first number that divides n is one of its two primes
+        p += 1
+    q = n // p
+    d = pow(e, -1, (p - 1) * (q - 1))
+    return pow(cipher, d, n)
+
+public_key = (3233, 17)
+intercepted = [3165, 1486, 641, 28, 1992, 604, 1307, 1859, 597]
+print("The message:", "".join(chr(crack(*public_key, c)) for c in intercepted))</pre>
+</div>
+
 <h2>Finding 100-digit primes</h2>
 <p>RSA needs secret primes, so each user must find their own: pick random 100-digit odd numbers until one is prime. Factoring each candidate is hopeless. Instead, use a fact about primes. Fermat's little theorem says that if n is prime, a<sup>n−1</sup> ≡ 1 (mod n) for every a from 1 to n − 1. So a single a with a<sup>n−1</sup> ≢ 1 proves n composite, without finding a factor.</p>
 <p>The trouble is that some composites pass for every a that shares no factor with them. These are the Carmichael numbers, and the smallest is 561 = 3 × 11 × 17.</p>
@@ -151,6 +233,15 @@ print("561 = 3 × 11 × 17, bases 2, 5, 7:", [fermat_says_prime(561, a) for a in
 for _ in range(s - 1):
     x = x * x % n</pre>
 <p>Rabin proved that for a composite n, at least three quarters of the possible bases a expose it. So 20 random bases that all pass leave a chance of at most 1 in 4<sup>20</sup>, about one in a trillion, that n is composite.</p>
+
+<div class="quiz">
+  <div class="q"><p>You run Miller and Rabin's check on a 100-digit number with 11 random bases. Ten of them pass, and one says “composite.” What do you know?</p></div>
+  <div class="opts">
+    <button class="opt" data-why="The bases aren't votes. A prime passes for every base, so one failure proves the number is composite.">It's probably prime, since 10 of 11 bases passed.</button>
+    <button class="opt" data-right data-why="A prime passes for every base, so one failure is a proof. A pass only means that this base couldn't tell.">It's composite.</button>
+    <button class="opt" data-why="More bases help when they all pass, because a pass proves nothing. A single failure already settles it: the number is composite.">You need more bases to be sure.</button>
+  </div>
+</div>
 
 <h3>Back to CESG</h3>
 <p>Ellis's “others” were his colleagues. In November 1973 Clifford Cocks wrote a CESG note with a method that Ellis called “essentially the RSA Algorithm”: two large primes, their product published, and security resting “in the difficulty of factorising N.” In January 1974 Malcolm Williamson wrote up another scheme, and later the key exchange now known by the names of Whitfield Diffie and Martin Hellman, who published it in 1976. Ellis was firm about credit: “I should like to take this opportunity of reaffirming that the credit belongs to Malcolm Williamson.”</p>

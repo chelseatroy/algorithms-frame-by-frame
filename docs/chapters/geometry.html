@@ -69,14 +69,86 @@ print("(0,0)-(4,4) and (0,4)-(4,0) cross:", segments_cross((0, 0), (4, 4), (0, 4
 print("(0,0)-(1,1) and (2,0)-(3,1) cross:", segments_cross((0, 0), (1, 1), (2, 0), (3, 1)))</textarea>
 </div>
 
+<h3>Try it: is the point in the triangle?</h3>
+<p>Write <code>in_triangle(p, a, b, c)</code>, using only <code>orient</code>. Return True if p is inside the triangle or on its edge. The corners can come in either order, clockwise or counterclockwise.</p>
+<div class="py exercise" data-title="Try it: in_triangle">
+<textarea class="src">def orient(a, b, c):
+    """Positive for a left turn, negative for a right turn, 0 for a straight line."""
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+def in_triangle(p, a, b, c):
+    """Is p inside the triangle with corners a, b, c, or on its edge?"""
+    # Your code here
+    pass</textarea>
+<pre class="tests">from booktest import fail
+
+def _o(a, b, c):
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+def _want(p, a, b, c):
+    s = [_o(a, b, p), _o(b, c, p), _o(c, a, p)]
+    return min(s) &gt;= 0 or max(s) &lt;= 0
+
+A, B, C = (0, 0), (6, 0), (0, 6)
+def check(p, a, b, c, hint):
+    got, want = in_triangle(p, a, b, c), _want(p, a, b, c)
+    if got is None:
+        fail(f"in_triangle({p}, {a}, {b}, {c}) returned None. Return True or False.")
+    if bool(got) != want:
+        fail(f"in_triangle({p}, {a}, {b}, {c}) should return {want}, but your code returned {got!r}.\n\n{hint}")
+
+inside = "Walk around the triangle, a to b to c and back to a. A point inside is on the same side of all three edges."
+cw = "These corners go clockwise, so a point inside is to the right of every edge instead of the left. Accept either, as long as all three agree."
+edge = "This point is on an edge, so one of the three turns is 0. A 0 agrees with either side."
+line = "This point is on the line through an edge, but beyond its end. A 0 isn't enough on its own: the other two turns still have to agree."
+check((1, 1), A, B, C, inside)
+check((5, 5), A, B, C, inside)
+check((-1, 1), A, B, C, inside)
+check((1, -1), A, B, C, inside)
+check((1, 1), A, C, B, cw)
+check((5, 5), A, C, B, cw)
+check((3, 0), A, B, C, edge)
+check((3, 3), A, C, B, edge)
+check((0, 0), A, B, C, "A corner is on the edge of the triangle, so it counts.")
+check((8, 0), A, B, C, line)
+check((0, -2), A, C, B, line)
+tri = [((0, 0), (7, 2), (3, 8)), ((9, 1), (1, 3), (6, 9)), ((-4, -4), (5, -3), (0, 4))]
+for a, b, c in tri:
+    for x, y, z in [(a, b, c), (c, b, a), (b, c, a)]:
+        for px in range(-5, 11):
+            for py in range(-5, 11):
+                check((px, py), x, y, z, inside + " The three turns must all be 0 or more, or all be 0 or less.")
+print("All tests passed.")</pre>
+<pre class="solution">def orient(a, b, c):
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+def in_triangle(p, a, b, c):
+    turns = [orient(a, b, p), orient(b, c, p), orient(c, a, p)]
+    return min(turns) &gt;= 0 or max(turns) &lt;= 0      # the same side of all three edges; 0 means on the edge's line</pre>
+</div>
+
 <h2>The convex hull</h2>
 <p>The convex hull of a set of points is the smallest convex shape that contains them all: stretch a rubber band around the points and let it go. Ronald Graham (1972) found it by sorting the points by angle around the lowest one. A. M. Andrew (1979) sorted them left to right instead, which needs only turn tests. Build the lower edge of the hull left to right, keeping a chain of points. Before adding each new point, pop points off the chain until the last two points and the new one turn left. Then do the same right to left for the upper edge.</p>
 <div data-walk="convex-hull"></div>
+<div class="predict" data-key="hull-pop">
+  <p>You're building the lower edge. The chain is (0, 0), (2, 0), (4, 1), (5, 3), and the next point is (6, 0). Which points get popped?</p>
+  <div class="reveal"><p><b>(5, 3), then (4, 1), then (2, 0).</b> Going from (4, 1) to (5, 3) to (6, 0) turns right, so (5, 3) goes. Going from (2, 0) to (4, 1) to (6, 0) turns right too, so (4, 1) goes. Then (0, 0), (2, 0) and (6, 0) are on one line. That isn't a left turn either, so (2, 0) goes. The chain is now (0, 0), (6, 0).</p></div>
+</div>
+
 <p>Each point is pushed once and popped at most once, so after sorting the two passes take time proportional to n. Sorting takes n log n, so the whole method does too.</p>
 
 <h2>Sweeping a line</h2>
 <p>Do any two of n segments cross? Checking every pair takes n × (n − 1) / 2 tests. Michael Shamos and Dan Hoey (1976) swept a vertical line across the plane from left to right. At any moment the line cuts some segments, in order from bottom to top. Two segments that cross must be next to each other in that order just before they cross, so only neighbors need checking. Neighbors change only when a segment starts or ends.</p>
 <div data-walk="sweep"></div>
+<div class="quiz">
+  <div class="q"><p>From bottom to top, the sweep line cuts segments A, B, C and D. None of the checks so far found a crossing. Now B ends. What do you check?</p></div>
+  <div class="opts">
+    <button class="opt" data-why="An ending changes the order too. With B gone, A and C are next to each other for the first time, so check them.">Nothing. No new segment has started.</button>
+    <button class="opt" data-right data-why="With B gone, A and C are neighbors for the first time. C and D were neighbors already, so that pair has been checked.">A against C.</button>
+    <button class="opt" data-why="A and D aren't neighbors, so they can't be the next to cross. C and D were already neighbors, so that pair has been checked. Only A and C are new neighbors.">Every pair among A, C and D.</button>
+  </div>
+</div>
+
 <p>With 2n events and a few checks per event, the sweep does about n checks instead of n²/2. Keep the order in a balanced search tree (<a href="#search-trees">Search Trees</a>) and each event takes log n steps. The code below uses a plain list instead, which is simpler and still makes few checks. Jon Bentley and Thomas Ottmann (1979) extended the sweep to report every crossing, not just the first.</p>
 <div class="py" data-title="A sweep over 2,000 segments">
 <textarea class="src">import random, bisect
@@ -167,6 +239,15 @@ for i, (name, _, _) in enumerate(PUMPS):
 </div>
 <p>Join every pair of points whose cells share a side, and you get the Delaunay triangulation, named for Boris Delaunay, who studied it in 1934. Its triangles are the ones whose circle through all three corners has no other point inside. Steven Fortune (1987) built the whole Voronoi diagram with a sweep line in time proportional to n log n. The slow version below checks every triple, which is fine for 13 pumps.</p>
 <div data-walk="fig-voronoi"></div>
+<div class="quiz">
+  <div class="q"><p>Exactly three pumps' cells meet at a corner. What do you know about those three pumps?</p></div>
+  <div class="opts">
+    <button class="opt" data-why="They're the same distance from the corner, not from each other. The triangle they make can have any shape.">They're all the same distance from each other.</button>
+    <button class="opt" data-right data-why="The corner is on the edge of all three cells, so it's equally far from all three pumps, and no other pump is as close. So the circle around the corner through the three pumps has no other pump inside it, which is what makes them a Delaunay triangle.">They're all the same distance from the corner, and they form a Delaunay triangle.</button>
+    <button class="opt" data-why="The cells say which pump is closest to each place on the map. The corner is equally far from these three pumps, but any of them could have a closer neighbor elsewhere.">They're the three pumps closest to each other.</button>
+  </div>
+</div>
+
 <div class="py" data-title="The Delaunay triangulation, slowly">
 <textarea class="src">from itertools import combinations
 

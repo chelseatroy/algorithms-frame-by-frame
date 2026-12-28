@@ -5,19 +5,20 @@
 
   // ------------------------------------------------------------ contents
   // ready: written. Others show their plan, so the whole scope of the book is visible.
+  // questions: the one to three most important questions the part answers. Two lines at most on the home page.
   const PARTS = [
-    { name: 'Foundations', blurb: 'How to tell that an algorithm is right and how fast it is, and the ideas every later part uses.' },
-    { name: 'Design Techniques', blurb: 'Ways to build an algorithm: split the problem, flip coins, or fill in a table.' },
-    { name: 'Data Structures for Speed', blurb: 'The parts inside fast algorithms, and the promises each one makes about time.' },
-    { name: 'Graphs', blurb: 'Searching, routing, connecting, pushing flow through networks, and pairing things up.' },
-    { name: 'Optimization', blurb: 'The best answer under constraints, as a walk around a many-sided shape.' },
-    { name: 'Hard Problems', blurb: 'What no one knows how to solve fast, how to prove it, and what to do instead.' },
-    { name: 'Beyond the Basics', blurb: 'Text, data streams and shapes: algorithms that industry leans on.' },
+    { name: 'Foundations', questions: 'How do you know an algorithm always works? How does its time grow with the input?' },
+    { name: 'Design Techniques', questions: 'How do you come up with a fast algorithm? When is the obvious choice the right one?' },
+    { name: 'Data Structures for Speed', questions: 'How do you find one item among millions, fast? How do you keep it fast as items change?' },
+    { name: 'Graphs', questions: 'What’s the shortest route? The cheapest way to connect everything? The most a network can carry?' },
+    { name: 'Optimization', questions: 'How do you find the best plan among too many to try? How do you prove nothing beats it?' },
+    { name: 'Hard Problems', questions: 'Which problems can no one solve fast? How do you know you have one? What do you do then?' },
+    { name: 'Beyond the Basics', questions: 'How do you search text, keep a secret, or outline a shape? What if the data won’t fit in memory?' },
   ];
   // part: index into PARTS. adv: from the advanced course, so a reader of the first course can skip it.
   const CHAPTERS = [
-    { slug: 'contents', part: -1, front: true, title: 'Contents and Review Status', blurb: 'Every chapter, whether it’s ready for review, and how many people have reviewed it.', walks: [] },
-    { slug: 'history', part: -1, front: true, title: 'A Tree-Ring History', blurb: 'The stories behind the book’s algorithms, placed in time: who needed each answer, and which ideas unlocked which.', walks: [] },
+    { slug: 'contents', part: -1, front: true, title: 'Review Status', blurb: 'A table indicating review status for each chapter.', walks: [] },
+    { slug: 'history', part: -1, front: true, title: 'A Tree-Ring History', blurb: 'A visual representation of the stories behind the book’s algorithms (major work in progress).', walks: [] },
 
     { slug: 'reasoning', part: 0, title: 'Reasoning About Algorithms', blurb: 'Loop invariants, proofs of correctness, and asymptotic growth.', walks: ['insertion-sort', 'trace-insertion-sort', 'code-insertion-sort', 'fig-reasoning'],
       plan: ['Insertion sort, traced with its loop invariant', 'Big-O, Ω and Θ as "eventually, up to a constant"', 'Watching n log n, n² and 2ⁿ race'] },
@@ -76,7 +77,7 @@
     return out;
   };
   const NUM = numbered();
-  const eyebrow = (c) => c.front ? 'Front matter' : `Part ${c.part + 1} · ${esc(PARTS[c.part].name)} · chapter ${NUM[c.slug]}${c.adv ? ' · Advanced' : ''}`;
+  const eyebrow = (c) => c.front ? 'Frontmatter' : `Part ${c.part + 1} · ${esc(PARTS[c.part].name)} · chapter ${NUM[c.slug]}${c.adv ? ' · Advanced' : ''}`;
   // Old addresses that still work.
   const MOVED = { 'data-structures': 'hashing' };
 
@@ -158,7 +159,7 @@
       return `<tr><td class="n">${NUM[c.slug]}</td><td>${canRead(c) ? `<a href="#${c.slug}">${esc(c.title)}</a>` : esc(c.title)}${c.adv ? ' <i class="adv">Advanced</i>' : ''}` +
         `${who ? `<span class="who">${who}</span>` : ''}</td><td>${pill(c)}${owner() && READY.has(c.slug) ? releaseButton(c.slug) : ''}</td>${count('reviewers')}${count('accuracy')}${count('pedagogy')}</tr>`;
     };
-    return `<div class="page wide status-page"><p class="eyebrow">Front matter</p><h1>Contents and Review Status</h1>
+    return `<div class="page wide status-page"><p class="eyebrow">Frontmatter</p><h1>Review Status</h1>
       <p class="lede">${LOCAL ? 'Statuses load on the live site. On this computer, every chapter is open.' : `${out} of ${all.length} chapters ${out === 1 ? 'is' : 'are'} ready for review. The rest are drafts, and will open here as they’re finished.`}</p>
       ${status.failed && !LOCAL ? '<p class="note">The server that keeps the review counts isn’t answering, so this page may be out of date.</p>' : ''}
       <p><b>To review a chapter:</b> open one that’s ready and click <b>✎ Review this page</b> in the corner. Comment on as much as you like. When you’ve finished, say whether you were reviewing for <b>accuracy</b> (is it correct?), <b>pedagogy</b> (does it teach well?) or both, and click <b>I’ve reviewed this chapter</b>. Someone who reviews for both counts once as a reviewer, and once in each column.</p>
@@ -196,10 +197,10 @@
   function renderToc(current) {
     const toc = document.getElementById('toc');
     let html = `<a class="home" href="#" ${current ? '' : 'aria-current="page"'}>Contents</a>`;
-    html += '<h3>Front matter</h3><ol>' + CHAPTERS.filter((c) => c.front).map((c) =>
+    html += '<h3>Frontmatter</h3><ol>' + CHAPTERS.filter((c) => c.front).map((c) =>
       `<li><a href="#${c.slug}" ${c.slug === current ? 'aria-current="page"' : ''}><span class="n"></span><span class="t">${esc(c.title)}</span></a></li>`).join('') + '</ol>';
     for (const [k, p] of PARTS.entries()) {
-      html += `<h3><a class="part-link" href="#part-${k + 1}" ${current === 'part-' + (k + 1) ? 'aria-current="page"' : ''}>Part ${k + 1}<b>${esc(p.name)}</b></a></h3><ol>`;
+      html += `<h3><a class="part-link" href="#part-${k + 1}" ${current === 'part-' + (k + 1) ? 'aria-current="page"' : ''}>Part ${k + 1}<b>${esc(p.name)}</b></a></h3><ol data-part="${k + 1}">`;
       for (const c of CHAPTERS.filter((c) => c.part === k)) {
         html += `<li class="${READY.has(c.slug) && (LOCAL || released(c.slug)) ? '' : 'planned'}"><a href="#${c.slug}" ${c.slug === current ? 'aria-current="page"' : ''}>` +
           `<span class="n">${NUM[c.slug]}</span><span class="t">${esc(c.title)}${c.adv ? ' <i class="adv">Advanced</i>' : ''}</span></a></li>`;
@@ -212,7 +213,7 @@
   // ------------------------------------------------------------ pages
 
   function home() {
-    const part = (p, k) => `<section class="volume"><h2><a href="#part-${k + 1}">${esc(p.name)}</a></h2><p class="meta">Part ${k + 1} · ${esc(p.blurb)}</p><ul class="chapters">` +
+    const part = (p, k) => `<section class="volume" data-part="${k + 1}"><h2><a href="#part-${k + 1}">${esc(p.name)}</a></h2><p class="meta">Part ${k + 1} · ${esc(p.questions)}</p><ul class="chapters">` +
       CHAPTERS.filter((c) => c.part === k).map((c) => `<li><a href="#${c.slug}"><span class="n">${NUM[c.slug]}</span>` +
         `<span><span class="t">${esc(c.title)}${c.adv ? ' <i class="adv">Advanced</i>' : ''}</span><span class="b">${esc(c.blurb)}</span></span>` +
         `${pill(c)}</a></li>`).join('') +
@@ -220,7 +221,6 @@
     return `<div class="page wide">
       <div class="cover">
         <div>
-          <p class="eyebrow">A walkthrough-first algorithms book</p>
           <h1>Algorithms in Motion</h1>
           <p class="lede">Every algorithm in this book runs in front of you, one step at a time, with the reasoning written beside each step. Step forward, step back, predict what happens next, then run the Python yourself.</p>
           <div class="legend" aria-label="Color key">
@@ -237,7 +237,7 @@
         <div><b>Run it</b>Code cells run Python right in the page. Edit them, break them, and try your own inputs.</div>
       </div>
       <p class="adv-note">Chapters marked <i class="adv">Advanced</i> go beyond a first course in algorithms.</p>
-      <section class="volume front"><h2>Front matter</h2><ul class="chapters">${CHAPTERS.filter((c) => c.front).map((c) =>
+      <section class="volume front"><h2>Frontmatter</h2><ul class="chapters">${CHAPTERS.filter((c) => c.front).map((c) =>
         `<li><a href="#${c.slug}"><span class="n"></span><span><span class="t">${esc(c.title)}</span><span class="b">${esc(c.blurb)}</span></span></a></li>`).join('')}</ul></section>
       <div class="volumes">${PARTS.map(part).join('')}</div>
     </div>`;
@@ -255,8 +255,8 @@
       <div class="embed" data-embed="embeds/history-rings.html?part=${k + 1}&title=${encodeURIComponent('Part ' + (k + 1) + ': ' + p.name)}" data-title="Tree-ring history of ${esc(p.name)}"></div>`
       : stories === 1 ? `<p>This part has one story in the <a href="#history">tree-ring history</a> so far.</p>`
       : `<p>None of this part's chapters tells its history yet, so it has no slices in the <a href="#history">tree-ring history</a> so far.</p>`;
-    return `<div class="page wide part-page"><p class="eyebrow">Part ${k + 1}</p><h1>${esc(p.name)}</h1>
-      <p class="lede">${esc(p.blurb)}</p>
+    return `<div class="page wide part-page" data-part="${k + 1}"><p class="eyebrow">Part ${k + 1}</p><h1>${esc(p.name)}</h1>
+      <p class="lede">${esc(p.questions)}</p>
       ${history}
       <ul class="chapters">${chapters.map((c) => `<li><a href="#${c.slug}"><span class="n">${NUM[c.slug]}</span>` +
         `<span><span class="t">${esc(c.title)}${c.adv ? ' <i class="adv">Advanced</i>' : ''}</span><span class="b">${esc(c.blurb)}</span></span>` +
@@ -272,9 +272,9 @@
       <p>The finished chapters show what each one will look like: try <a href="#dynamic-programming">Dynamic Programming</a> or <a href="#reductions">Intractability and Reductions</a>.</p></div></div>`;
   }
 
-  // Reading order for Previous / Next: the front matter, then each part's opening page before its chapters.
+  // Reading order for Previous / Next: the frontmatter, then each part's opening page before its chapters.
   const ORDER = [
-    ...CHAPTERS.filter((c) => c.front).map((c) => ({ slug: c.slug, title: c.title, label: 'Front matter' })),
+    ...CHAPTERS.filter((c) => c.front).map((c) => ({ slug: c.slug, title: c.title, label: 'Frontmatter' })),
     ...PARTS.flatMap((p, k) => [{ slug: `part-${k + 1}`, title: p.name, label: `Part ${k + 1}` },
       ...CHAPTERS.filter((c) => c.part === k).map((c) => ({ slug: c.slug, title: c.title, label: NUM[c.slug] }))]),
   ];

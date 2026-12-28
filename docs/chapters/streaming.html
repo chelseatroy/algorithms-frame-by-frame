@@ -55,6 +55,10 @@ print("After 1,000 events, the byte says", count)</textarea>
 <pre class="code">if random() &lt; (a / (a + 1)) ** v: v += 1
 estimate = a * ((1 + 1 / a) ** v - 1)</pre>
 <p>The chance is chosen so that each event raises the estimate by exactly 1 on average. With a = 30, Morris wrote, one byte counts to about 130,000, and the error is under 24 percent 95 percent of the time.</p>
+<div class="predict" data-key="morris-double">
+  <p>With a = 30, the register holds about 177 after 10,000 events. Another 10,000 events go by. About what does the register hold now?</p>
+  <div class="reveal"><p><b>About 198, not 354.</b> The register follows the logarithm of the count, so doubling the count adds about the same amount each time: here, about 21. Going from 50,000 events to 100,000 also adds about 21, from about 226 to about 247. That's how one byte reaches 128,000.</p></div>
+</div>
 <div data-walk="fig-morris"></div>
 <div class="py" data-title="Morris's counter, a = 30">
 <textarea class="src">import random
@@ -100,6 +104,10 @@ print(f"200 runs of 10,000 events: {within / 200:.0%} came within 24%. Morris: '
 \[ \Phi = 2 \times \text{size} - \text{capacity}, \qquad \text{cost} + \Delta\Phi = 3 \text{ for every append} \]
 <p class="say-it"><b>Say it:</b> “phi equals two times the size minus the capacity. The cost plus the change in phi is three, for every append.”</p>
 <pre class="code">phi = 2 * size - capacity</pre>
+<div class="predict" data-key="potential-64">
+  <p>An array has room for 64 items and holds 64. You append one more. What does that append cost? What is Φ before and after it? Check that the cost plus the change in Φ is 3.</p>
+  <div class="reveal"><p><b>The append costs 65:</b> 64 copies and 1 write. Before it, Φ = 2 × 64 − 64 = 64. After it, the size is 65 and the capacity is 128, so Φ = 2 × 65 − 128 = 2. Φ fell by 62, and 65 − 62 = 3. The savings from the cheap appends paid for the copying.</p></div>
+</div>
 <p>A cheap append costs 1 and raises Φ by 2. An append that copies c items costs c + 1, and Φ drops from c to 2. Either way, cost plus the change in Φ is 3. Add that up over n appends: the total cost is 3n minus Φ's overall rise. Φ starts at −1 and is never below −1, so the total cost is at most 3n + 1. Robert Tarjan's 1985 paper set out this way of reasoning, called amortized analysis.</p>
 <div class="py" data-title="A million appends">
 <textarea class="src">def appends(n):
@@ -127,6 +135,14 @@ for n in [10, 1_000, 1_000_000]:
 \[ c - \frac{n}{k} \;\le\; \hat{c} \;\le\; c \]
 <p class="say-it"><b>Say it:</b> “c minus n over k is at most c hat, which is at most c.” The estimate is never too high, and is short by at most n over k.</p>
 <pre class="code">true_count - n / k &lt;= estimate &lt;= true_count</pre>
+<div class="quiz">
+  <div class="q"><p>You run Misra and Gries with k = 10 on a stream of 1,000 items. At the end, the counter for “cat” says 40. Did “cat” make up more than a tenth of the stream?</p></div>
+  <div class="opts">
+    <button class="opt" data-why="The guarantee goes the other way. Every item that makes up more than a tenth has a counter, but a counter can also belong to an item that doesn't. “cat” appeared somewhere between 40 and 140 times.">Yes, because it has a counter.</button>
+    <button class="opt" data-why="The counter can be short by as much as n / k = 100, because of the canceling. “cat” may have appeared as many as 140 times.">No, because 40 is less than 100.</button>
+    <button class="opt" data-right data-why="The counter is never too high and is short by at most n / k = 100, so “cat” appeared between 40 and 140 times. A tenth of the stream is 100. To find out, go through the stream a second time and count “cat” exactly, if you still have the stream.">You can't tell from the counter.</button>
+  </div>
+</div>
 <p>A stream to try it on:</p>
 <div class="py" data-title="A stream of words">
 <textarea class="src">import random
@@ -150,6 +166,10 @@ print(f"{len(stream):,} items, {len(truth):,} different ones. The most common:",
 \[ \Pr\left[ \hat{c} > c + \frac{2n}{\text{width}} \right] \;\le\; \left(\frac{1}{2}\right)^{\text{depth}} \]
 <p class="say-it"><b>Say it:</b> “the probability that c hat is more than c plus two n over the width is at most one half to the depth.”</p>
 <pre class="code">estimate = min(row[h(item)] for row, h in zip(rows, hashes))</pre>
+<div class="predict" data-key="count-min-size">
+  <p>A stream has 1,000,000 items. For any item you ask about, you want the chance that its estimate is more than 100 too high to be below 1 in 1,000. How wide should the sketch be, and how many rows does it need?</p>
+  <div class="reveal"><p><b>20,000 wide, with 10 rows.</b> The width sets the size of the error: 2 × 1,000,000 / width = 100 gives a width of 20,000. The number of rows sets the chance: (1/2)<sup>10</sup> = 1/1,024, just under 1 in 1,000. That's 200,000 counters, however many different items the stream has.</p></div>
+</div>
 <div class="py" data-title="Count–Min on 100,000 words">
 <textarea class="src">import random
 
@@ -216,6 +236,64 @@ missed = sum(not words.maybe_has(f"word{i}") for i in range(n))
 wrong = sum(words.maybe_has(f"other{i}") for i in range(100_000))
 print(f"{m:,} bits for {n:,} words: {m // n} bits each. Words it forgot: {missed}")
 print(f"Strangers it said 'maybe' to: {wrong / 100_000:.2%}. Predicted (1 − e^(−kn/m))^k = {(1 - math.exp(-k * n / m)) ** k:.2%}")</textarea>
+</div>
+<h3>Try it: how many hashes?</h3>
+<p>With too few hashes, a stranger needs only a bit or two to match. With too many, the filter fills up with 1s. Write <code>best_k(n, m)</code>: the number of hashes, 1 or more, that makes a wrong “maybe” least likely for n items in m bits. Then find out what it says for the spelling checker's 25,000 words in 50,000 bytes, which is 400,000 bits.</p>
+<div class="py exercise" data-title="Try it: best_k">
+<textarea class="src">import math
+
+def wrong_maybe(n, m, k):
+    """The chance that a filter of m bits, holding n items with k hashes each, says 'maybe' to a stranger."""
+    return (1 - math.exp(-k * n / m)) ** k
+
+def best_k(n, m):
+    """The whole number of hashes, 1 or more, that makes wrong_maybe(n, m, k) smallest."""
+    # Your code here
+    pass
+
+k = best_k(25_000, 400_000)
+if k:
+    print(f"The spelling checker: {k} hashes, wrong about 1 time in {1 / wrong_maybe(25_000, 400_000, k):,.0f}")</textarea>
+<pre class="tests">import math
+from booktest import fail
+
+def _rate(n, m, k):
+    return (1 - math.exp(-k * n / m)) ** k
+
+for n, m, what in [(10_000, 100_000, "10 bits per item"), (25_000, 400_000, "16 bits per item"),
+                   (1_000, 8_000, "8 bits per item"), (1_000, 3_000, "3 bits per item"),
+                   (1_000, 500, "half a bit per item"), (100, 10_000, "100 bits per item")]:
+    k = best_k(n, m)
+    call = f"best_k({n:_}, {m:_})"
+    if k is None:
+        fail(f"{call} returned None. Return the number of hashes you found.")
+    if isinstance(k, bool) or not isinstance(k, (int, float)) or k != int(k):
+        fail(f"{call} returned {k!r}. A filter needs a whole number of hashes.\n\n"
+             "If you used a formula, compare the whole numbers on either side of its answer.")
+    if k &lt; 1:
+        fail(f"{call} returned {k}. A filter needs at least 1 hash.")
+    k = int(k)
+    mine = _rate(n, m, k)
+    for other, hint in [(k - 1, "Fewer hashes do better here: with this many, too many bits are 1."),
+                        (k + 1, "More hashes do better here. Keep trying larger k until the chance stops falling.")]:
+        if other &gt;= 1 and _rate(n, m, other) &lt; mine * (1 - 1e-9):
+            fail(f"With {what}, {call} returned {k}, where a stranger gets a wrong 'maybe' with chance {mine:.3g}. "
+                 f"With k = {other} the chance is {_rate(n, m, other):.3g}.\n\n{hint}")
+print("All tests passed.")</pre>
+<pre class="solution">import math
+
+def wrong_maybe(n, m, k):
+    return (1 - math.exp(-k * n / m)) ** k
+
+def best_k(n, m):
+    # The chance falls, reaches its lowest point, then rises: stop as soon as the next k is no better.
+    k = 1
+    while wrong_maybe(n, m, k + 1) &lt; wrong_maybe(n, m, k):
+        k += 1
+    return k
+
+k = best_k(25_000, 400_000)
+print(f"The spelling checker: {k} hashes, wrong about 1 time in {1 / wrong_maybe(25_000, 400_000, k):,.0f}")</pre>
 </div>
 <p class="source">Sources: J. Misra and D. Gries, “<a href="https://doi.org/10.1016/0167-6423(82)90012-0">Finding Repeated Elements</a>,” 1982; G. Cormode and S. Muthukrishnan, “<a href="https://doi.org/10.1016/j.jalgor.2003.12.001">An Improved Data Stream Summary: The Count-Min Sketch and Its Applications</a>,” 2005; B. H. Bloom, “<a href="https://doi.org/10.1145/362686.362692">Space/Time Trade-offs in Hash Coding with Allowable Errors</a>,” 1970; R. E. Tarjan, “<a href="https://doi.org/10.1137/0606031">Amortized Computational Complexity</a>,” 1985; McIlroy 1982 (above) for spell's use of Bloom's method and its numbers.</p>
 
