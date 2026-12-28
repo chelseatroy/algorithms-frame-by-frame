@@ -17,6 +17,7 @@
   ];
   // part: index into PARTS. adv: from the advanced course, so a reader of the first course can skip it.
   const CHAPTERS = [
+    { slug: 'dedication', part: -1, front: true, title: 'Dedication', blurb: '', walks: [] },
     { slug: 'contents', part: -1, front: true, title: 'Review Status', blurb: 'A table indicating review status for each chapter.', walks: [] },
     { slug: 'history', part: -1, front: true, title: 'A Tree-Ring History', blurb: 'A visual representation of the stories behind the book’s algorithms (major work in progress).', walks: [] },
 
@@ -63,7 +64,7 @@
     { slug: 'streaming', part: 6, adv: true, title: 'Online and Streaming Algorithms', blurb: 'Counting, heavy hitters and sketches with tiny memory; potential functions.', stories: ['1970s: Robert Morris counts typo’s trigrams in one byte each at Bell Labs (company)'], walks: ['fig-streaming'] },
     { slug: 'geometry', part: 6, adv: true, title: 'Computational Geometry', blurb: 'Convex hulls, sweep lines, Voronoi diagrams and Delaunay triangulations.', stories: ['1854: John Snow’s equal-distance line around the Broad Street pump (people)'], walks: ['fig-geometry'] },
   ];
-  let READY = new Set(['contents', 'history', 'reasoning', 'which-inputs', 'recursion', 'costs', 'math', 'stable-matching', 'divide-and-conquer', 'fft', 'sorting', 'greedy', 'advanced-dp', 'search-trees', 'advanced-data-structures', 'np-completeness', 'approximation', 'number-theory', 'streaming', 'geometry', 'randomized', 'hashing', 'heaps', 'union-find', 'graph-search', 'mst', 'network-flow', 'dynamic-programming', 'shortest-paths', 'linear-programming', 'advanced-lp', 'reductions', 'strings']);
+  let READY = new Set(['dedication', 'contents', 'history', 'reasoning', 'which-inputs', 'recursion', 'costs', 'math', 'stable-matching', 'divide-and-conquer', 'fft', 'sorting', 'greedy', 'advanced-dp', 'search-trees', 'advanced-data-structures', 'np-completeness', 'approximation', 'number-theory', 'streaming', 'geometry', 'randomized', 'hashing', 'heaps', 'union-find', 'graph-search', 'mst', 'network-flow', 'dynamic-programming', 'shortest-paths', 'linear-programming', 'advanced-lp', 'reductions', 'strings']);
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
@@ -150,6 +151,17 @@
     return `<div class="page"><p class="eyebrow">${eyebrow(c)}</p><h1>${esc(c.title)}</h1><p class="lede">${esc(c.blurb)}</p><div class="planned-box">${why}</div></div>`;
   }
 
+  // Chelsea's questions for reviewers, from assets/questions.js. Each one is a single list item with its own id,
+  // so the review tool can comment on it as a whole, and its comments stay attached when it's reworded.
+  function questionList() {
+    const qs = window.REVIEW_QUESTIONS || [];
+    if (!qs.length) return '';
+    return `<section class="questions"><h2>Questions I have right now</h2>
+      <p>These are some overarching things on my mind about this book's design. I'm putting them here for reviewers to see going into review, so you can think about what your answers might be for the chapters you review.</p>
+      <p>You can use the review tool on the chapters you review to opine on these questions in addition to your other thoughts. Click <b>✎ Review this page</b> in the corner, sign in with GitHub, point at a question (or tap it, on a phone), and click the <b>+</b> beside it. Write your answer in the box marked <b>Anything else?</b></p>
+      <ol>${qs.map((q) => `<li id="question-${esc(q.id)}"><b>${esc(q.ask)}</b>${q.why ? ` <span>${esc(q.why)}</span>` : ''}</li>`).join('')}</ol></section>`;
+  }
+
   function contentsPage() {
     const all = CHAPTERS.filter((c) => !c.front), out = all.filter((c) => released(c.slug)).length;
     const row = (c) => {
@@ -162,6 +174,7 @@
     return `<div class="page wide status-page"><p class="eyebrow">Frontmatter</p><h1>Review Status</h1>
       <p class="lede">${LOCAL ? 'Statuses load on the live site. On this computer, every chapter is open.' : `${out} of ${all.length} chapters ${out === 1 ? 'is' : 'are'} ready for review. The rest are drafts, and will open here as they’re finished.`}</p>
       ${status.failed && !LOCAL ? '<p class="note">The server that keeps the review counts isn’t answering, so this page may be out of date.</p>' : ''}
+      ${questionList()}
       <p><b>To review a chapter:</b> open one that’s ready and click <b>✎ Review this page</b> in the corner. Comment on as much as you like. When you’ve finished, say whether you were reviewing for <b>accuracy</b> (is it correct?), <b>pedagogy</b> (does it teach well?) or both, and click <b>I’ve reviewed this chapter</b>. Someone who reviews for both counts once as a reviewer, and once in each column.</p>
       <div class="table-scroll"><table class="status-table">
         <thead><tr><th colspan="2">Chapter</th><th>Status</th><th class="num">Reviewers</th><th class="num">Accuracy</th><th class="num">Pedagogy</th></tr></thead>
@@ -326,6 +339,7 @@
     const main = document.getElementById('main');
     const c = CHAPTERS.find((x) => x.slug === slug);
     document.body.classList.remove('toc-open');
+    document.body.classList.toggle('dedication-page', slug === 'dedication'); // hides the footer and Review button
     const pm = /^part-(\d+)$/.exec(slug);
     if (pm && PARTS[pm[1] - 1]) {
       if (window.__heroTimer) { window.__heroTimer.stop(); window.__heroTimer = null; }
@@ -357,6 +371,11 @@
     document.title = `${c.title} · Algorithms, Frame by Frame`;
     if (!READY.has(c.slug)) {
       main.innerHTML = plannedPage(c) + pager(c.slug);
+      top();
+      return;
+    }
+    if (c.slug === 'dedication') {
+      main.innerHTML = '<div class="dedication"><p>For Jared,</p><p>who knew I’d do something like this a decade before I did.</p></div>';
       top();
       return;
     }

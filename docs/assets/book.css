@@ -413,6 +413,14 @@ i.adv { font-style: normal; font-family: var(--sans, system-ui, sans-serif); fon
 
 /* Review Status */
 .table-scroll { overflow-x: auto; margin: 24px 0 40px; }
+/* The dedication: nothing on the page but the words. */
+.dedication { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 20px; font-style: italic; color: var(--muted); }
+.dedication p { margin: 0 0 14px; max-width: 34ch; text-wrap: balance; }
+.dedication-page .foot, .dedication-page #page-review-host { display: none !important; }
+.questions { max-width: 72ch; margin: 28px 0 36px; }
+.questions li { margin: 14px 0; padding-left: 6px; }
+.questions li b { display: block; }
+.questions li span { color: var(--muted); font-size: 14px;}
 .status-table { border-collapse: collapse; width: 100%; font-size: 16px; }
 .status-table th, .status-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: baseline; }
 .status-table thead th { font-size: 13px; color: var(--muted); }
