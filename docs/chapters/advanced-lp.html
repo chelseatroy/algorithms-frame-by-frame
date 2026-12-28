@@ -148,10 +148,61 @@ print("Its right side:", 45 * u + 6 * v)</textarea>
   </div>
 </div>
 
+<div class="py exercise" data-title="Try it: check_certificate">
+<textarea class="src">def check_certificate(c, A, b, x, y):
+    """Do the plan x and the multipliers y prove that x is the best plan?
+    Maximize the total of c[j] * x[j], where rule i says the total of A[i][j] * x[j] is at most b[i].
+    Return True if x obeys the primal's rules, y obeys the dual's, and their two totals are equal."""
+    # Your code here
+    pass</textarea>
+<pre class="tests">import random
+from booktest import fail
+
+def check(c, A, b, x, y, want, hint):
+    call = f"check_certificate({c}, {A}, {b}, {x}, {y})"
+    try:
+        got = check_certificate(list(c), [list(row) for row in A], list(b), list(x), list(y))
+    except IndexError:
+        fail(f"{call} stopped with an IndexError. There's one x for each column of A, and one y for each row.")
+    if got is None:
+        fail(f"{call} returned None. Return True or False.")
+    if bool(got) != want:
+        fail(f"{call} should return {want}, but your code returned {got!r}.\n\n{hint}")
+
+ships = ([8, 5], [[9, 5], [1, 1]], [45, 6])
+check(*ships, [3.75, 2.25], [0.75, 1.25], True, "The plan earns 41.25 and the multipliers cap every plan at 41.25.")
+check(*ships, [5, 0], [0.75, 1.25], False, "The plan earns 40 and the cap is 41.25. They don't match, so this doesn't prove that the plan is the best.")
+check(*ships, [3.75, 2.25], [1, 0], False, "The cap is 45 and the plan earns 41.25. They don't match.")
+check(*ships, [5, 1], [0, 7.5], False, "Both totals are 45, but x breaks the first rule: 9 × 5 + 5 × 1 is 50, and the limit is 45.")
+check(*ships, [5, 0], [0, 40 / 6], False, "Both totals are 40, but y breaks a dual rule: the combined rule has only 6.67 x's, and it needs at least 8.")
+check([1], [[1], [1]], [4, 2], [3], [0.5, 0.5], False, "Both totals are 3, but x = 3 breaks the second rule, whose limit is 2.")
+check([1, -1], [[1, 0], [0, 1]], [2, 2], [2, -1], [1.5, 0], False, "Both totals are 3, but x has a negative amount.")
+check([2], [[1], [1]], [3, 5], [2], [3, -1], False, "Both totals are 4, but y has a negative multiplier.")
+check([3, 2, 1], [[1, 1, 1]], [4], [4, 0, 0], [3], True, "The plan earns 12, and the one multiplier caps every plan at 3 × 4 = 12.")
+check([1, 3], [[1, 0], [0, 1], [1, 1]], [2, 2, 3], [1, 2], [0, 2, 1], True, "The plan earns 7, and the cap is 2 × 2 + 1 × 3 = 7.")
+print("All tests passed.")</pre>
+<pre class="solution">def check_certificate(c, A, b, x, y):
+    n, m = len(c), len(b)
+    if min(x) &lt; 0 or min(y) &lt; 0:
+        return False
+    if any(sum(A[i][j] * x[j] for j in range(n)) &gt; b[i] + 1e-9 for i in range(m)):
+        return False                              # x breaks a rule
+    if any(sum(A[i][j] * y[i] for i in range(m)) &lt; c[j] - 1e-9 for j in range(n)):
+        return False                              # the combined rule doesn't cover amount j
+    earns = sum(c[j] * x[j] for j in range(n))
+    cap = sum(b[i] * y[i] for i in range(m))
+    return abs(earns - cap) &lt; 1e-9                # equal, give or take a computer's rounding</pre>
+</div>
+
 <h2>Integer programs</h2>
 <p>A linear program whose amounts must be whole numbers is an <b>integer program</b>. Allowing fractions again gives its <b>relaxation</b>, an ordinary linear program. Every whole-number plan is also a fractional one, so the relaxation's best is at least as good as the integer program's best: it's a bound. For the tankers, 41.25 caps every whole plan. It isn't reached: the best whole plan earns 40. The difference between the two is the <b>integrality gap</b>.</p>
 <p>The gap is why rounding failed. A whole-number plan can't be a corner of the region unless it happens to land on one, so the simplex method's walk from corner to corner doesn't find it, and the best whole plan can be far from the best corner. Integer programs, even with every amount 0 or 1, include the hard problems of <a href="#np-completeness">Part 6</a>: no method is known that solves every one of them quickly.</p>
 <div data-walk="fig-triangle-gap" data-caption="The smallest example. Choose points so every line touches a chosen one. With fractions, half of each point covers every line (½ + ½ = 1), for a total of 1.5. With whole numbers, at least two points are needed."></div>
+
+<div class="predict" data-key="relax-whole">
+  <p>In a bigger problem, every ship earns a whole number of thousands of pounds. The relaxation's best is 57.6 thousand, and you've found a whole-number plan that earns 57 thousand. Could another whole-number plan earn more?</p>
+  <div class="reveal"><p><b>No. Yours is the best.</b> The relaxation caps every whole-number plan at 57.6 thousand. A whole number of ships, each earning a whole number of thousands, adds up to a whole number of thousands, and the biggest one up to 57.6 is 57.</p></div>
+</div>
 
 <h2>Branch and bound</h2>
 <p>Here is what Land and Doig saw. Suppose the relaxation's best plan has x = 3.75. No whole-number plan has x strictly between 3 and 4, so every whole plan is in one of two smaller problems: the one with the extra rule x ≤ 3, or the one with x ≥ 4. Solve each one's relaxation. If its best is already whole, that's a whole plan. If not, split it again. That's the <b>branch</b>.</p>
@@ -282,6 +333,11 @@ for trial in range(40):
 print(f"40 random graphs: rounding was at worst {worst:.2f} times the best cover")</textarea>
 </div>
 <p>No method is known that guarantees a factor much better than two for vertex cover on every network. <a href="#approximation">Approximation Algorithms</a> takes this kind of guarantee further.</p>
+
+<div class="predict" data-key="one-line">
+  <p>A network has two points and one line between them. The relaxation gives each point ½. What does rounding choose? What's the best cover?</p>
+  <div class="reveal"><p><b>Rounding chooses both points, and the best cover is one point.</b> So the factor of two in the guarantee can really happen. The relaxation's total is ½ + ½ = 1, and the rounded cover has 2 points, exactly twice as many.</p></div>
+</div>
 
 <h2>Your turn: branch and bound for a knapsack</h2>
 <p>Every item has a value and a weight, and the knapsack holds at most <code>capacity</code> pounds. Take each item whole or leave it. That's an integer program with one 0-or-1 amount per item and a single rule. <a href="#dynamic-programming">Dynamic Programming</a> solved it with a table that has a column for every weight up to the capacity. When the weights are large numbers, that table is far too wide, so use branch and bound instead.</p>

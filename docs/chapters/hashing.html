@@ -82,6 +82,11 @@ while bucket i is taken:                # collision: try somewhere else
     i = (5 * i + 1 + perturb) % size    # jump: scramble i, add those bits, wrap around the ring</pre>
 <p>Open addressing has one more catch, in the ring's “The broken trail” tour: emptying a bucket can break the trail to a key further along. So a deleted key leaves a <b>tombstone</b>, a mark that says “something used to be here, keep going.” Tombstone is a general programming word: mark it deleted instead of deleting it, so everything else keeps working. Databases do it too. “Reusing a tombstone” shows why a new key has to search the whole trail before it moves into one.</p>
 
+<div class="predict" data-key="probe-trail">
+  <p>A table with 8 buckets uses open addressing with +1 probing, and each whole number hashes to itself. Insert 3, 11 and 19. Where do they go? Now empty 11's bucket without leaving a tombstone, and look for 19. What happens?</p>
+  <div class="reveal"><p><b>They go in buckets 3, 4 and 5, and then 19 can't be found.</b> All three have remainder 3, so 11 moves on one bucket and 19 moves on two. The search for 19 starts at bucket 3, moves to bucket 4, finds it empty, and stops. 19 is still in bucket 5. A tombstone in bucket 4 would have told the search to keep going.</p></div>
+</div>
+
 <h3>A flood on the ring</h3>
 <p>Now take the ring's “A terrible hash” tour. Its hash is the key's length, so every 6-letter word lands in the same bucket, just as every flood key did in the opening. Every key hangs off one bucket, and each new key has to be checked against every key before it, so the checks go 0, 1, 2, 3, …, and add up the way insertion sort's do at its worst: n × (n − 1) ÷ 2. Resizing doesn't help, because the keys share their whole hash, not just a bucket: a bigger array gives them all the same new bucket.</p>
 
@@ -131,10 +136,24 @@ while chance &gt; 1e-12:
 <p>The collision chance grows in a straight line, but the cost multiplies, which is why a table that's 9/10 full needs 10 checks and one that's 99/100 full needs 100. A Python <code>dict</code> grows when it's 2/3 full: the next power of 2 that's at least 3 × the keys, and every key is re-hashed into the new array.</p>
 <p>Lowering the load factor doesn't prevent collisions. A table fills one key at a time, and the chance that <i>some</i> key has collided by now climbs much faster than α. It's the birthday problem: with 23 people, two probably share a birthday, even though there are 365 days. What the load factor controls is how long the trail is when a collision happens.</p>
 
+<div class="predict" data-key="load-fuller">
+  <p>An open-addressing table is 3/4 full. About how many checks does it take to find an empty bucket? How about when it's 7/8 full?</p>
+  <div class="reveal"><p><b>About 4, then about 8.</b> At 3/4 full, 1 ÷ (1 − 3/4) = 1 ÷ 1/4 = 4. At 7/8 full, 1 ÷ 1/8 = 8. Half as many empty buckets means twice as many checks.</p></div>
+</div>
+
 <h3>Why it's O(1)</h3>
 <p><b>Expected O(1): lookups.</b> A lookup never resizes, so there's no expensive step to spread out. Its cost depends on where keys happened to land. Averaged over that luck, it's at most 3 checks at any size. That's expected (or average-case) O(1). It's only true if the hash spreads keys evenly: with every key on the same hash, it's O(n).</p>
 <p><b>Amortized O(1): inserts.</b> Most inserts are cheap, and every so often one is very expensive. Each resize copies every key, but it also doubles the room, so the next resize waits twice as long. Spread over all the inserts, the copying adds up to about 2 extra moves per key at most. That's amortized O(1): an average over a whole run of operations, the same trick as Python's <code>list.append</code>.</p>
 <p>Everything rests on “if the hash spreads keys evenly.” Ordinary keys behave that way with almost any hash function. Chosen keys don't have to.</p>
+
+<div class="quiz">
+  <div class="q"><p>You add a million keys to a dict, one at a time, and time each insert. A few of them take thousands of times longer than the rest. What happened?</p></div>
+  <div class="opts">
+    <button class="opt" data-why="With hashes that spread out, a collision costs a few more checks, not thousands of times more.">Those keys collided with other keys.</button>
+    <button class="opt" data-right data-why="Each resize copies every key, and then there's room for many cheap inserts. Averaged over all of them, it's still O(1).">Those inserts filled the table past its limit, so it grew and every key had to be moved.</button>
+    <button class="opt" data-why="Hashing depends on how long the key is, not on how many keys are in the table.">Those keys took longer to hash.</button>
+  </div>
+</div>
 
 <h2>The defense: pick the hash function at random</h2>
 <p>To build the flood, an attacker needs to know the hash function. Java's is in its documentation: multiply by 31, add the next character. The defense is the one randomized quicksort used against bad inputs in the last chapter: <b>make a choice the attacker can't predict</b>. Choose the hash function at random each time the program starts.</p>

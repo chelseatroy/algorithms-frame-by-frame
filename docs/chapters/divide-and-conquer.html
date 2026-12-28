@@ -69,6 +69,11 @@ for n in [1_000, 10_000, 100_000]:
     print(f"n = {n:>7,}:  {comparisons:>9,} comparisons   n log2 n = {n * math.log2(n):>11,.0f}   n² = {n * n:>14,}")</textarea>
 </div>
 
+<div class="predict" data-key="merge-fours">
+  <p>How many comparisons does it take to merge 1, 2, 3, 4 with 5, 6, 7, 8? How about 1, 3, 5, 7 with 2, 4, 6, 8?</p>
+  <div class="reveal"><p><b>4, then 7.</b> In the first merge, 5 loses to 1, 2, 3 and 4. Then the left list is empty, and the rest is copied over without comparing. In the second, the fronts take turns, so every item but the last costs a comparison. Merging n items never takes more than n − 1.</p></div>
+</div>
+
 <h2>Recursion trees: add up the levels</h2>
 <p>A recursive algorithm's running time is hard to see from its code, because most of the work happens inside calls of calls. The fix is to draw every call as a box, label each box with the work that call does <i>itself</i>, and then add the boxes up <b>one level at a time</b>.</p>
 
@@ -118,6 +123,11 @@ for n in [1_000, 10_000, 100_000]:
     <button class="opt" data-right data-why="One call per level, each doing 1 step, so every level costs 1 and the levels tie. There are about \(\log_2 n\) levels, so the total is \(\Theta(\log n)\).">Every level ties: \(\Theta(\log n)\).</button>
     <button class="opt" data-why="The top does 1 step, but so does every level below it: the work doesn't shrink, so the top doesn't dominate.">The top wins: \(\Theta(1)\).</button>
   </div>
+</div>
+
+<div class="predict" data-key="top-heavy">
+  <p>A method makes two calls on half the items, and does n² steps of its own: \(T(n) = 2\,T(n/2) + n^2\). Which shape is its tree, and what's the total?</p>
+  <div class="reveal"><p><b>The top wins: \(\Theta(n^2)\).</b> The top call does n² steps. The next level has 2 calls of (n/2)² steps each, which is half as much, and each level after that halves again. n² + n²/2 + n²/4 + ⋯ never gets past 2n². With the formula: there are \(n^{\log_2 2} = n\) leaves, far fewer than n².</p></div>
 </div>
 
 <h2>Karatsuba multiplication</h2>
@@ -204,6 +214,11 @@ print(karatsuba(1234, 5678))</pre>
 <p>The strip could still hold almost every point, though. What saves us is that points on the same side are at least \(\delta\) apart, so they can't crowd together:</p>
 
 <div data-walk="fig-closest" data-caption="Sort the strip's points from bottom to top. For a point p, any partner closer than δ lies in the δ-tall, 2δ-wide box just above it. Cut that box into 8 squares of side δ/2. Two points in one square would be on the same side and less than δ apart, which can't happen, so each square holds at most one point. So p only needs checking against the next 7 points above it."></div>
+
+<div class="predict" data-key="strip-three">
+  <p>The closest pair on the left is 5 apart, and on the right, 8 apart. On the left, P is 6 away from the dividing line and Q is 3 away. On the right, R is 1 away. Which pairs across the line still need checking?</p>
+  <div class="reveal"><p><b>Only Q and R.</b> The smaller distance is 5, so \(\delta = 5\). P is 6 from the line, so it's more than 5 from everything on the other side. Q and R are both in the strip, so they might be closer than 5, depending on their heights.</p></div>
+</div>
 
 <p>That makes the strip check about \(7n\) steps, so the recursion is \(T(n) = 2\,T(n/2) + O(n)\): merge sort's shape, with every level tied, so \(\Theta(n \log n)\).</p>
 

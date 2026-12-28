@@ -96,6 +96,11 @@ print("After deleting 30:", in_order(root), " 30's place now holds", root.left.k
 </table>
 </div>
 
+<div class="predict" data-key="bst-root">
+  <p>Start a new tree and insert 50, 30, 70, 20, 40, 60, 80, 35 and 65. Then delete 50, the root. Which key takes its place, and what happens to 65?</p>
+  <div class="reveal"><p><b>60 takes its place, and 65 moves up to where 60 was.</b> 50 has two children, so its successor replaces it: go right once to 70, then left as far as you can, to 60. Then 60 is removed from its old spot. It had one child, 65, which becomes the left child of 70.</p></div>
+</div>
+
 <h2>Keys in order make a chain</h2>
 <p>Inserted in a mixed-up order, keys spread out on both sides and the height stays near log₂ n. Inserted in key order, each new key is bigger than everything, so it goes right every time, and the tree is a chain of height n.</p>
 <div data-walk="fig-sorted"></div>
@@ -193,12 +198,22 @@ print("Fewest keys an AVL tree of height 1, 2, 3, ... can hold:", thinnest[1:12]
 print("Each one is about", round(thinnest[25] / thinnest[24], 4), "times the one before, so the height is at most about",
       round(1 / math.log2(thinnest[25] / thinnest[24]), 2), "× log₂ n")</textarea>
 </div>
+<div class="predict" data-key="avl-bend">
+  <p>Insert 10, then 30, then 20 into an empty AVL tree. How many rotations does it take to fix, and what does the tree look like after?</p>
+  <div class="reveal"><p><b>Two rotations, and then 20 is on top, with 10 and 30 below it.</b> 20 goes to the left of 30, which is to the right of 10, so the path bends. First rotate 30 right, which gives the straight chain 10, 20, 30. Then rotate 10 left.</p></div>
+</div>
+
 <p>Why is an AVL tree short? Look at the thinnest AVL tree of each height: the fewest keys that can still be that tall. Its root has the thinnest tree of height h − 1 on one side and, since the sides may differ by 1, the thinnest of height h − 2 on the other.</p>
 <div data-walk="fig-thin"></div>
 \[ N(h) = N(h-1) + N(h-2) + 1 \]
 <p class="say-it"><b>Say it:</b> “N of h is N of h minus one, plus N of h minus two, plus one.” Start from N(1) = 1 and N(2) = 2.</p>
 <pre class="code">thinnest.append(thinnest[-1] + thinnest[-2] + 1)</pre>
 <p>Each one is about 1.618 times the one before, so the keys grow by about that factor per level, and a tree of n keys has height at most about 1.44 × log₂ n. That's 44% taller than a perfect tree, at worst, in any insertion order.</p>
+
+<div class="predict" data-key="avl-eleven">
+  <p>Could an AVL tree with 11 keys have height 5?</p>
+  <div class="reveal"><p><b>No. It would need at least 12.</b> The fewest keys for heights 1 and 2 are 1 and 2. After that, add the last two and 1 more: 2 + 1 + 1 = 4, then 4 + 2 + 1 = 7, then 7 + 4 + 1 = 12.</p></div>
+</div>
 
 <h2>B-trees: many keys a page</h2>
 <p>Even a perfect binary tree of 10,000 keys is 14 levels deep: 14 disc waits per lookup. But once the disc arm is in place, a whole page of keys arrives for little more than the price of one. So Bayer and McCreight put many keys in each node. Each node is a page holding up to 2k sorted keys, and has one more child than keys: the child between two keys holds everything between them.</p>

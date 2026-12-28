@@ -55,6 +55,11 @@ print(f"({time.perf_counter() - start:.1f} s)   Stigler's diet: $39.93 a year")<
 <p>Each rule cuts the page with a straight line and keeps one side. On the line itself, the diet has exactly enough of that nutrient. Keep the right side of all three lines, and what's left is every diet that meets all three needs:</p>
 <div data-walk="fig-lp-region" data-caption="Every point is a diet: across, cents a day of peanut butter; up, cents a day of bread. Each line is one need met exactly, and the blue region is every diet on the right side of all three. The dots are its corners."></div>
 
+<div class="predict" data-key="diet-five-ten">
+  <p>Try 5 cents of peanut butter and 10 cents of bread a day. Does that diet meet all three needs? Could it be the cheapest one that does?</p>
+  <div class="reveal"><p><b>It meets all three, but it isn't the cheapest.</b> It has 6.61 × 5 + 4.88 × 10 = 81.85 grams of protein, 13.9 milligrams of iron and 1.86 milligrams of thiamine. That's more than enough of each, so you could buy slightly less of either food and still meet every need.</p></div>
+</div>
+
 <h2>Sliding the cost line</h2>
 <p>The cost is x + y cents. All the diets that cost, say, 20 cents a day lie on one straight line, x + y = 20. A different price makes a parallel line. To find the cheapest diet in the region, start with a line that crosses the region, and slide it toward cheaper prices until it's about to leave:</p>
 <div data-walk="lp-2d"></div>
@@ -109,6 +114,11 @@ subject to all(sum(A[i][j] * x[j] for j in range(77)) &gt;= b[i] for i in range(
 while some edge out of corner goes downhill:
     corner = the corner at the other end of that edge
 return corner                                    # nothing in the region is cheaper</pre>
+
+<div class="predict" data-key="flat-edge">
+  <p>You're at a corner with two edges leaving it. Along one, the cost goes up by 2 cents per step. Along the other, it doesn't change. Does the simplex method stop here? Is this the cheapest diet?</p>
+  <div class="reveal"><p><b>It stops, and nothing is cheaper.</b> No edge goes downhill, and that's the whole test. But this isn't the only cheapest diet: every diet along the flat edge costs the same.</p></div>
+</div>
 
 <h3>Corners in code</h3>
 <p>A picture isn't available for 77 amounts, so the code keeps a corner as a set of equations. It keeps a table with one row per nutrient, and treats exactly 9 amounts as unknowns, one per row (the <b>basis</b>); every other amount is held at zero. The amounts include the 77 foods and a <b>surplus</b> for each nutrient: how far the diet is over that need. Solving the 9 rows for the 9 unknowns gives a corner. An edge out of the corner raises one of the amounts held at zero, and its cost per unit is what the code calls the <b>reduced cost</b>. If it's negative, that edge goes downhill. Walking the edge to the next corner, called a <b>pivot</b>, swaps one unknown out of the basis and the new amount in.</p>
@@ -186,6 +196,15 @@ for food, dollars in zip(FOODS, x):
 <h2>Other problems that are linear programs</h2>
 <p>The diet problem has the shape of many others: choose amounts, obey straight-line limits, and minimize or maximize a straight-line total. <a href="#network-flow">Network flow</a> is one: there's an amount for each pipe, each amount is at most the pipe's capacity, at every point except the source and the sink what flows in equals what flows out, and the total leaving the source is to be as large as possible. Shipping goods from warehouses to stores, assigning hours on machines to jobs, and mixing feeds or fuels to a specification all fit too.</p>
 <p>What doesn't fit is a yes-or-no choice. “Build this warehouse or don't” is an amount that must be 0 or 1, not anything in between, and requiring whole numbers breaks the picture: the best point may be inside the region, nowhere near a corner. That's the subject of the next chapter, <a href="#advanced-lp">Advanced Linear Programming</a>.</p>
+
+<div class="quiz">
+  <div class="q"><p>Which of these is a linear program?</p></div>
+  <div class="opts">
+    <button class="opt" data-why="Each warehouse is built or not. That's a yes-or-no choice, and half a warehouse isn't an answer.">Choose which of 10 warehouses to build, to serve every store for the least money.</button>
+    <button class="opt" data-why="The fence rule is a straight line, but the area is length × width: two amounts multiplied together.">Choose a field's length and width, with 100 meters of fence, to get the biggest area.</button>
+    <button class="opt" data-right data-why="The total, the sulfur and the cost are each a sum of amounts times fixed numbers.">Choose how many liters of each of three fuels to mix, to make 1,000 liters with at most 5 kilograms of sulfur, for the least money.</button>
+  </div>
+</div>
 
 <h2>Your turn: check every corner</h2>
 <p>With only two amounts, checking every corner is quick, and it's a good way to see what a corner is. Write <code>best_corner(rules, cost)</code>. Each rule is a tuple <code>(a, b, need)</code>, meaning \(a x + b y \ge \text{need}\), and the numbers are never negative. The amounts must also obey \(x \ge 0\) and \(y \ge 0\). <code>cost</code> is a pair <code>(cx, cy)</code> of positive numbers, and the cost of a point is \(c_x x + c_y y\). Return <code>(total, x, y)</code> for a cheapest point, or <code>None</code> if no point obeys every rule.</p>
