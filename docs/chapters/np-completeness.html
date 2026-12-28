@@ -37,6 +37,11 @@
 <p class="say-it"><b>Say it:</b> “the number of tours is n minus one factorial, over two.”</p>
 <pre class="code">math.factorial(n - 1) // 2</pre>
 <p>For 49 cities that's about 6 × 10<sup>60</sup>. Better methods exist: Michael Held and Richard Karp's dynamic program of 1962, built like those in <a href="#dynamic-programming">Dynamic Programming</a>, takes about n² × 2<sup>n</sup> steps. That's far fewer, and still hopeless for 49 cities. Nobody knows a method for every list of cities whose steps grow only like n<sup>k</sup>.</p>
+<div class="predict" data-key="fifteen-cities">
+  <p>Your computer tries every tour of 10 cities in 1 second. About how long will it take for 15 cities, if each tour takes as long to check as before?</p>
+  <div class="reveal"><p><b>Nearly three days.</b> There are 14!/9! = 10 × 11 × 12 × 13 × 14 = 240,240 times as many tours, and 240,240 seconds is about 2.8 days. At 20 cities, it's more than ten thousand years.</p></div>
+</div>
+
 <div class="py" data-title="Counting, and trying them all">
 <textarea class="src">import math, random, itertools, time
 
@@ -127,6 +132,64 @@ print(f"Checking a 2,000-city certificate: {time.perf_counter() - start:.4f} s")
 </div>
 <div data-walk="fig-growth"></div>
 
+<h3>Try it: check a coloring</h3>
+<p>Here's another yes-or-no question: can you color every point of a network with k colors, so that no link joins two points of the same color? A certificate for “yes” is the coloring itself. Write <code>check_coloring(n, links, k, colors)</code>, where <code>colors</code> is a list with the color of each point from 0 to n − 1. The colors should be numbers from 0 to k − 1. Whoever wrote the certificate may have made a mistake, so check everything.</p>
+<div class="py exercise" data-title="Try it: check_coloring">
+<textarea class="src">def check_coloring(n, links, k, colors):
+    """Does colors prove that this network can be colored with k colors? links is a list of pairs of points."""
+    # Your code here
+    pass</textarea>
+<pre class="tests">import random
+from booktest import fail, line_budget, TooSlow
+
+square = [(0, 1), (1, 2), (2, 3), (3, 0)]
+def check(n, links, k, colors, want, hint):
+    call = f"check_coloring({n}, {links}, {k}, {colors})"
+    try:
+        got = check_coloring(n, links, k, list(colors))
+    except IndexError:
+        fail(f"{call} stopped with an IndexError. The certificate doesn't have a color for every point, so it's a bad one: return False.")
+    if got is None:
+        fail(f"{call} returned None. Return True or False.")
+    if bool(got) != want:
+        fail(f"{call} should return {want}, but your code returned {got!r}.\n\n{hint}")
+
+ok = "Every point has a color from 0 to k - 1, and every link joins two different colors, so this is a good certificate."
+check(4, square, 2, [0, 1, 0, 1], True, ok)
+check(4, square, 2, [1, 0, 1, 0], True, ok)
+check(4, square, 3, [0, 1, 0, 1], True, ok + " It doesn't have to use all k colors.")
+check(4, square, 2, [0, 1, 1, 0], False, "The link (1, 2) joins two points of color 1.")
+check(4, square, 2, [0, 1, 2, 1], False, "It uses color 2, but with k = 2 the only colors are 0 and 1.")
+check(4, square, 2, [0, -1, 0, -1], False, "-1 isn't one of the colors 0 to k - 1.")
+check(4, square, 2, [0, 1, 0], False, "Point 3 has no color.")
+check(3, [(0, 1)], 2, [0, 1], False, "Point 2 has no links, but the certificate still has to give it a color.")
+check(3, [], 1, [0, 0, 0], True, ok)
+check(3, [(0, 1), (1, 2), (2, 0)], 2, [0, 1, 0], False, "The link (2, 0) joins two points of color 0.")
+
+rnd = random.Random(1971)
+n = 2_000
+colors = [rnd.randrange(3) for _ in range(n)]
+links = []
+while len(links) &lt; 6_000:
+    a, b = rnd.randrange(n), rnd.randrange(n)
+    if colors[a] != colors[b]:
+        links.append((a, b))
+try:
+    got, _ = line_budget(check_coloring, 200_000, n, links, 3, colors)
+except TooSlow:
+    fail("2,000 points and 6,000 links ran more than 200,000 lines of Python, and the tests stopped it. "
+         "Look at each point once and each link once. There's no need to compare every pair of points.")
+if not got:
+    fail("A good certificate for 2,000 points and 6,000 links was turned down.")
+print("All tests passed.")</pre>
+<pre class="solution">def check_coloring(n, links, k, colors):
+    if len(colors) != n:
+        return False                                  # a color for every point
+    if not all(0 &lt;= c &lt; k for c in colors):
+        return False                                  # only the k colors we're allowed
+    return all(colors[a] != colors[b] for a, b in links)</pre>
+</div>
+
 <h2>P and NP</h2>
 <p>These definitions are about yes-or-no problems.</p>
 <ul>
@@ -135,10 +198,24 @@ print(f"Checking a 2,000-city certificate: {time.perf_counter() - start:.4f} s")
 </ul>
 <p>Whether P = NP, whether every problem with fast checking also has fast solving, is the best-known open question in computer science. Most researchers believe the answer is no, and nobody has proved it either way.</p>
 
+<div class="quiz">
+  <div class="q"><p>“Is there a route from A to B of length at most L?” is in P: <a href="#shortest-paths">Dijkstra's algorithm</a> answers it fast. Is it in NP too?</p></div>
+  <div class="opts">
+    <button class="opt" data-why="NP doesn't mean “not polynomial.” It's the problems whose “yes” answers can be checked fast, and that includes every problem that can be solved fast.">No. NP is for problems that nobody can solve fast.</button>
+    <button class="opt" data-right data-why="A “yes” can be checked fast: add up the lengths along the route, or just run Dijkstra's algorithm again. The open question is whether NP has anything in it that P doesn't.">Yes. Every problem in P is also in NP.</button>
+    <button class="opt" data-why="This direction is known: everything in P is in NP. The open question is the other direction, whether everything in NP is also in P.">Nobody knows. That's the P = NP question.</button>
+  </div>
+</div>
+
 <h2>Finding from yes-or-no answers</h2>
 <p>A yes-or-no answer seems weaker than the tour itself. It isn't, much. If you could answer “is there a tour of length at most L?” fast, you could find the shortest length by binary search, then find the tour by banning one link at a time and asking again.</p>
 <div data-walk="decide-find"></div>
 <p>That's about log₂(the longest possible tour) + n(n − 1)/2 questions: polynomially many. So the yes-or-no version is the hard core of the problem, and the rest of this chapter talks only about yes-or-no problems. You'll write this in the exercise.</p>
+
+<div class="predict" data-key="fifty-five">
+  <p>There are 10 cities, and no tour is longer than 1,000. About how many yes-or-no questions does it take to find a shortest tour? How many tours are there to try?</p>
+  <div class="reveal"><p><b>About 55 questions, against 181,440 tours.</b> Binary search over lengths up to 1,000 takes about 10 questions, because 2<sup>10</sup> = 1,024. Banning each link in turn takes 10 × 9 / 2 = 45. The catch is that each question is itself hard, and nobody knows how to answer it fast for every list of cities.</p></div>
+</div>
 
 <h2>Reductions, and the hardest problems in NP</h2>
 <p>To compare problems, turn one into another. A <b>reduction</b> from A to B is a fast recipe that turns any question about A into a question about B with the same answer:</p>
@@ -165,10 +242,12 @@ print("a star of 6:", has_hamiltonian_cycle(6, star))</textarea>
 <p>So the NP-complete problems stand or fall together. A fast method for any one of them would give a fast method for every problem in NP, and P would equal NP. <a href="#reductions">Intractability and Reductions</a> builds Karp's family tree, one reduction at a time.</p>
 
 <div class="quiz">
-  <p>You find a fast method for a problem X, and someone shows that 3SAT ≤<sub>p</sub> X. What follows?</p>
-  <div class="opt" data-right="true" data-why="3SAT is NP-complete, so every NP problem reduces to 3SAT, and 3SAT reduces to X. Your fast method for X then solves every NP problem fast.">P = NP</div>
-  <div class="opt" data-right="false" data-why="The reduction goes from 3SAT to X: X is at least as hard as 3SAT, so a fast method for X is a fast method for 3SAT.">Nothing, because X might be easier than 3SAT</div>
-  <div class="opt" data-right="false" data-why="It's the other way: the reduction makes X at least as hard as 3SAT, which is NP-complete.">X is in P, but 3SAT is still hard</div>
+  <div class="q"><p>You find a fast method for a problem X, and someone shows that 3SAT ≤<sub>p</sub> X. What follows?</p></div>
+  <div class="opts">
+    <button class="opt" data-right data-why="3SAT is NP-complete, so every NP problem reduces to 3SAT, and 3SAT reduces to X. Your fast method for X then solves every NP problem fast.">P = NP</button>
+    <button class="opt" data-why="The reduction goes from 3SAT to X: X is at least as hard as 3SAT, so a fast method for X is a fast method for 3SAT.">Nothing, because X might be easier than 3SAT</button>
+    <button class="opt" data-why="It's the other way: the reduction makes X at least as hard as 3SAT, which is NP-complete.">X is in P, but 3SAT is still hard</button>
+  </div>
 </div>
 
 <h3>Back to RAND</h3>

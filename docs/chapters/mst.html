@@ -63,6 +63,11 @@ print(f"49 points: {49 ** 47:.1e} trees, about {per_tree * 49 ** 47 / 3.15e7:.0e
 </div>
 <p>The graph is undirected and connected, and every edge has a weight. A <b>spanning tree</b> is a set of edges that connects every point and has no cycle. Start with n points and no edges: n separate pieces. Each edge of a tree joins two pieces into one, since joining a piece to itself would close a cycle. Going from n pieces to 1 takes exactly n − 1 edges. A <b>minimum spanning tree</b>, or MST, is a spanning tree whose total weight \(w(T)\) is as small as possible.</p>
 
+<div class="predict" data-key="pieces-ten">
+  <p>A graph has 10 points. You've picked 7 edges so far, and they don't make a cycle. How many separate pieces do you have? How many more edges does a spanning tree need?</p>
+  <div class="reveal"><p><b>3 pieces, and 2 more edges.</b> You started with 10 pieces, and each of the 7 edges joined two of them into one. It takes 2 more to join the last 3 pieces, which makes 9 edges in all: n − 1.</p></div>
+</div>
+
 <h2>The cut property</h2>
 <p>Split the points into two sides, any way you like. Some edges cross from one side to the other, and any spanning tree has to use at least one of them, or the two sides wouldn't be connected.</p>
 <div data-walk="fig-cut" data-caption="A cut: a, b and d on one side, everything else on the other. Three edges cross it (amber). The lightest of them, b–e with weight 2 (green), belongs to a minimum spanning tree."></div>
@@ -71,9 +76,23 @@ print(f"49 points: {49 ** 47:.1e} trees, about {per_tree * 49 ** 47 / 3.15e7:.0e
 <p class="say-it"><b>Say it:</b> "The weight of T plus e minus f equals the weight of T, plus the weight of e, minus the weight of f, which is at most the weight of T." So swapping f for e never makes the tree heavier, and the new tree is an MST that uses e.</p>
 <p>Both algorithms below are this property, applied over and over. Each one only ever adds the lightest edge across some cut, so every edge it adds is safe.</p>
 
+<div class="quiz">
+  <div class="q"><p>Which of these is true for every connected graph?</p></div>
+  <div class="opts">
+    <button class="opt" data-why="If the heaviest edge is the only way to reach some point, every spanning tree has to use it.">The heaviest edge is never in a minimum spanning tree.</button>
+    <button class="opt" data-right data-why="Put that point on one side of a cut and everything else on the other. The edges crossing the cut are exactly the ones touching the point, so the cut property says the lightest is safe.">For any point, the lightest edge touching it is in some minimum spanning tree.</button>
+    <button class="opt" data-why="The cut property covers only the lightest one. In a triangle with weights 1, 2 and 3, put the point where 2 and 3 meet on one side. Those are the only two edges across the cut, and the minimum spanning tree uses 1 and 2.">The two lightest edges across any cut are both in some minimum spanning tree.</button>
+  </div>
+</div>
+
 <h2>Kruskal's algorithm: shortest links first</h2>
 <p>Joseph Kruskal published his version in 1956: go through the edges from lightest to heaviest, and take each one unless it closes a cycle. When it takes an edge between two separate pieces, that edge is the lightest one crossing the cut around either piece, since every lighter edge was already considered. “Does this edge close a cycle?” is exactly the question <a href="#union-find">union–find</a> answers.</p>
 <div data-walk="kruskal"></div>
+<div class="predict" data-key="kruskal-hand">
+  <p>Four points and five edges: a–b has weight 1, b–c 2, a–c 3, c–d 4 and b–d 5. Which edges does Kruskal's algorithm take, and what does the tree weigh?</p>
+  <div class="reveal"><p><b>a–b, b–c and c–d, for a total of 7.</b> It takes a–b and b–c. It skips a–c, because a and c are already connected through b. It takes c–d, and that makes 3 edges for 4 points, so the tree is finished.</p></div>
+</div>
+
 <pre class="code">def kruskal(n, edges):                   # edges: (weight, u, v), points 0 .. n-1
     parent, rank = list(range(n)), [0] * n
     tree = []

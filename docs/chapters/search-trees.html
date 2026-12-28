@@ -246,10 +246,12 @@ print("Splitting a page of 5 keys:", left.keys, middle, right.keys)</textarea>
 <p>With pages of 120 keys (k = 60), 10,000 keys gives h at most 1 + log₆₁ 5,000.5, about 3.07, so 3 pages. They worked out from the disc's 50 ms wait and 90 μs per element that a page of about 120 index elements would be close to the best size.</p>
 
 <div class="quiz">
-  <p>A B-tree with k = 2 has 1,000 keys. What's the most pages a lookup can read?</p>
-  <div class="opt" data-right="false" data-why="That's log₂ of 1,000: a binary tree's height. A B-tree's pages have at least 3 children each.">10</div>
-  <div class="opt" data-right="true" data-why="1 + log₃(1,001 / 2) = 1 + log₃ 500.5 ≈ 1 + 5.66 = 6.66, so at most 6 pages.">6</div>
-  <div class="opt" data-right="false" data-why="That's about the shortest it can be, log₅ 1,001 ≈ 4.3, rounded up: every page full with 4 keys.">5</div>
+  <div class="q"><p>A B-tree with k = 2 has 1,000 keys. What's the most pages a lookup can read?</p></div>
+  <div class="opts">
+    <button class="opt" data-why="That's log₂ of 1,000: a binary tree's height. A B-tree's pages have at least 3 children each.">10</button>
+    <button class="opt" data-right data-why="1 + log₃(1,001 / 2) = 1 + log₃ 500.5 ≈ 1 + 5.66 = 6.66, so at most 6 pages.">6</button>
+    <button class="opt" data-why="That's about the shortest it can be, log₅ 1,001 ≈ 4.3, rounded up: every page full with 4 keys.">5</button>
+  </div>
 </div>
 
 <h3>Back to Boeing</h3>

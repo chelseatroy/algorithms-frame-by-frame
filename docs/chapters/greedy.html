@@ -81,6 +81,11 @@ small = {"a": (0, 5), "b": (4, 6), "c": (5, 10)}
 print("Shortest first, on", small, ":", greedy(small, shortest), "but", best_by_checking_everything(small), "fit")</textarea>
 </div>
 
+<div class="predict" data-key="eff-hand">
+  <p>Six requests for the room: A from 1 to 3, B from 2 to 5, C from 4 to 7, D from 6 to 8, E from 5 to 9, and F from 8 to 10. A request may start at the moment another ends. Which ones does earliest finish first take? Is there another plan with just as many?</p>
+  <div class="reveal"><p><b>A, C and F.</b> A finishes first. B clashes with A. C fits. D and E clash with C. F fits. A, D and F is another plan with three. Greedy doesn't find every best plan, but it always finds one.</p></div>
+</div>
+
 <h2>Why earliest finish first is right: the exchange argument</h2>
 <p>Write f(r) for the time request r finishes. Take any best plan: as many requests as possible, none clashing. Compare its first request, the one that finishes first in that plan, with the first request greedy takes, g. Greedy's g finishes first of all the requests, so</p>
 <div data-walk="fig-exchange" data-caption="Some best plan starts with Q. Swap Q for P, the request that finishes earliest of all: everything after Q still starts after P ends."></div>
@@ -89,6 +94,15 @@ print("Shortest first, on", small, ":", greedy(small, shortest), "but", best_by_
 <pre class="code">finish[g] &lt;= finish[plan[0]]</pre>
 <p>So swap r₁ out and g in. Everything else in the plan started after r₁ finished, so it starts after g finishes too. The plan has as many requests as before, with no clash: it's still a best plan, and now it starts the way greedy does. Now look only at the requests that start after g finishes. Greedy's next choice is the earliest finisher among them, and the same swap works again. One swap at a time, the best plan turns into greedy's plan without ever getting smaller. So greedy's plan is a best plan.</p>
 <p>That's an <b>exchange argument</b>: show that any best answer can be changed, one swap at a time, into the greedy answer without getting worse. It's the usual way to prove a greedy algorithm right.</p>
+<div class="quiz">
+  <div class="q"><p>Try the same proof on the rule “earliest <b>start</b> first.” Where does it break?</p></div>
+  <div class="opts">
+    <button class="opt" data-right data-why="The request that starts first might finish last. Swap it in for r₁, and it can run into the requests that came after r₁. With earliest finish first that can't happen, because g finishes no later than r₁.">Swapping greedy's first choice into the best plan can cause a clash.</button>
+    <button class="opt" data-why="A swap takes one request out and puts one in, so the number stays the same. The trouble is whether they still fit together.">Swapping changes how many requests are in the plan.</button>
+    <button class="opt" data-why="It can't, because the rule fails: in the code above, earliest start first takes R, which blocks a lot of others. The step that breaks is “everything else in the plan still starts after greedy's choice finishes.”">Nowhere. The same proof works.</button>
+  </div>
+</div>
+
 <div class="note">
 <p><b>How to read the notation in this chapter.</b></p>
 <table class="say">
@@ -146,12 +160,22 @@ print("6 with [1, 3, 4]:", biggest_first(6, [1, 3, 4]), "versus", fewest(6, [1, 
 \[ \text{digits} = \sum_x \text{count}(x) \times \text{depth}(x) \]
 <p class="say-it"><b>Say it:</b> “the digits are the sum, over every letter x, of the count of x times the depth of x.”</p>
 <pre class="code">digits = sum(counts[x] * len(codes[x]) for x in counts)</pre>
+<div class="predict" data-key="code-cost">
+  <p>A message has 5 As, 2 Bs and 3 Cs. With the codes A = 0, B = 10 and C = 11, how many digits does it take? What if A and C trade codes?</p>
+  <div class="reveal"><p><b>15 digits, then 17.</b> The first is 5 × 1 + 2 × 2 + 3 × 2 = 15. After the trade, A costs 2 digits and C costs 1: 5 × 2 + 2 × 2 + 3 × 1 = 17. The most common letter should get the shortest code.</p></div>
+</div>
+
 <p>Fano's method decides the tree from the top down: the first split is made before anything is known about the levels below it, and it's never undone. In 1951, a student in Fano's class found a way to build the tree from the bottom up instead.</p>
 
 <h2>Huffman's method: join the two smallest</h2>
 <p>Take the two letters with the smallest counts, and join them under a new box whose count is their sum. From then on, treat the box like a letter. Repeat until one tree is left. Reading down the tree gives the codes.</p>
 <div data-walk="huffman"></div>
 <p>Each join adds one digit to the code of every letter below it, and the box's count is how many times those letters appear in all. So the total digits are the sum of the joined boxes' counts, 11 + 12 + 23 + 39 = 85. Here are both codes, checked:</p>
+<div class="predict" data-key="huffman-hand">
+  <p>Run Huffman's method by hand on four letters with counts 2, 3, 4 and 8. How many digits does the message take? How many would it take if every letter had a 2-digit code?</p>
+  <div class="reveal"><p><b>31, against 34.</b> Join 2 and 3 to make 5. The two smallest are now 4 and 5: join them to make 9. Then join 8 and 9 to make 17. The digits are the sum of the joins: 5 + 9 + 17 = 31. With 2-digit codes, the 17 letters would take 34.</p></div>
+</div>
+
 <div class="py" data-title="Checking the codes">
 <textarea class="src">def prefix_free(codes):
     """True if no letter's code is the start of another letter's code."""

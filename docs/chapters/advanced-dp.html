@@ -73,6 +73,11 @@ print("In order of Huffman code:", sorted(words, key=encode))</textarea>
 <pre class="code">cost[i][j] = W(i, j) + min(cost[i][k] + cost[k + 1][j] for k in range(i, j))</pre>
 <p>Every run needs the answers for shorter runs, so fill in the table by length: pairs, then threes, up to the whole alphabet. That's Gilbert and Moore's “general alphabetizing algorithm.” Here it is on the first 7 symbols of Table I:</p>
 <div data-walk="alpha-table"></div>
+<div class="predict" data-key="three-letters">
+  <p>Three letters, A, B and C, have probabilities 0.5, 0.2 and 0.3. Work out cost(A, B) and cost(B, C), and use them to find cost(A, C). Where's the best split?</p>
+  <div class="reveal"><p><b>cost(A, C) = 1.5, splitting after A.</b> A pair has only one place to split, so its cost is its total probability: cost(A, B) = 0.7 and cost(B, C) = 0.5. For all three letters, W is 1. Splitting after A adds cost(B, C) = 0.5, and splitting after B adds cost(A, B) = 0.7. So the cost is 1 + 0.5 = 1.5 digits per letter: A gets one digit, and B and C get two each.</p></div>
+</div>
+
 <p>A run of k letters has k − 1 places to split it, and there are n − k + 1 runs of k letters. Gilbert and Moore added it up:</p>
 \[ \sum_{k=1}^{n} (k - 1)\,(n - k + 1) = \frac{n^3 - n}{6} \]
 <p class="say-it"><b>Say it:</b> “the sum, for k from 1 to n, of k minus one times n minus k plus one, is n cubed minus n, over six.”</p>
@@ -154,6 +159,11 @@ for trial in range(5):
 <pre class="code">row[g][j] = min(row[g - 1][i] + (pre[j] - pre[i]) ** 2 for i in range(j))</pre>
 <p>That's about n × n tries per row. But here too, the best starting place only moves right as j grows. So fill the middle cell of the row first, trying everything. Its answer fences in both halves: cells to its left start no later, cells to its right no earlier. Then do the same to each half.</p>
 <div data-walk="dc-opt"></div>
+<div class="predict" data-key="fence-cells">
+  <p>A row has cells 1 to 15. You fill cell 8 first, and its best starting place is 5. Next come cells 4 and 12. Which starting places do you have to try for each? Remember that a last run starting at i has to start before j.</p>
+  <div class="reveal"><p><b>0 to 3 for cell 4, and 5 to 11 for cell 12.</b> Cell 4 can't start later than cell 8 did, so 5 is its upper fence, but its last run needs at least one symbol, so it stops at 3. Cell 12 can't start earlier than 5, and it stops at 11.</p></div>
+</div>
+
 <p>Each level of halving tries about n starting places in all, because the fences of the cells on one level only overlap at their ends, and there are about log₂ n levels: about n × log₂ n tries per row, instead of n × n.</p>
 <div class="py" data-title="Even runs, divide and conquer">
 <textarea class="src">def even_runs(p, K):

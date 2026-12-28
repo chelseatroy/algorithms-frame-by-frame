@@ -128,6 +128,11 @@ for n in [1_000, 10_000, 100_000]:
 <h2>Segment trees: sums over ranges</h2>
 <p>A different job: a list of numbers that keeps changing, say sales per day, and questions like “what's the total from day 2 to day 6?” Adding the values up each time takes up to n steps. Keeping running totals makes the question fast but a change slow, since every later total shifts. A <b>segment tree</b> is a binary tree over the list: each leaf is one value, and each node holds the sum of the values below it. A range is covered by a few whole nodes.</p>
 <div data-walk="segment-tree"></div>
+<div class="predict" data-key="segment-31">
+  <p>The list is 5, 3, 8, 6, 1, 4, 7, 2, as in the walkthrough. You want the total of everything except the first value. Which nodes do you add up?</p>
+  <div class="reveal"><p><b>Three nodes: 3, then 14 (for 8 and 6), then 14 (for 1, 4, 7 and 2). The total is 31.</b> The 3 has to come from its leaf, because the node above it includes the 5. After that, take the biggest nodes that fit inside the range. That's 3 numbers to add instead of 7, and the saving grows with the list.</p></div>
+</div>
+
 <div class="py" data-title="A segment tree">
 <textarea class="src">class SegmentTree:
     """Sums of any range of a list, while its values change. Node 1 is the root; node i's children are 2i and 2i + 1;
@@ -204,10 +209,78 @@ print("x...:  ", with_prefix(trie, "x"))</textarea>
 </div>
 <p>Finding a word of m letters takes m steps however many words are stored, and the words come out in alphabetical order if the children are visited in order.</p>
 
+<h3>Try it: is it a word?</h3>
+<p>Write <code>has_word(trie, word)</code>. It returns True if this exact word was inserted, and False otherwise.</p>
+<div class="py exercise" data-title="Try it: has_word">
+<textarea class="src">def trie_insert(trie, word):
+    node = trie
+    for letter in word:
+        node = node.setdefault(letter, {})            # one level per letter
+    node["$"] = True                                  # a word ends here
+
+def has_word(trie, word):
+    """Was exactly this word inserted into the trie?"""
+    # Your code here
+    pass</textarea>
+<pre class="tests">from booktest import fail
+
+def _insert(trie, word):
+    node = trie
+    for letter in word:
+        node = node.setdefault(letter, {})
+    node["$"] = True
+
+words = ["skip", "skim", "ski", "slip", "list", "lisp", "lane", "lanes"]
+trie = {}
+for w in words:
+    _insert(trie, w)
+before = repr(trie)
+
+def check(word, want, hint):
+    try:
+        got = has_word(trie, word)
+    except KeyError as e:
+        fail(f"has_word(trie, {word!r}) stopped with KeyError: {e}.\n\nCheck that the letter has a child before you go down to it. If it doesn't, the word isn't there.")
+    if got is None:
+        fail(f"has_word(trie, {word!r}) returned None. Return True or False.")
+    if bool(got) != want:
+        fail(f"has_word(trie, {word!r}) should return {want}, but your code returned {got!r}.\n\n{hint}")
+    if repr(trie) != before:
+        fail(f"has_word(trie, {word!r}) changed the trie. Looking a word up shouldn't add anything: use `in`, not setdefault.")
+
+for w in words:
+    check(w, True, "Walk down one letter at a time. The word is there if you get to the end and a word ends at that node.")
+check("sk", False, "\"sk\" is the start of some words, but nobody inserted it. A word ends at a node only if the node has a \"$\".")
+check("lan", False, "\"lan\" is the start of some words, but nobody inserted it. A word ends at a node only if the node has a \"$\".")
+check("", False, "Nobody inserted the empty word, so the root has no \"$\".")
+check("skiing", False, "There's no path for the last letters, so the word isn't there.")
+check("xylophone", False, "No word starts with x, so the first step fails.")
+check("lisps", False, "\"lisp\" is there, but \"lisps\" isn't.")
+print("All tests passed.")</pre>
+<pre class="solution">def trie_insert(trie, word):
+    node = trie
+    for letter in word:
+        node = node.setdefault(letter, {})            # one level per letter
+    node["$"] = True                                  # a word ends here
+
+def has_word(trie, word):
+    node = trie
+    for letter in word:
+        if letter not in node:
+            return False
+        node = node[letter]
+    return "$" in node                                # the path exists; does a word end here?</pre>
+</div>
+
 <h2>Cuckoo hashing: two places per key</h2>
 <p>The <a href="#hashing">Hashing</a> chapter's tables are fast on average, but a lookup has to check every key that landed in the same place, and an unlucky or hostile set of keys makes that long. In 2001, Rasmus Pagh and Flemming Friche Rodler gave every key exactly two possible places, one in each of two tables, chosen by two hash functions. A lookup checks those two and stops. To insert, put the key in its place in the first table. If someone is already there, kick them out, and send them to their place in the other table, which may kick out someone else, and so on.</p>
 <div data-walk="cuckoo"></div>
 <p>If the kicking goes on too long, the keys are stuck in a cycle. Then pick two new hash functions, maybe bigger tables, and put everything back in. Pagh and Rodler showed that while the tables are less than half full, this is rare enough that an insert takes a constant amount of work on average.</p>
+<div class="predict" data-key="cuckoo-three">
+  <p>Three keys all have the same two places: slot 4 in the first table and slot 7 in the second. You insert them one after another. What happens?</p>
+  <div class="reveal"><p><b>The first two fit, and the third starts a cycle.</b> The second key kicks the first one out of slot 4, and the first settles in slot 7. The third key kicks out the second, which kicks the first out of slot 7, which goes back to slot 4 and kicks out the third, and so on. Three keys can't share two places, however long you keep kicking. The table has to pick new hash functions.</p></div>
+</div>
+
 <div class="py" data-title="Cuckoo hashing">
 <textarea class="src">class Cuckoo:
     """Two tables, two hash functions. Every key lives in one of exactly two places, so a lookup checks at most two."""

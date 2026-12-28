@@ -63,7 +63,17 @@ for k in [16, 32, 64]:
 <pre class="code">assert size[root] &gt;= 2 ** rank[root]       # always true with union by rank
 # so rank[root] &lt;= log2(n), and a find takes at most about log2(n) steps</pre>
 
+<div class="predict" data-key="rank-ten">
+  <p>You build a tree using union by rank, and its root has rank 10. At least how many items are in it?</p>
+  <div class="reveal"><p><b>1,024.</b> The number of items at least doubles with each rank: 2<sup>10</sup> = 1,024. A tall tree needs a lot of items, so a find in a small group is always a short walk.</p></div>
+</div>
+
 <p><b>Path compression</b> then flattens whatever a find walks through, so each long path is walked only once. Together, the two tricks make a long run of operations cost so close to one step each that the difference doesn't matter. Robert Tarjan <a href="https://doi.org/10.1145/321879.321884">proved in 1975</a> that the cost per operation grows like the <b>inverse Ackermann function</b>, written \(\alpha(n)\). It's a different α from the load factor, and it grows so slowly that it stays at most 4 for any n that could fit in a computer.</p>
+
+<div class="predict" data-key="compress-path">
+  <p>Item 1 points at 2, 2 points at 3, 3 points at 4, and 4 is the root. Item 7 points at 1. You call find(1), with path compression. What does each item point at now?</p>
+  <div class="reveal"><p><b>1, 2 and 3 point at 4. Item 7 still points at 1.</b> Compression only changes the items that this find walked through, and it started at 1. But 7 is better off too: find(7) would have taken 4 steps, and now it takes 2.</p></div>
+</div>
 
 <div class="quiz">
   <div class="q"><p>Your union–find uses path compression but not union by rank. What can go wrong?</p></div>
@@ -127,6 +137,15 @@ for k in [64, 128, 256]:
           f"{time.perf_counter() - start:.2f} s")</textarea>
 </div>
 <p>The 64 × 64 grid that took the searching version hundreds of thousands of steps for one run now takes a moment for five, and grids sixteen times bigger are no trouble. As the grids grow, the average closes in on Newman and Ziff's 0.5927. That's their method. They used path compression and a close cousin of union by rank, union by size, which hangs the tree with fewer items under the one with more. And they cited Tarjan's analysis for why each question costs about one step.</p>
+<div class="quiz">
+  <div class="q"><p>Once the water gets through, you want to color in every square the water reaches. Can you test each square with <code>find(square) == find(TOP)</code>?</p></div>
+  <div class="opts">
+    <button class="opt" data-why="They're connected in the union–find, but the connection might go through BOTTOM. BOTTOM is joined to every open square in the bottom row, and water can't flow through it.">Yes. Every square in TOP's group is connected to the top.</button>
+    <button class="opt" data-right data-why="Every open square in the bottom row is joined to BOTTOM. Once the water gets through, BOTTOM is in TOP's group, and so is every one of those squares, wet or dry. One fix is a second union–find with no BOTTOM in it.">No. Some dry squares would be colored in too.</button>
+    <button class="opt" data-why="A wet square has a path of open squares to the top row, and every step of that path was a union, so it's always in TOP's group. The trouble is extra squares, not missing ones.">No. Some wet squares would be missed.</button>
+  </div>
+</div>
+
 <p>Union–find is much older than their paper. Bernard Galler and Michael Fisher <a href="https://doi.org/10.1145/364099.364331">published it in 1964</a> for a compiler: in Fortran, an <code>EQUIVALENCE</code> declaration says two variables share the same memory, and the compiler had to work out which whole groups of variables did.</p>
 
 <h2>Your turn: union–find</h2>
