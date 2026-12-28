@@ -98,7 +98,7 @@
   // the statuses and review counts, and knows who's signed in. This only hides drafts on the site: the files are
   // still in the public repo. On localhost every chapter opens, so the tools/ checks work; ?gate=1 turns the lock on.
   const REVIEW = 'https://page-review.chelseatroy.workers.dev';
-  const SITE = 'chelseatroy/algorithms-in-motion';
+  const SITE = 'chelseatroy/algorithms-frame-by-frame';
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !new URLSearchParams(location.search).has('gate');
   let status = null; // { chapters: { slug: { status, reviewers, accuracy, pedagogy, who } }, me, failed }
 
@@ -221,7 +221,7 @@
     return `<div class="page wide">
       <div class="cover">
         <div>
-          <h1>Algorithms in Motion</h1>
+          <h1>Algorithms, <span style="white-space:nowrap">Frame by Frame</span></h1>
           <p class="lede">Every algorithm in this book runs in front of you, one step at a time, with the reasoning written beside each step. Step forward, step back, predict what happens next, then run the Python yourself.</p>
           <div class="legend" aria-label="Color key">
             <span><i class="idle"></i>not reached yet</span><span><i class="front"></i>frontier: being considered</span>
@@ -240,6 +240,19 @@
       <section class="volume front"><h2>Frontmatter</h2><ul class="chapters">${CHAPTERS.filter((c) => c.front).map((c) =>
         `<li><a href="#${c.slug}"><span class="n"></span><span><span class="t">${esc(c.title)}</span><span class="b">${esc(c.blurb)}</span></span></a></li>`).join('')}</ul></section>
       <div class="volumes">${PARTS.map(part).join('')}</div>
+      <section class="license"><h2>License</h2>
+        <p>All of this book, and any code it references, carries a creative commons ShareAlike license (CC by-SA).</p>
+        <p>There are basically four terms you can mix and match in a license:</p>
+        <ul>
+          <li>Attribution (credit the creator—almost all licenses automatically carry this term)</li>
+          <li>ShareAlike (anything using this must carry the same license as this does)</li>
+          <li>NonCommercial (don’t sell anything using this)</li>
+          <li>NoDerivs (don’t adapt, modify, or remix this)</li>
+        </ul>
+        <p>You can quote my stuff and then sell it (multiple people do it), but when you do, please credit me, and your work automatically can also be remixed and sold.</p>
+        <p>One exception: two chapters use data that other people put together. They’re the food prices and nutrients in <a href="#linear-programming">Linear Programming</a> and the map of deaths and pumps in <a href="#geometry">Computational Geometry</a>. My license doesn’t cover that data. It keeps its own terms, so check those before you reuse it.</p>
+        <p>The exact version is CC BY-SA 4.0. The <a href="https://github.com/chelseatroy/algorithms-frame-by-frame/blob/main/LICENSE">full legal text</a> is on GitHub.</p>
+      </section>
     </div>`;
   }
 
@@ -321,7 +334,7 @@
       await loadScript(ROOT + 'embeds/history-rings-data.js');
       if (token !== routeToken) return;
       main.innerHTML = partPage(k) + pager(slug);
-      document.title = `${PARTS[k].name} · Algorithms in Motion`;
+      document.title = `${PARTS[k].name} · Algorithms, Frame by Frame`;
       enhance(main, slug);
       top();
       return;
@@ -329,7 +342,7 @@
     renderToc(c ? c.slug : null);
     if (!c) {
       main.innerHTML = home();
-      document.title = 'Algorithms in Motion';
+      document.title = 'Algorithms, Frame by Frame';
       await loadScript(ROOT + 'walks/dijkstra.js');
       if (token !== routeToken) return;
       const hero = document.getElementById('hero');
@@ -341,7 +354,7 @@
       return;
     }
     if (window.__heroTimer) { window.__heroTimer.stop(); window.__heroTimer = null; }
-    document.title = `${c.title} · Algorithms in Motion`;
+    document.title = `${c.title} · Algorithms, Frame by Frame`;
     if (!READY.has(c.slug)) {
       main.innerHTML = plannedPage(c) + pager(c.slug);
       top();
