@@ -23,4 +23,9 @@ window.REVIEW_QUESTIONS = [
     ask: 'Which code sections are useful, and which are not?',
     why: 'There are 3 types of code sections in these chapters so far. In one of them, you can run the code and see the output, but that’s it. In one of them, you can step through the code and it will show you the important line, as if you were looking at a debugger with annotations. And the third is code that you either write yourself or edit yourself. I think it is important to include code and explanations, but I am still figuring out which types of code and explanations are most pedagogically useful in which circumstances for a self-paced book.',
   },
+  {
+    id: 'walkthrough-colors',
+    ask: 'Could you tell what the colors in the walkthroughs meant without being told?',
+    why: 'I’d like people to be able to work the colors out from the walkthroughs themselves, so there’s no color key. If a color confused you, tell me which walkthrough it was in and what you thought it meant.',
+  },
 ];

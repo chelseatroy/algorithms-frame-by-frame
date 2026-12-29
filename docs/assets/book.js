@@ -19,7 +19,6 @@
   // front: belongs to no part. withContents: listed with Contents rather than in the frontmatter.
   const CHAPTERS = [
     { slug: 'dedication', part: -1, front: true, title: 'Dedication', blurb: '', walks: [] },
-    { slug: 'how-to-use', part: -1, front: true, title: 'How to Use This Book', blurb: 'What the colors, buttons and labels mean.', walks: [] },
     { slug: 'history', part: -1, front: true, title: 'A Tree-Ring History', blurb: 'A visual representation of the stories behind the book’s algorithms (major work in progress).', walks: [] },
     { slug: 'license', part: -1, front: true, title: 'License', blurb: 'What you can do with this book, and how to credit me.', walks: [] },
     { slug: 'review-status', part: -1, front: true, withContents: true, title: 'Review Status', blurb: 'A table indicating review status for each chapter.', walks: [] },
@@ -67,7 +66,7 @@
     { slug: 'streaming', part: 6, adv: true, title: 'Online and Streaming Algorithms', blurb: 'Counting, heavy hitters and sketches with tiny memory; potential functions.', stories: ['1970s: Robert Morris counts typo’s trigrams in one byte each at Bell Labs (company)'], walks: ['fig-streaming'] },
     { slug: 'geometry', part: 6, adv: true, title: 'Computational Geometry', blurb: 'Convex hulls, sweep lines, Voronoi diagrams and Delaunay triangulations.', stories: ['1854: John Snow’s equal-distance line around the Broad Street pump (people)'], walks: ['fig-geometry'] },
   ];
-  let READY = new Set(['dedication', 'how-to-use', 'history', 'license', 'review-status', 'reasoning', 'which-inputs', 'recursion', 'costs', 'math', 'stable-matching', 'divide-and-conquer', 'fft', 'sorting', 'greedy', 'advanced-dp', 'search-trees', 'advanced-data-structures', 'np-completeness', 'approximation', 'number-theory', 'streaming', 'geometry', 'randomized', 'hashing', 'heaps', 'union-find', 'graph-search', 'mst', 'network-flow', 'dynamic-programming', 'shortest-paths', 'linear-programming', 'advanced-lp', 'reductions', 'strings']);
+  let READY = new Set(['dedication', 'history', 'license', 'review-status', 'reasoning', 'which-inputs', 'recursion', 'costs', 'math', 'stable-matching', 'divide-and-conquer', 'fft', 'sorting', 'greedy', 'advanced-dp', 'search-trees', 'advanced-data-structures', 'np-completeness', 'approximation', 'number-theory', 'streaming', 'geometry', 'randomized', 'hashing', 'heaps', 'union-find', 'graph-search', 'mst', 'network-flow', 'dynamic-programming', 'shortest-paths', 'linear-programming', 'advanced-lp', 'reductions', 'strings']);
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
@@ -241,38 +240,19 @@
         <div>
           <h1>Algorithms, <span style="white-space:nowrap">Frame by Frame</span></h1>
           <p class="lede">Every algorithm in this book runs in front of you, one step at a time, with the reasoning written beside each step. Step forward, step back, predict what happens next, then run the Python yourself.</p>
-          <p class="start">New to the book? Start with <a href="#how-to-use">How to Use This Book</a>.</p>
           <p class="start">Reviewing a chapter? See <a href="#review-status">Review Status</a>.</p>
         </div>
         <div class="hero" id="hero"></div>
       </div>
       <section class="volume front"><h2>Frontmatter</h2><ul class="chapters">${CHAPTERS.filter((c) => c.front && !c.withContents).map((c) =>
         `<li><a href="#${c.slug}"><span class="n"></span><span><span class="t">${esc(c.title)}</span><span class="b">${esc(c.blurb)}</span></span></a></li>`).join('')}</ul></section>
+      <p class="adv-note">Chapters marked <i class="adv">Advanced</i> go beyond a first course in algorithms.</p>
       <div class="volumes">${PARTS.map(part).join('')}</div>
     </div>`;
   }
 
   // Frontmatter pages with no chapter file of their own.
   const FRONT = {
-    'how-to-use': () => `<div class="page wide"><p class="eyebrow">Frontmatter</p><h1>How to Use This Book</h1>
-      <div class="how">
-        <div><b>Walk through it</b>Each walkthrough is the real algorithm, run and recorded. Step with the buttons or the arrow keys, or press Play.</div>
-        <div><b>Predict, then check</b>Yellow cards ask you to commit to a guess before the book shows you. Guessing wrong first is how it sticks.</div>
-        <div><b>Run it</b>Code cells run Python right in the page. Edit them, break them, and try your own inputs.</div>
-      </div>
-      <h2>The colors</h2>
-      <div class="legend" aria-label="Color key">
-        <span><i class="idle"></i>not reached yet</span><span><i class="front"></i>frontier: being considered</span>
-        <span><i class="done"></i>finished</span><span><i class="ans"></i>part of the answer</span>
-      </div>
-      <p>The further along something is, the stronger its color.</p>
-      <div class="legend" aria-label="Color key: the current step">
-        <span><i class="cur"></i>happening right now</span><span><i class="look"></i>finished, and being looked at again</span>
-      </div>
-      <p>Yellow marks the current step. Some charts and pictures use other colors, and they say what those mean.</p>
-      <h2>Advanced chapters</h2>
-      <p>Chapters marked <i class="adv">Advanced</i> go beyond a first course in algorithms.</p>
-    </div>`,
     license: () => `<div class="page license"><p class="eyebrow">Frontmatter</p><h1>License</h1>
       <p>All of this book, and any code it references, carries a creative commons ShareAlike license (CC by-SA).</p>
       <p>There are basically four terms you can mix and match in a license:</p>
@@ -394,7 +374,7 @@
       return;
     }
     if (c.slug === 'dedication') {
-      main.innerHTML = '<div class="dedication"><p>For Jared,</p><p>who knew I’d do something like this a decade before I did.</p></div>';
+      main.innerHTML = '<div class="dedication"><p>For Jared,</p><p>who knew I’d eventually do something like this.</p></div>';
       top();
       return;
     }
