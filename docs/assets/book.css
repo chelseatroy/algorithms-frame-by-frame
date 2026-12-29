@@ -433,6 +433,7 @@ i.adv { font-style: normal; font-family: var(--sans, system-ui, sans-serif); fon
 .dedication { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 20px; font-style: italic; color: var(--muted); }
 .dedication p { margin: 0 0 14px; max-width: 34ch; text-wrap: balance; }
 .dedication-page .foot, .dedication-page #page-review-host { display: none !important; }
+.welcome { max-width: 72ch; margin: 28px 0 36px; }
 .how-review { max-width: 880px; margin: 28px 0; }
 .how-review > p, .how-review > ol { max-width: 72ch; }
 .how-review li { margin: 8px 0; padding-left: 6px; }

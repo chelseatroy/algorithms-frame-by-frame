@@ -164,6 +164,18 @@
       <ol>${qs.map((q) => `<li id="question-${esc(q.id)}"><b>${esc(q.ask)}</b>${q.why ? ` <span>${esc(q.why)}</span>` : ''}</li>`).join('')}</ol></section>`;
   }
 
+  // Chelsea's note to the people she sends this page to.
+  function welcomeNote() {
+    return `<section class="welcome"><h2>Hello!</h2>
+      <p>If I sent you here, it’s because I’d like to know what you think of this book (or some part of it; whichever chapter/s you feel moved to review).</p>
+      <p><b>What it is:</b> a free online book about algorithms. Each chapter starts with a story about a problem somebody needed to solve; then it teaches the ideas that solve it. You can step through the algorithms one frame at a time, guess what happens next, and run the Python right on the page.</p>
+      <p><b>Why I’m making it:</b> I think an explanation sticks better when it answers a question you already want answered. I also like to see how something works, so wherever I can, I use a picture or an animation instead of leaving you alone with a formula. I also want to be honest with students about how a theory might simplify what happens on a real computer.</p>
+      <p><b>What I’m asking:</b> Read one chapter and leave comments as you go. One chapter is plenty, and you don’t have to be an algorithms expert. In fact, I especially need some readers who aren’t (see below). Tell me what’s wrong, what’s confusing, and what works.</p> 
+      <p>If you just <i>love</i> reviewing chapters and want to know when more of them are available to review, you can sign up below by subscribing to the Github issue.</p>
+      <p>Thank you for your help!</p>
+      <p>Chelsea</p></section>`;
+  }
+
   function howReviewWorks() {
     return `<section class="how-review"><h2>How review works</h2>
       <p>There are two kinds of review. You can do either one, or both.</p>
@@ -207,6 +219,7 @@
     return `<div class="page wide status-page"><h1>Review Status</h1>
       <p class="lede">${LOCAL ? 'Statuses load on the live site. On this computer, every chapter is open.' : `${out} of ${all.length} chapters ${out === 1 ? 'is' : 'are'} ready for review. The rest are drafts, and will open here as they’re finished.`}</p>
       ${status.failed && !LOCAL ? '<p class="note">The server that keeps the review counts isn’t answering, so this page may be out of date.</p>' : ''}
+      ${welcomeNote()}
       ${howReviewWorks()}
       ${signupBox()}
       ${questionList()}
