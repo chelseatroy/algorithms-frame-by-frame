@@ -16,10 +16,13 @@
     { name: 'Beyond the Basics', questions: 'How do you search text, keep a secret, or outline a shape? What if the data won’t fit in memory?' },
   ];
   // part: index into PARTS. adv: from the advanced course, so a reader of the first course can skip it.
+  // front: belongs to no part. withContents: listed with Contents rather than in the frontmatter.
   const CHAPTERS = [
     { slug: 'dedication', part: -1, front: true, title: 'Dedication', blurb: '', walks: [] },
-    { slug: 'contents', part: -1, front: true, title: 'Review Status', blurb: 'A table indicating review status for each chapter.', walks: [] },
+    { slug: 'how-to-use', part: -1, front: true, title: 'How to Use This Book', blurb: 'What the colors, buttons and labels mean.', walks: [] },
     { slug: 'history', part: -1, front: true, title: 'A Tree-Ring History', blurb: 'A visual representation of the stories behind the book’s algorithms (major work in progress).', walks: [] },
+    { slug: 'license', part: -1, front: true, title: 'License', blurb: 'What you can do with this book, and how to credit me.', walks: [] },
+    { slug: 'review-status', part: -1, front: true, withContents: true, title: 'Review Status', blurb: 'A table indicating review status for each chapter.', walks: [] },
 
     { slug: 'reasoning', part: 0, title: 'Reasoning About Algorithms', blurb: 'Loop invariants, proofs of correctness, and asymptotic growth.', walks: ['insertion-sort', 'trace-insertion-sort', 'code-insertion-sort', 'fig-reasoning'],
       plan: ['Insertion sort, traced with its loop invariant', 'Big-O, Ω and Θ as "eventually, up to a constant"', 'Watching n log n, n² and 2ⁿ race'] },
@@ -64,7 +67,7 @@
     { slug: 'streaming', part: 6, adv: true, title: 'Online and Streaming Algorithms', blurb: 'Counting, heavy hitters and sketches with tiny memory; potential functions.', stories: ['1970s: Robert Morris counts typo’s trigrams in one byte each at Bell Labs (company)'], walks: ['fig-streaming'] },
     { slug: 'geometry', part: 6, adv: true, title: 'Computational Geometry', blurb: 'Convex hulls, sweep lines, Voronoi diagrams and Delaunay triangulations.', stories: ['1854: John Snow’s equal-distance line around the Broad Street pump (people)'], walks: ['fig-geometry'] },
   ];
-  let READY = new Set(['dedication', 'contents', 'history', 'reasoning', 'which-inputs', 'recursion', 'costs', 'math', 'stable-matching', 'divide-and-conquer', 'fft', 'sorting', 'greedy', 'advanced-dp', 'search-trees', 'advanced-data-structures', 'np-completeness', 'approximation', 'number-theory', 'streaming', 'geometry', 'randomized', 'hashing', 'heaps', 'union-find', 'graph-search', 'mst', 'network-flow', 'dynamic-programming', 'shortest-paths', 'linear-programming', 'advanced-lp', 'reductions', 'strings']);
+  let READY = new Set(['dedication', 'how-to-use', 'history', 'license', 'review-status', 'reasoning', 'which-inputs', 'recursion', 'costs', 'math', 'stable-matching', 'divide-and-conquer', 'fft', 'sorting', 'greedy', 'advanced-dp', 'search-trees', 'advanced-data-structures', 'np-completeness', 'approximation', 'number-theory', 'streaming', 'geometry', 'randomized', 'hashing', 'heaps', 'union-find', 'graph-search', 'mst', 'network-flow', 'dynamic-programming', 'shortest-paths', 'linear-programming', 'advanced-lp', 'reductions', 'strings']);
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
@@ -80,7 +83,7 @@
   const NUM = numbered();
   const eyebrow = (c) => c.front ? 'Frontmatter' : `Part ${c.part + 1} · ${esc(PARTS[c.part].name)} · chapter ${NUM[c.slug]}${c.adv ? ' · Advanced' : ''}`;
   // Old addresses that still work.
-  const MOVED = { 'data-structures': 'hashing' };
+  const MOVED = { 'data-structures': 'hashing', contents: 'review-status' };
 
   // ------------------------------------------------------------ math
 
@@ -146,7 +149,7 @@
   function draftPage(c) {
     const why = status.failed
       ? `<h3>We couldn’t check whether this chapter is ready</h3><p>The server that keeps track isn’t answering. Check your connection, or try again in a minute.</p><p><button type="button" class="btn primary retry">Try again</button></p>`
-      : `<h3>This chapter is a draft</h3><p>It isn’t ready for review yet. The <a href="#contents">contents page</a> shows which chapters are.</p>` +
+      : `<h3>This chapter is a draft</h3><p>It isn’t ready for review yet. The <a href="#review-status">Review Status page</a> shows which chapters are.</p>` +
         (status.me ? '' : `<p class="small">Are you the author? <a href="${esc(signInUrl())}">Sign in with GitHub</a></p>`);
     return `<div class="page"><p class="eyebrow">${eyebrow(c)}</p><h1>${esc(c.title)}</h1><p class="lede">${esc(c.blurb)}</p><div class="planned-box">${why}</div></div>`;
   }
@@ -162,7 +165,7 @@
       <ol>${qs.map((q) => `<li id="question-${esc(q.id)}"><b>${esc(q.ask)}</b>${q.why ? ` <span>${esc(q.why)}</span>` : ''}</li>`).join('')}</ol></section>`;
   }
 
-  function contentsPage() {
+  function reviewStatusPage() {
     const all = CHAPTERS.filter((c) => !c.front), out = all.filter((c) => released(c.slug)).length;
     const row = (c) => {
       const s = status.chapters[c.slug] || {}, on = released(c.slug);
@@ -171,7 +174,7 @@
       return `<tr><td class="n">${NUM[c.slug]}</td><td>${canRead(c) ? `<a href="#${c.slug}">${esc(c.title)}</a>` : esc(c.title)}${c.adv ? ' <i class="adv">Advanced</i>' : ''}` +
         `${who ? `<span class="who">${who}</span>` : ''}</td><td>${pill(c)}${owner() && READY.has(c.slug) ? releaseButton(c.slug) : ''}</td>${count('reviewers')}${count('accuracy')}${count('pedagogy')}</tr>`;
     };
-    return `<div class="page wide status-page"><p class="eyebrow">Frontmatter</p><h1>Review Status</h1>
+    return `<div class="page wide status-page"><h1>Review Status</h1>
       <p class="lede">${LOCAL ? 'Statuses load on the live site. On this computer, every chapter is open.' : `${out} of ${all.length} chapters ${out === 1 ? 'is' : 'are'} ready for review. The rest are drafts, and will open here as they’re finished.`}</p>
       ${status.failed && !LOCAL ? '<p class="note">The server that keeps the review counts isn’t answering, so this page may be out of date.</p>' : ''}
       ${questionList()}
@@ -202,7 +205,7 @@
     const before = owner();
     await loadStatus();
     const slug = location.hash.slice(1), c = CHAPTERS.find((x) => x.slug === slug);
-    if (before !== owner() || slug === 'contents' || (c && !canRead(c))) route(true);
+    if (before !== owner() || slug === 'review-status' || (c && !canRead(c))) route(true);
   });
 
   // ------------------------------------------------------------ contents rail
@@ -210,7 +213,9 @@
   function renderToc(current) {
     const toc = document.getElementById('toc');
     let html = `<a class="home" href="#" ${current ? '' : 'aria-current="page"'}>Contents</a>`;
-    html += '<h3>Frontmatter</h3><ol>' + CHAPTERS.filter((c) => c.front).map((c) =>
+    html += CHAPTERS.filter((c) => c.withContents).map((c) =>
+      `<a class="home" href="#${c.slug}" ${c.slug === current ? 'aria-current="page"' : ''}>${esc(c.title)}</a>`).join('');
+    html += '<h3>Frontmatter</h3><ol>' + CHAPTERS.filter((c) => c.front && !c.withContents).map((c) =>
       `<li><a href="#${c.slug}" ${c.slug === current ? 'aria-current="page"' : ''}><span class="n"></span><span class="t">${esc(c.title)}</span></a></li>`).join('') + '</ol>';
     for (const [k, p] of PARTS.entries()) {
       html += `<h3><a class="part-link" href="#part-${k + 1}" ${current === 'part-' + (k + 1) ? 'aria-current="page"' : ''}>Part ${k + 1}<b>${esc(p.name)}</b></a></h3><ol data-part="${k + 1}">`;
@@ -236,38 +241,48 @@
         <div>
           <h1>Algorithms, <span style="white-space:nowrap">Frame by Frame</span></h1>
           <p class="lede">Every algorithm in this book runs in front of you, one step at a time, with the reasoning written beside each step. Step forward, step back, predict what happens next, then run the Python yourself.</p>
-          <div class="legend" aria-label="Color key">
-            <span><i class="idle"></i>not reached yet</span><span><i class="front"></i>frontier: being considered</span>
-            <span><i class="cur"></i>happening right now</span><span><i class="done"></i>finished</span><span><i class="ans"></i>part of the answer</span>
-          </div>
-          <p style="color:var(--muted);font-size:15px;margin:0">The colors mean the same thing in every walkthrough in the book.</p>
+          <p class="start">New to the book? Start with <a href="#how-to-use">How to Use This Book</a>.</p>
+          <p class="start">Reviewing a chapter? See <a href="#review-status">Review Status</a>.</p>
         </div>
         <div class="hero" id="hero"></div>
       </div>
+      <section class="volume front"><h2>Frontmatter</h2><ul class="chapters">${CHAPTERS.filter((c) => c.front && !c.withContents).map((c) =>
+        `<li><a href="#${c.slug}"><span class="n"></span><span><span class="t">${esc(c.title)}</span><span class="b">${esc(c.blurb)}</span></span></a></li>`).join('')}</ul></section>
+      <div class="volumes">${PARTS.map(part).join('')}</div>
+    </div>`;
+  }
+
+  // Frontmatter pages with no chapter file of their own.
+  const FRONT = {
+    'how-to-use': () => `<div class="page wide"><p class="eyebrow">Frontmatter</p><h1>How to Use This Book</h1>
       <div class="how">
         <div><b>Walk through it</b>Each walkthrough is the real algorithm, run and recorded. Step with the buttons or the arrow keys, or press Play.</div>
         <div><b>Predict, then check</b>Yellow cards ask you to commit to a guess before the book shows you. Guessing wrong first is how it sticks.</div>
         <div><b>Run it</b>Code cells run Python right in the page. Edit them, break them, and try your own inputs.</div>
       </div>
-      <p class="adv-note">Chapters marked <i class="adv">Advanced</i> go beyond a first course in algorithms.</p>
-      <section class="volume front"><h2>Frontmatter</h2><ul class="chapters">${CHAPTERS.filter((c) => c.front).map((c) =>
-        `<li><a href="#${c.slug}"><span class="n"></span><span><span class="t">${esc(c.title)}</span><span class="b">${esc(c.blurb)}</span></span></a></li>`).join('')}</ul></section>
-      <div class="volumes">${PARTS.map(part).join('')}</div>
-      <section class="license"><h2>License</h2>
-        <p>All of this book, and any code it references, carries a creative commons ShareAlike license (CC by-SA).</p>
-        <p>There are basically four terms you can mix and match in a license:</p>
-        <ul>
-          <li>Attribution (credit the creator—almost all licenses automatically carry this term)</li>
-          <li>ShareAlike (anything using this must carry the same license as this does)</li>
-          <li>NonCommercial (don’t sell anything using this)</li>
-          <li>NoDerivs (don’t adapt, modify, or remix this)</li>
-        </ul>
-        <p>You can quote my stuff and then sell it (multiple people do it), but when you do, please credit me, and your work automatically can also be remixed and sold.</p>
-        <p>One exception: two chapters use data that other people put together. They’re the food prices and nutrients in <a href="#linear-programming">Linear Programming</a> and the map of deaths and pumps in <a href="#geometry">Computational Geometry</a>. My license doesn’t cover that data. It keeps its own terms, so check those before you reuse it.</p>
-        <p>The exact version is CC BY-SA 4.0. The <a href="https://github.com/chelseatroy/algorithms-frame-by-frame/blob/main/LICENSE">full legal text</a> is on GitHub.</p>
-      </section>
-    </div>`;
-  }
+      <h2>The colors</h2>
+      <div class="legend" aria-label="Color key">
+        <span><i class="idle"></i>not reached yet</span><span><i class="front"></i>frontier: being considered</span>
+        <span><i class="cur"></i>happening right now</span><span><i class="done"></i>finished</span><span><i class="ans"></i>part of the answer</span>
+      </div>
+      <p>The colors mean the same thing in every walkthrough in the book.</p>
+      <h2>Advanced chapters</h2>
+      <p>Chapters marked <i class="adv">Advanced</i> go beyond a first course in algorithms.</p>
+    </div>`,
+    license: () => `<div class="page license"><p class="eyebrow">Frontmatter</p><h1>License</h1>
+      <p>All of this book, and any code it references, carries a creative commons ShareAlike license (CC by-SA).</p>
+      <p>There are basically four terms you can mix and match in a license:</p>
+      <ul>
+        <li>Attribution (credit the creator—almost all licenses automatically carry this term)</li>
+        <li>ShareAlike (anything using this must carry the same license as this does)</li>
+        <li>NonCommercial (don’t sell anything using this)</li>
+        <li>NoDerivs (don’t adapt, modify, or remix this)</li>
+      </ul>
+      <p>You can quote my stuff and then sell it (multiple people do it), but when you do, please credit me, and your work automatically can also be remixed and sold.</p>
+      <p>One exception: two chapters use data that other people put together. They’re the food prices and nutrients in <a href="#linear-programming">Linear Programming</a> and the map of deaths and pumps in <a href="#geometry">Computational Geometry</a>. My license doesn’t cover that data. It keeps its own terms, so check those before you reuse it.</p>
+      <p>The exact version is CC BY-SA 4.0. The <a href="https://github.com/chelseatroy/algorithms-frame-by-frame/blob/main/LICENSE">full legal text</a> is on GitHub.</p>
+    </div>`,
+  };
 
   // A part's opening page: its slices of the tree-ring history, then its chapters.
   function partPage(k) {
@@ -300,7 +315,7 @@
 
   // Reading order for Previous / Next: the frontmatter, then each part's opening page before its chapters.
   const ORDER = [
-    ...CHAPTERS.filter((c) => c.front).map((c) => ({ slug: c.slug, title: c.title, label: 'Frontmatter' })),
+    ...CHAPTERS.filter((c) => c.front && !c.withContents).map((c) => ({ slug: c.slug, title: c.title, label: 'Frontmatter' })),
     ...PARTS.flatMap((p, k) => [{ slug: `part-${k + 1}`, title: p.name, label: `Part ${k + 1}` },
       ...CHAPTERS.filter((c) => c.part === k).map((c) => ({ slug: c.slug, title: c.title, label: NUM[c.slug] }))]),
   ];
@@ -379,9 +394,14 @@
       top();
       return;
     }
-    if (c.slug === 'contents') {
+    if (FRONT[c.slug]) {
+      main.innerHTML = FRONT[c.slug]() + pager(c.slug);
+      top();
+      return;
+    }
+    if (c.slug === 'review-status') {
       if (stay !== true) { await loadStatus(); if (token !== routeToken) return; renderToc(c.slug); }
-      main.innerHTML = contentsPage() + pager(c.slug);
+      main.innerHTML = reviewStatusPage();
       top();
       return;
     }
