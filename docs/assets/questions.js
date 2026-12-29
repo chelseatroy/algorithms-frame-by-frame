@@ -29,3 +29,7 @@ window.REVIEW_QUESTIONS = [
     why: 'I’d like people to be able to work the colors out from the walkthroughs themselves, so there’s no color key. If a color confused you, tell me which walkthrough it was in and what you thought it meant.',
   },
 ];
+
+// The "Hear about new chapters" box on the Review Status page links to this GitHub issue number.
+// People subscribe to the issue, and get a notification when you comment on it. While it's 0, the box is hidden on the live site.
+window.REVIEW_NEWS_ISSUE = 1;

@@ -433,6 +433,16 @@ i.adv { font-style: normal; font-family: var(--sans, system-ui, sans-serif); fon
 .dedication { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 20px; font-style: italic; color: var(--muted); }
 .dedication p { margin: 0 0 14px; max-width: 34ch; text-wrap: balance; }
 .dedication-page .foot, .dedication-page #page-review-host { display: none !important; }
+.how-review { max-width: 880px; margin: 28px 0; }
+.how-review > p, .how-review > ol { max-width: 72ch; }
+.how-review li { margin: 8px 0; padding-left: 6px; }
+.review-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; margin: 18px 0 26px; }
+.review-kinds > div, .signup { background: var(--zone2); border-radius: 12px; padding: 16px 20px; }
+.review-kinds h3, .signup h2 { margin-top: 0; }
+.review-kinds p { margin-bottom: 0; }
+.signup { max-width: 880px; margin: 28px 0; box-sizing: border-box; }
+.signup > :last-child { margin-bottom: 0; }
+.signup a.btn { display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; }
 .questions { max-width: 72ch; margin: 28px 0 36px; }
 .questions li { margin: 14px 0; padding-left: 6px; }
 .questions li b { display: block; }

@@ -164,6 +164,37 @@
       <ol>${qs.map((q) => `<li id="question-${esc(q.id)}"><b>${esc(q.ask)}</b>${q.why ? ` <span>${esc(q.why)}</span>` : ''}</li>`).join('')}</ol></section>`;
   }
 
+  function howReviewWorks() {
+    return `<section class="how-review"><h2>How review works</h2>
+      <p>There are two kinds of review. You can do either one, or both.</p>
+      <div class="review-kinds">
+        <div><h3>Accuracy: is it correct?</h3>
+          <p>This one is for people who know algorithms well enough to tell whether the book is right. Look for mistakes in the explanations, proofs, code, running times and history.</p></div>
+        <div><h3>Pedagogy: does it teach well?</h3>
+          <p>This one is for people who <b>don’t</b> know the material that well. If you’re learning a concept from the chapter, you can tell me how well the chapter teaches it. An expert can’t, because they already understand it. Tell me where you got lost, where you got bored, and what made something click.</p></div>
+      </div>
+      <h3>How to use the review tool</h3>
+      <ol>
+        <li>Open a chapter marked <b>Ready for review</b> in the table below.</li>
+        <li>Click <b>✎ Review this page</b> in the corner, and sign in with GitHub. You’ll need a GitHub account, which is free.</li>
+        <li>Pick what you’re commenting on. Select some text and click <b>💬 Comment</b>, or point at a paragraph, picture or walkthrough (on a phone, tap it) and click the <b>+</b> beside it.</li>
+        <li>Choose any buttons that fit, like “This clicked for me” or “Confusing / lost me here.” Add a note if you like, then click <b>Save</b>. Comment on as many things as you want.</li>
+        <li>When you’ve finished the chapter, check <b>Accuracy</b>, <b>Pedagogy</b> or both, and click <b>I’ve reviewed this chapter</b>. That adds you to the counts in the table.</li>
+      </ol></section>`;
+  }
+
+  // People subscribe to one GitHub issue. Chelsea comments on it when a chapter is released, and GitHub notifies them.
+  // REVIEW_NEWS_ISSUE in assets/questions.js is the issue's number. Until it's filled in, the box shows only on this computer.
+  function signupBox() {
+    const n = window.REVIEW_NEWS_ISSUE;
+    if (!n && !LOCAL) return '';
+    return `<section class="signup"><h2>Hear about new chapters</h2>
+      <p>I’m releasing chapters for review one at a time. To hear when there’s a new one, click the button below, then click <b>Subscribe</b> on the GitHub page that opens. GitHub will notify you each time, by email if that’s how your notifications are set up. You can unsubscribe there at any time.</p>
+      <p>${n ? `<a class="btn primary" href="https://github.com/chelseatroy/algorithms-frame-by-frame/issues/${n}" target="_blank" rel="noopener">Get notified on GitHub ↗</a>` : '<button type="button" class="btn primary" disabled>Get notified on GitHub ↗</button>'}</p>
+      ${n ? '' : '<p class="small"><b>Not connected yet.</b> This box is hidden on the live site until the GitHub issue exists.</p>'}
+    </section>`;
+  }
+
   function reviewStatusPage() {
     const all = CHAPTERS.filter((c) => !c.front), out = all.filter((c) => released(c.slug)).length;
     const row = (c) => {
@@ -176,8 +207,10 @@
     return `<div class="page wide status-page"><h1>Review Status</h1>
       <p class="lede">${LOCAL ? 'Statuses load on the live site. On this computer, every chapter is open.' : `${out} of ${all.length} chapters ${out === 1 ? 'is' : 'are'} ready for review. The rest are drafts, and will open here as they’re finished.`}</p>
       ${status.failed && !LOCAL ? '<p class="note">The server that keeps the review counts isn’t answering, so this page may be out of date.</p>' : ''}
+      ${howReviewWorks()}
+      ${signupBox()}
       ${questionList()}
-      <p><b>To review a chapter:</b> open one that’s ready and click <b>✎ Review this page</b> in the corner. Comment on as much as you like. When you’ve finished, say whether you were reviewing for <b>accuracy</b> (is it correct?), <b>pedagogy</b> (does it teach well?) or both, and click <b>I’ve reviewed this chapter</b>. Someone who reviews for both counts once as a reviewer, and once in each column.</p>
+      <h2>Chapters</h2>
       <div class="table-scroll"><table class="status-table">
         <thead><tr><th colspan="2">Chapter</th><th>Status</th><th class="num">Reviewers</th><th class="num">Accuracy</th><th class="num">Pedagogy</th></tr></thead>
         ${PARTS.map((p, k) => `<tbody><tr class="part"><th colspan="6"><a href="#part-${k + 1}">Part ${k + 1}: ${esc(p.name)}</a></th></tr>${CHAPTERS.filter((c) => c.part === k).map(row).join('')}</tbody>`).join('')}
