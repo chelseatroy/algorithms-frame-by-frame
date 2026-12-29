@@ -55,8 +55,8 @@
       title: `${ALL.length} calls in all. Here's how to count them`,
       body: `<p>Split the tree into three parts:</p>
         <ul><li>the top call, fib(${N}): <b>1</b></li>
-        <li>everything under fib(${N - 1}) (blue box): <b>${size(L)}</b> calls</li>
-        <li>everything under fib(${N - 2}) (amber box): <b>${size(R)}</b> calls</li></ul>
+        <li>everything under fib(${N - 1}) (plum box): <b>${size(L)}</b> calls</li>
+        <li>everything under fib(${N - 2}) (faint box): <b>${size(R)}</b> calls</li></ul>
         <div class="calc">1 + ${size(L)} + ${size(R)} = ${ALL.length}</div>
         <p>Every tree has that shape. If C(n) means the number of calls fib(n) makes, the picture says: <b>C(n) = 1 + C(n−1) + C(n−2)</b>.</p>`,
       state: { tree: FULL, shown: ALL.length, boxes: true },
@@ -75,7 +75,7 @@
     });
     steps.push({
       title: `Memoized: ${MALL.length} calls`,
-      body: `<p>Now keep each answer the first time it's computed. A repeated question becomes a <b>lookup</b> (green): it returns the remembered answer and makes no further calls, so its whole subtree disappears.</p>
+      body: `<p>Now keep each answer the first time it's computed. A repeated question becomes a <b>lookup</b> (strong plum): it returns the remembered answer and makes no further calls, so its whole subtree disappears.</p>
         <div class="calc">${MALL.filter((x) => !x.lookup).length} computed + ${MALL.filter((x) => x.lookup).length} looked up = ${MALL.length} calls</div>
         <p>For fib(30), that's 31 computed + 28 looked up = 59 calls instead of 2,692,537.</p>`,
       state: { tree: MEMO, shown: MALL.length, memo: true },

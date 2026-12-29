@@ -12,7 +12,7 @@
 <div class="opener">
 <p>In the summer of 1969, James H. Morris was writing a text editor for a CDC 6400 computer, and it needed a search command: find this word in this file. The obvious way to search is to line the pattern up with the start of the text and compare letter by letter. At the first letter that's wrong, move the pattern along by one and start comparing again.</p>
 <p>That last step was a nuisance. Starting again means going back to letters you've already read. A file can be too big to hold in memory all at once, so a program reads it a piece at a time, and by the time it needs to go back, the earlier piece may be gone. Watch how often the obvious search goes back:</p>
-<div data-walk="reel-backup" data-caption="Looking for AABAAC. Red is the letter being read, and the amber count goes up every time the search reads a letter of the text that it has read before."></div>
+<div data-walk="reel-backup" data-caption="Looking for AABAAC. Yellow is the letter being read, and the plum count goes up every time the search reads a letter of the text that it has read before."></div>
 <p>Text with a lot of repetition makes it much worse. Here's a file of ruled lines, and a search for an arrow drawn with dashes:</p>
 <div class="py" data-title="How often does the obvious search go back?">
 <textarea class="src">def obvious_search(text, pattern):

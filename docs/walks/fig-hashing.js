@@ -4,8 +4,8 @@
   const javaHash = (s) => { let h = 0; for (const c of s) h = (Math.imul(31, h) + c.charCodeAt(0)) >>> 0; return h; };
 
   // The opening case: 16 ordinary words and 16 keys glued from "Aa" and "BB", poured into two hash tables
-  // of 8 buckets at the same pace. Each new key (red) is compared with every key already in its bucket
-  // (amber), to rule out a duplicate.
+  // of 8 buckets at the same pace. Each new key (yellow) is compared with every key already in its bucket
+  // (outlined in yellow), to rule out a duplicate.
   Walk.define('reel-flood', () => {
     const M = 8;
     const ordinary = 'plum,kiwi,fig,lime,pear,date,yam,leek,okra,kale,corn,bean,taro,sage,mint,dill'.split(',');
@@ -32,9 +32,9 @@
           d.label(S, `${key}n`, x0 + (M * (CW + CG)) / 2, 18, name, '');
           d.label(S, `${key}k`, x0 + (M * (CW + CG)) / 2, 40, st.line || ' ', 'v-axis mono');
           st.buckets.forEach((chain, b) => chain.forEach((k, i) => {
-            const cls = k === st.cur ? 'red' : st.checked && st.checked.includes(k) ? 'amber' : 'blue';
-            const stroke = { red: '--s-cur', amber: '--s-front', blue: '--s-done' }[cls];
-            S.put(`${key}:${k}`, 'rect', { x: x0 + b * (CW + CG), y: BASE - (i + 1) * (BH + VG), width: CW, height: BH, rx: 2, cls: `v-fill-${cls}`, style: `stroke:var(${stroke});stroke-width:1.2` }, 'nodes');
+            const cls = k === st.cur ? 'red' : st.checked && st.checked.includes(k) ? 'look' : 'blue';
+            const stroke = { red: '--s-cur', look: '--s-cur', blue: '--s-done' }[cls];
+            S.put(`${key}:${k}`, 'rect', { x: x0 + b * (CW + CG), y: BASE - (i + 1) * (BH + VG), width: CW, height: BH, rx: 2, cls: `v-fill-${cls === 'look' ? 'blue' : cls}`, style: `stroke:var(${stroke});stroke-width:1.2` }, 'nodes');
           }));
           S.put(`${key}base`, 'line', { x1: x0 - 4, y1: BASE + 1, x2: x0 + M * (CW + CG) - CG + 4, y2: BASE + 1, style: 'stroke:var(--muted);stroke-width:1.5' }, 'edges');
           d.label(S, `${key}c`, x0 + (M * (CW + CG)) / 2, BASE + 28, `${st.comps} comparison${st.comps === 1 ? '' : 's'}`, f.end ? (key === 'r' ? 'v-txt-red' : 'v-txt-green') : '');

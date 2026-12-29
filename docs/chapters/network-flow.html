@@ -93,12 +93,12 @@ print("a routing that carries", better[("s", "a")] + better[("s", "b")],
 <p>When no augmenting path is left, search from s through every pipe with room, of either kind. Call what it reaches S, and everything else T. Every pipe from S to T must be full, or the search would have crossed it. And every pipe from T back to S must be empty, or there'd be room to undo it. So the flow crossing from S to T is exactly the capacity of the cut. Every flow has to cross any cut, so no flow can be bigger than any cut's capacity. This flow meets one, so it's a maximum flow, and that cut is a minimum cut.</p>
 \[ \max_f\, |f| \;=\; \min_{(S,T)}\, c(S,T) \]
 <p class="say-it"><b>Say it:</b> "The maximum, over all flows f, of the value of f, equals the minimum, over all cuts S, T, of the capacity of the cut." This is the <b>max-flow min-cut theorem</b>, Ford and Fulkerson's answer to Harris's question. The flow and the cut certify each other: Harris and Ross's 163,000 tons and their bottleneck.</p>
-<p>On a bigger network, the picture shows what the theorem says. The bands carry a maximum flow, and the green pipes are the minimum cut: there, and only there, every band fills its pipe all the way across.</p>
-<div data-walk="fig-flow-bands" data-caption="A maximum flow drawn as bands, after Charles Minard’s flow maps: each band is as wide as the trains it carries, inside a pipe as wide as its capacity. Green: the points still reachable from s through pipes with room, and the full pipes leaving them. Those pipes are the bottleneck."></div>
+<p>On a bigger network, the picture shows what the theorem says. The bands carry a maximum flow, and the strongest-colored pipes are the minimum cut: there, and only there, every band fills its pipe all the way across.</p>
+<div data-walk="fig-flow-bands" data-caption="A maximum flow drawn as bands, after Charles Minard’s flow maps: each band is as wide as the trains it carries, inside a pipe as wide as its capacity. Strongest color: the points still reachable from s through pipes with room, and the full pipes leaving them. Those pipes are the bottleneck."></div>
 
 <div class="predict" data-key="cut-raise">
   <p>In the picture above, you can double the capacity of one pipe. Which pipes could make the network carry more?</p>
-  <div class="reveal"><p><b>Only the green ones, the cut.</b> Widening a pipe that isn't full adds room nobody can use: everything still has to squeeze through the bottleneck. Widening a cut pipe raises that cut's capacity, and the flow can grow until it meets the next-smallest cut. That's what Harris and Ross wanted the other way around: to know which links to cut.</p></div>
+  <div class="reveal"><p><b>Only the strongest-colored ones, the cut.</b> Widening a pipe that isn't full adds room nobody can use: everything still has to squeeze through the bottleneck. Widening a cut pipe raises that cut's capacity, and the flow can grow until it meets the next-smallest cut. That's what Harris and Ross wanted the other way around: to know which links to cut.</p></div>
 </div>
 
 <h2>Choosing the paths: Edmonds–Karp</h2>

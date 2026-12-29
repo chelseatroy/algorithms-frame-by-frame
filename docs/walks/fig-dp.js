@@ -37,7 +37,7 @@
       label(S, 'ra', 140, yA + 26, 'lantern, stove', '', 'end');
       label(S, 'rb', 140, yB + 26, '+ tent (4 kg, $5)', '', 'end');
       prev.forEach((v, c) => {
-        cell(S, `p${c}`, x0 + c * cw, yA, cw - 4, 40, v, c === 7 || c === 3 ? 'st-front' : 'st-done');
+        cell(S, `p${c}`, x0 + c * cw, yA, cw - 4, 40, v, c === 7 || c === 3 ? 'st-look' : 'st-done');
         S.put(`cl${c}`, 'text', { cls: 'v-axis mono', x: x0 + c * cw + 23, y: yA - 10, 'text-anchor': 'middle', text: c }, 'labels');
       });
       cell(S, 'me', x0 + 7 * cw, yB, cw - 4, 40, 9, 'st-cur');

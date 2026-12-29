@@ -11,7 +11,7 @@
 </div>
 <div class="opener">
 <p>In 1883, a puzzle went on sale in the bookshops and novelty shops of Paris. It was a tower of eight wooden disks on a peg, biggest at the bottom, with two empty pegs beside it. Move the tower to another peg, one disk at a time, and never put a disk on top of a smaller one. The box said it had been brought back from Tonkin, in what's now Vietnam, by a Professor N. Claus of Siam.</p>
-<div data-walk="reel-hanoi" data-caption="A tower of four disks, moved from peg 1 to peg 2. Red is the disk that just moved."></div>
+<div data-walk="reel-hanoi" data-caption="A tower of four disks, moved from peg 1 to peg 2. Yellow is the disk that just moved."></div>
 <p>There was no Professor Claus. The name is an anagram of Lucas d'Amiens: Édouard Lucas, from Amiens, a mathematics teacher at a Paris high school who sold games to get people interested in mathematics. He made up the rest to match, including an “old Indian legend” in which priests are moving a tower of 64 gold disks. When they finish, “that will be the end of the world!”</p>
 <p>The instruction sheet offered a prize, too: “ten thousand francs, of a hundred thousand francs, of a million francs, and more” to anyone who moved a 64-disk tower by hand. Lucas's money was safe. The sheet said exactly how many moves it would take: 18,446,744,073,709,551,615.</p>
 <p>You can check small towers by searching: try every move from every position until the tower is where it should be. The number of positions triples with each disk:</p>
@@ -125,7 +125,7 @@ for n in [1, 2, 3, 4, 8, 16]:
 
 <h2>Counting the moves</h2>
 <p>Read the function again, and this time only count. Moving n disks takes: all the moves for n − 1 disks, one move for the biggest, and all the moves for n − 1 disks again.</p>
-<div data-walk="fig-hanoi-count" data-caption="Each row is two copies of the row above (blue) and one move for the biggest disk (red). The totals are 1, 3, 7, 15, 31."></div>
+<div data-walk="fig-hanoi-count" data-caption="Each row is two copies of the row above (plum) and one move for the biggest disk (yellow). The totals are 1, 3, 7, 15, 31."></div>
 <div class="note">
 <p><b>How to read the notation in this chapter.</b></p>
 <table class="say">

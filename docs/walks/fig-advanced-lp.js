@@ -84,7 +84,7 @@
     for (let x = 0; x <= 6; x++) for (let y = 0; y <= 7; y++) {
       const inside = obeys(x, y, FULL), cls = (o.dots && o.dots[`${x},${y}`]) || '';
       const [cx, cy] = px(x, y);
-      const fill = cls === 'ans' ? 'var(--s-ans)' : cls === 'cur' ? 'var(--s-cur)' : cls === 'done' ? 'var(--s-done)' : cls === 'front' ? 'var(--s-front)' : inside ? 'var(--ink)' : 'none';
+      const fill = cls === 'ans' ? 'var(--s-ans)' : cls === 'bad' ? 'var(--error)' : cls === 'cur' ? 'var(--s-cur)' : cls === 'done' ? 'var(--s-done)' : cls === 'front' ? 'var(--s-front)' : inside ? 'var(--ink)' : 'none';
       S.put(`dot${x},${y}`, 'circle', { cx, cy, r: cls ? 6 : inside ? 3.5 : 2.5, style: `fill:${fill};stroke:${inside || cls ? 'none' : 'var(--s-idle)'};stroke-width:1.2` }, 'top');
     }
   }
@@ -97,7 +97,7 @@
 
   Walk.define('reel-rounding', () => {
     const top = lp2(FULL), frames = [];
-    frames.push({ msg: ['Whole numbers of tankers:', 'the dots in the blue region'], lp: false });
+    frames.push({ msg: ['Whole numbers of tankers:', 'the dots in the plum region'], lp: false });
     frames.push({ msg: [`If fractions were allowed:`, `x = ${num(top.x)}, y = ${num(top.y)}, earning ${num(top.v)}`], lp: true });
     frames.push({ msg: ['Round to the nearest:', 'x = 4, y = 2 needs 46 hours.', 'It breaks the hours rule.'], lp: true, try: [4, 2], bad: true });
     frames.push({ msg: ['Round both down:', `x = 3, y = 2 earns ${profit(3, 2)}.`], lp: true, try: [3, 2] });
@@ -115,12 +115,12 @@
       render({ S }, f) {
         const d = D(), dots = {};
         (f.scan || []).forEach((k) => { dots[k] = 'done'; });
-        if (f.try) dots[f.try.join(',')] = f.bad ? 'cur' : 'front';
+        if (f.try) dots[f.try.join(',')] = f.bad ? 'bad' : 'front';
         if (f.cur) dots[f.cur.join(',')] = 'cur';
         if (f.best) dots[f.best.join(',')] = 'ans';
         plot(S, { dots });
         if (f.lp) star(S, 'lpstar', top.x, top.y, 'front');
-        if (f.try && f.bad) S.put('ring', 'circle', { cx: px(...f.try)[0], cy: px(...f.try)[1], r: 11, style: 'fill:none;stroke:var(--s-cur);stroke-width:2;stroke-dasharray:3 3' }, 'top');
+        if (f.try && f.bad) S.put('ring', 'circle', { cx: px(...f.try)[0], cy: px(...f.try)[1], r: 11, style: 'fill:none;stroke:var(--error);stroke-width:2;stroke-dasharray:3 3' }, 'top');
         f.msg.forEach((m, i) => d.text(S, `m${i}`, 390, 70 + 26 * i, m, { cls: i ? 'v-cap' : 'v-title' }));
         d.text(S, 'k1', 390, 230, '◆ the answer with fractions', { cls: 'v-axis' });
         d.text(S, 'k2', 390, 252, '● plans checked so far', { cls: 'v-axis v-txt-blue' });
@@ -184,10 +184,10 @@
           } else {
             // The combined rule's own line, which cuts through the region.
             const p = [c.rhs / c.cx, 0], q = [0, c.rhs / c.cy];
-            S.put('fence', 'line', { x1: px(...p)[0], y1: px(...p)[1], x2: px(...q)[0], y2: px(...q)[1], style: 'stroke:var(--s-cur);stroke-width:3;stroke-dasharray:3 5' }, 'top');
-            d.label(S, 'fl', 150, 58, `5.5x + 3.5y = 28.5 cuts the region`, 'v-txt-red', 'start');
+            S.put('fence', 'line', { x1: px(...p)[0], y1: px(...p)[1], x2: px(...q)[0], y2: px(...q)[1], style: 'stroke:var(--error);stroke-width:3;stroke-dasharray:3 5' }, 'top');
+            d.label(S, 'fl', 150, 58, `5.5x + 3.5y = 28.5 cuts the region`, 'v-txt-bad', 'start');
             const [cx, cy] = px(5, 0);
-            S.put('ring', 'circle', { cx, cy, r: 11, style: 'fill:none;stroke:var(--s-cur);stroke-width:2;stroke-dasharray:3 3' }, 'top');
+            S.put('ring', 'circle', { cx, cy, r: 11, style: 'fill:none;stroke:var(--error);stroke-width:2;stroke-dasharray:3 3' }, 'top');
           }
         }
         // The dual plane, with its own region: every (u, v) whose combined rule covers the profit.
@@ -204,8 +204,8 @@
         d.label(S, 'dreg2', dpx(0.85, 6.5)[0], dpx(0.85, 6.5)[1] + 16, 'prove a bound', 'v-txt-green', 'middle');
         tried.forEach((t, i) => {
           const [cx, cy] = dpx(t.u, t.v), last = i === tried.length - 1, ok = valid(t.u, t.v);
-          const color = !ok ? 'cur' : last && st.best ? 'ans' : last ? 'front' : 'done';
-          S.put(`dt${i}`, 'circle', { cx, cy, r: last ? 6.5 : 4.5, style: `fill:var(--s-${color});stroke:none;opacity:${ok ? 1 : 0.7}` }, 'top');
+          const color = !ok ? '--error' : last && st.best ? '--s-ans' : last ? '--s-front' : '--s-done';
+          S.put(`dt${i}`, 'circle', { cx, cy, r: last ? 6.5 : 4.5, style: `fill:var(${color});stroke:none;opacity:${ok ? 1 : 0.7}` }, 'top');
           d.label(S, `dtl${i}`, cx + 9, cy + 4, ok ? num(combo(t.u, t.v).rhs) : '✗', '', 'start');
         });
         return '';

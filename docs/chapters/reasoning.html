@@ -14,7 +14,7 @@
 <p>The cause: one post. Somebody had shared some code with the comment <code>-- play happy sound for player to enjoy</code> followed by about 20,000 spaces. “For us,” the engineers wrote of the incident, “the sound was not happy.”</p>
 <p>The post made it to the home page, which the site tidied up by trimming spaces off the ends of each line. That step took so long for this post that the home page stopped answering in time. Stack Overflow's load balancer uses the home page to check that each server is healthy. It decided that none of them were, so it stopped sending visits to any of the servers.</p>
 <p>Here's how the trim found the spaces at the end of a line:</p>
-<div data-walk="reel-trim" data-caption="Trimming the end of a short line (␣ is a space). Red is the character being looked at, amber is the spaces found so far on this try, and green is the spaces at the end of the line."></div>
+<div data-walk="reel-trim" data-caption="Trimming the end of a short line (␣ is a space). Yellow is the character being looked at, faint plum is the spaces found so far on this try, and strong plum is the spaces at the end of the line."></div>
 <p>And here it is in Python, tested on 20,000 random lines against Python's own trim, <code>rstrip</code>:</p>
 <div class="py" data-title="The trim, tested">
 <textarea class="src">import random
@@ -55,7 +55,7 @@ print(f"Most spaces checked for any one line: {most}")</textarea>
 <h2>Correctness: the loop invariant</h2>
 <p>Testing shows that an algorithm works on the inputs you tried. To know it works on <i>every</i> input, you need a <b>proof</b>: an explanation, one step at a time, of why the answer has to come out right no matter what the input is.</p>
 <p>For an algorithm built around a loop, we often use a <b>loop invariant</b>: a statement that is true every time the loop starts another pass. We'll demonstrate this with insertion sort because you can see its invariant on the screen. The new trim will have one too, and you'll use it at the end of the chapter.</p>
-<p>Insertion sort goes through a list from left to right and slides each number left until it's in order with the numbers before it. <b>Its invariant: the numbers to the left of the current position are in sorted order.</b> Watch the blue region in the walkthrough. That region is the invariant.</p>
+<p>Insertion sort goes through a list from left to right and slides each number left until it's in order with the numbers before it. <b>Its invariant: the numbers to the left of the current position are in sorted order.</b> Watch the plum region in the walkthrough. That region is the invariant.</p>
 
 <div data-walk="insertion-sort"></div>
 
@@ -311,7 +311,7 @@ print(f"{n:&gt;6,} spaces: old trim {n * (n + 1) // 2:,} checks, new trim {new_c
 
 <h2>One more: binary search and its invariant</h2>
 <p>Here's a famous algorithm to try the same two questions on. Binary search finds a target in a sorted list. Look at the middle item. If it's too small, so is everything before it, and half the list is gone in one look. Then do the same to the half that's left:</p>
-<div data-walk="reel-halving" data-caption="Binary search for 71 in sixteen sorted numbers. Red is the item being looked at, amber is where 71 could still be, and faded items are ruled out. It takes 4 looks. Checking from the left would take 13."></div>
+<div data-walk="reel-halving" data-caption="Binary search for 71 in sixteen sorted numbers. Yellow is the item being looked at, faint plum is where 71 could still be, and faded items are ruled out. It takes 4 looks. Checking from the left would take 13."></div>
 <p>The invariant to keep: <b>if the target is in the list at all, it is somewhere in <code>a[lo:hi]</code></b>. Each pass looks at the middle and throws away the half that can't contain it.</p>
 
 <div class="py exercise" data-title="Your turn: binary search">

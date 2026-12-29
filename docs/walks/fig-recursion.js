@@ -142,7 +142,7 @@
           d.box(S, `a${n}`, X, y, m * C - 2, 26, m, 'st-done');
           d.box(S, `b${n}`, X + (m + 1) * C, y, m * C - 2, 26, m, 'st-done');
         }
-        S.put(`o${n}`, 'rect', { x: X + m * C, y, width: C - 2, height: 26, rx: 3, style: 'fill:var(--s-cur)' }, 'nodes');
+        S.put(`o${n}`, 'rect', { x: X + m * C, y, width: C - 2, height: 26, rx: 3, style: 'fill:var(--s-cur-fill);stroke:var(--s-cur);stroke-width:1.2' }, 'nodes');
         m = 2 * m + 1;
         d.text(S, `t${n}`, X + m * C + 10, y + 18, `${m}`, { cls: 'v-title' });
       }

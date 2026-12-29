@@ -101,8 +101,8 @@
         const d = D(), on = new Set(f.r.slice(1).map((v, i) => id(f.r[i], v)));
         L.forEach(([a, b, w]) => {
           const k = id(a, b), out = f.busy.includes(k), [x1, y1] = P[a], [x2, y2] = P[b];
-          S.put(`l${k}`, 'line', { x1, y1, x2, y2, style: out ? 'stroke:var(--s-cur);stroke-width:2;stroke-dasharray:5 5' : on.has(k) ? 'stroke:var(--s-ans);stroke-width:5' : 'stroke:var(--s-idle);stroke-width:2' }, 'edges');
-          d.label(S, `w${k}`, (x1 + x2) / 2, (y1 + y2) / 2 + 5, out ? 'busy' : String(w), out ? 'v-txt-red' : '');
+          S.put(`l${k}`, 'line', { x1, y1, x2, y2, style: out ? 'stroke:var(--error);stroke-width:2;stroke-dasharray:5 5' : on.has(k) ? 'stroke:var(--s-ans);stroke-width:5' : 'stroke:var(--s-idle);stroke-width:2' }, 'edges');
+          d.label(S, `w${k}`, (x1 + x2) / 2, (y1 + y2) / 2 + 5, out ? 'busy' : String(w), out ? 'v-txt-bad' : '');
         });
         Object.entries(P).forEach(([n, pos]) => {
           S.put(`n${n}`, 'g', { cls: `v-node ${f.r.includes(n) ? 'st-ans' : ''}`, pos }, 'nodes');

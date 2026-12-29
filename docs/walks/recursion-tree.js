@@ -34,7 +34,7 @@
           const pcx = X0 + (X1 - X0) / (count / 2) * (Math.floor(k / 2) + 0.5);
           S.put(`te${lvl}:${k}`, 'line', { x1: pcx, y1: y - DY + 30, x2: cx, y2: y, style: 'stroke:var(--s-idle);stroke-width:1.5' }, 'edges');
         }
-        S.put(`tn${lvl}:${k}`, 'rect', { x: cx - bw / 2, y, width: bw, height: 30, rx: 6, class: lvl === st.shown && !st.total ? 'v-fill-amber' : 'v-fill-blue', style: `stroke:${lvl === st.shown && !st.total ? 'var(--s-front)' : 'var(--s-done)'};stroke-width:1.5` }, 'nodes');
+        S.put(`tn${lvl}:${k}`, 'rect', { x: cx - bw / 2, y, width: bw, height: 30, rx: 6, class: lvl === st.shown && !st.total ? 'v-fill-red' : 'v-fill-blue', style: `stroke:${lvl === st.shown && !st.total ? 'var(--s-cur)' : 'var(--s-done)'};stroke-width:1.5` }, 'nodes');
         S.put(`tt${lvl}:${k}`, 'text', { x: cx, y: y + 20, 'text-anchor': 'middle', class: 'v-title', style: `font-size:${size > 1 ? 14 : 12}px`, text: size }, 'labels');
       }
       draw.text(S, `sum${lvl}`, 520, Y0 + lvl * DY + 20, `${count} × ${size} = 16`, { cls: `v-title ${st.total ? 'v-txt-green' : 'v-txt-blue'}` });

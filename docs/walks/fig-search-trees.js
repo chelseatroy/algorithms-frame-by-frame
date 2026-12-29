@@ -60,7 +60,7 @@
       render({ S }, f) {
         const d = D();
         const cls = {};
-        if (f.last) for (let k = 1; k <= 7; k++) cls[k] = 'st-cur'; else cls[f.k] = 'st-front';
+        if (f.last) for (let k = 1; k <= 7; k++) cls[k] = 'st-cur'; else cls[f.k] = 'st-cur';
         drawTree(S, f.root, { x0: 10, y0: 30, dx: 46, dy: 40, r: 16, cls });
         f.msg.forEach((m, i) => d.text(S, `m${i}`, 400, 60 + 24 * i, m, { cls: i ? 'v-cap' : 'v-title' }));
         d.text(S, 'reads', 400, 220, `disc reads to find key ${f.k}: ${f.k} × 50 ms = ${f.k * 50} ms`, { cls: 'v-axis' });

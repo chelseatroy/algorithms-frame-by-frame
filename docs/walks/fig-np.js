@@ -44,7 +44,7 @@
         CITIES.forEach((c, i) => {
           if (!shown.has(i)) return;
           const [x, y] = at(c);
-          S.put(`c${i}`, 'circle', { cx: x, cy: y, r: 4.5, style: `fill:var(--s-${i < f.tour ? 'ans' : 'cur'})` }, 'nodes');
+          S.put(`c${i}`, 'circle', { cx: x, cy: y, r: 4.5, style: `fill:var(--s-${i < f.tour ? 'ans' : 'idle'})` }, 'nodes');
         });
         f.msg.forEach((m, j) => d.text(S, `m${j}`, 20, 296 + 22 * j, m, { cls: j ? 'v-cap' : 'v-title' }));
       },

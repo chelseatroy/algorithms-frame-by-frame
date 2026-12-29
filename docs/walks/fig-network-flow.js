@@ -109,11 +109,11 @@
       render({ S }, f) {
         const d = D();
         pipes(S, SMALL, f.flow, { hi: f.hi, flip: { 'a-b': true } });
-        d.label(S, 'line', 260, 344, f.line, f.end ? 'v-txt-red' : 'v-axis');
-        d.label(S, 'tot', 515, 120, `carrying: ${total(SMALL, f.flow, 's')}`, f.end ? 'v-txt-red' : '', 'start');
+        d.label(S, 'line', 260, 344, f.line, f.end ? 'v-txt-bad' : 'v-axis');
+        d.label(S, 'tot', 515, 120, `carrying: ${total(SMALL, f.flow, 's')}`, f.end ? 'v-txt-bad' : '', 'start');
         d.label(S, 'cap1', 515, 160, 'pipe: capacity', 'v-axis', 'start');
         d.label(S, 'cap2', 515, 184, 'band: trains sent', 'v-axis', 'start');
-        d.label(S, 'stuck', 515, 230, f.end ? 'stuck' : ' ', 'v-txt-red', 'start');
+        d.label(S, 'stuck', 515, 230, f.end ? 'stuck' : ' ', 'v-txt-bad', 'start');
       },
     };
   });
@@ -150,7 +150,7 @@
     steps.push({
       title: `No room anywhere: ${total(SMALL, final, 's')} is the most`,
       body: `<p>No path has room, not even with undoing. Search from s through every pipe with room: it reaches only ${[...reach].join(' and ')}.</p>
-        <p>Every pipe from there to the rest is <b>full</b> (green), and they add up to ${cut.map((k) => SMALL.edges.find(([a, b]) => `${a}-${b}` === k)[2]).join(' + ')} = ${total(SMALL, final, 's')}. All trains must cross them, so nothing can carry more than ${total(SMALL, final, 's')}: this flow is the most there is. That's the <b>minimum cut</b>.</p>`,
+        <p>Every pipe from there to the rest is <b>full</b> (the strongest-colored pipes), and they add up to ${cut.map((k) => SMALL.edges.find(([a, b]) => `${a}-${b}` === k)[2]).join(' + ')} = ${total(SMALL, final, 's')}. All trains must cross them, so nothing can carry more than ${total(SMALL, final, 's')}: this flow is the most there is. That's the <b>minimum cut</b>.</p>`,
       state: { flow: final, hi: Object.fromEntries(cut.map((k) => [k, 'cut'])), reach },
     });
     return {
@@ -180,7 +180,7 @@
       const node = {};
       reach.forEach((n) => { node[n] = 'st-ans'; });
       pipes(S, NET, flow, { hi: Object.fromEntries(cut.map((k) => [k, 'cut'])), node, prefix: 'b', r: 17 });
-      d.label(S, 'v', 340, 372, `carrying ${total(NET, flow, 's')}: the green pipes are full, and they add up to ${cut.reduce((a, k) => a + NET.edges.find(([u, v]) => `${u}-${v}` === k)[2], 0)}`, 'v-txt-green');
+      d.label(S, 'v', 340, 372, `carrying ${total(NET, flow, 's')}: the strongest-colored pipes are full, and they add up to ${cut.reduce((a, k) => a + NET.edges.find(([u, v]) => `${u}-${v}` === k)[2], 0)}`, 'v-txt-green');
     },
   }));
 })();

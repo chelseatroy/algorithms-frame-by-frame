@@ -98,7 +98,7 @@ for n in [16, 1024, 1_048_576]:
 <div class="predict" data-key="fixed">
   <p>Shuffle a deck fairly. Some cards may end up in exactly the place they started. How many, on average, for a deck of 4 cards? And for 52?</p>
   <div class="reveal"><p><b>One. And one.</b> It's one for a deck of any size.</p>
-  <div data-walk="fig-fixed" data-caption="Every order of four cards, with the cards that are in their starting place in green. Some orders have none, and one has four. There are 24 green cards in 24 orders."></div></div>
+  <div data-walk="fig-fixed" data-caption="Every order of four cards, with the cards that are in their starting place filled in. Some orders have none, and one has four. There are 24 filled-in cards in 24 orders."></div></div>
 </div>
 <p>Listing all the orders won't work for 52 cards. Here's the way that does. Look at one card. It's equally likely to end up in any of the n places, so it lands in its own place with probability 1/n. On average, then, it adds 1/n to the count. There are n cards, so the whole deck adds n × 1/n = 1.</p>
 <p>That step, adding up the averages of the parts, always works:</p>

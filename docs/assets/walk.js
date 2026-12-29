@@ -3,6 +3,13 @@
 // does, then supplies a render(ctx, state) that draws one state. Drawing goes through a keyed Stage, so an
 // element that exists in two consecutive states is updated in place and its color and position animate.
 (function () {
+  // Figures whose colors are categories (yes and no, group A and group B, one curve and another), not how far
+  // along something is. They keep plain hues; every other figure uses the stage colors in book.css.
+  const HUES = new Set(['reel-anomaly', 'fig-trap', 'reel-waves', 'fig-circle', 'fig-grid', 'fig-split', 'reel-snow', 'fig-voronoi',
+    'fig-orient', 'fig-scc', 'reel-fano', 'fig-random-hash', 'fig-towers', 'fig-heap-index', 'fig-bits', 'fig-growth', 'fig-classes',
+    'reel-keys', 'fig-factor', 'fig-pugh', 'fig-reduction', 'reel-rewrite', 'sat3-chain', 'fig-and-gate', 'is-vc-clique', 'three-sat-vc',
+    'fig-bigo', 'fig-crossover', 'fig-slot', 'growth', 'fig-distribution', 'reel-percolate', 'fig-reads', 'fig-compare', 'fig-morris',
+    'reel-byte', 'fig-grow']);
   const NS = 'http://www.w3.org/2000/svg';
   const defs = {};
 
@@ -14,9 +21,10 @@
       this.els = new Map();
       this.layers = {};
       const d = document.createElementNS(NS, 'defs');
-      d.innerHTML = ['idle', 'front', 'cur', 'done', 'ans'].map((s) =>
-        `<marker id="v-arrow-${s}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">` +
-        `<path d="M0,0 L10,5 L0,10 z" style="fill:var(--s-${s})"/></marker>`).join('');
+      // v-: a stage's color. h-: a plain hue, for figures marked "hues". Named apart because ids are shared by the whole page.
+      d.innerHTML = ['s', 'h'].flatMap((set) => ['idle', 'front', 'cur', 'done', 'ans'].map((s) =>
+        `<marker id="${set === 's' ? 'v' : 'h'}-arrow-${s}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">` +
+        `<path d="M0,0 L10,5 L0,10 z" style="fill:var(--${set === 's' ? 'a' : 'h'}-${s})"/></marker>`)).join('');
       svg.appendChild(d);
       for (const name of ['bg', 'edges', 'nodes', 'labels', 'top']) {
         const g = document.createElementNS(NS, 'g');
@@ -412,6 +420,7 @@
     has(name) { return name in defs; },
     build(name, host) {
       const def = defs[name]();
+      host.classList.toggle('hues', HUES.has(name));
       if (def.mount) return def.mount(host, mount);
       if (def.reel) return reel(host, def);
       if (def.figure) return figure(host, def);

@@ -12,7 +12,7 @@
       render({ S }, f) {
         for (let i = 0; i < f.n; i++) for (let j = 0; j <= i; j++) {
           const me = i === j;
-          S.put(`c${i}-${j}`, 'rect', { x: X0 + j * C, y: Y0 + i * C, width: C - 2, height: C - 2, rx: 2, style: `fill:var(${me ? '--s-done' : i === f.n - 1 ? '--s-cur' : '--s-front'})` }, 'nodes');
+          S.put(`c${i}-${j}`, 'rect', { x: X0 + j * C, y: Y0 + i * C, width: C - 2, height: C - 2, rx: 2, style: `fill:var(${me ? '--s-done' : i === f.n - 1 ? '--s-cur-fill' : '--s-front'})` }, 'nodes');
         }
         D().text(S, 't1', 330, 90, `${f.n} item${f.n === 1 ? '' : 's'} loaded`, { cls: 'v-title' });
         D().text(S, 't2', 330, 118, `${f.n > 1 ? f.n - 1 : 0} checks for this one`, { cls: 'v-cap' });

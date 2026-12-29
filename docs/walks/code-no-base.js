@@ -34,7 +34,7 @@
       render({ S, draw }, st) {
         st.frames.forEach((f, i) => {
           draw.box(S, `c${i}`, 14 + 16 * i, 12 + 50 * i, 160, 38, f.name, f.cls);
-          draw.text(S, `s${i}`, 188 + 16 * i, 37 + 50 * i, f.say, { cls: `v-title ${f.cls === 'st-bad' ? 'v-txt-red' : ''}` });
+          draw.text(S, `s${i}`, 188 + 16 * i, 37 + 50 * i, f.say, { cls: `v-title ${f.cls === 'st-bad' ? 'v-txt-bad' : ''}` });
         });
         return '';
       },

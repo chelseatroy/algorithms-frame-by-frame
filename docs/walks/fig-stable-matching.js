@@ -76,10 +76,10 @@
           const [h, s] = f.offer;
           link(S, 'offer', [HX + 17, hpos(h)[1]], [SX - 17, spos(s)[1]], 'stroke:var(--s-cur);stroke-width:2.5;stroke-dasharray:4 4');
         }
-        (f.bad || []).forEach(([h, s], i) => link(S, `bad${i}`, [HX + 17, hpos(h)[1]], [SX - 17, spos(s)[1]], 'stroke:var(--s-cur);stroke-width:3;stroke-dasharray:8 5'));
+        (f.bad || []).forEach(([h, s], i) => link(S, `bad${i}`, [HX + 17, hpos(h)[1]], [SX - 17, spos(s)[1]], 'stroke:var(--error);stroke-width:3;stroke-dasharray:8 5'));
         f.msg.forEach((m, i) => d.text(S, `msg${i}`, 395, 60 + 24 * i, m, { cls: i ? 'v-cap' : 'v-title' }));
         d.text(S, 'k1', 395, 280, '— agreed', { cls: 'v-axis v-txt-blue' });
-        d.text(S, 'k2', 395, 302, '- - - not matched, but both would switch', { cls: 'v-axis v-txt-red' });
+        d.text(S, 'k2', 395, 302, '- - - not matched, but both would switch', { cls: 'v-axis v-txt-bad' });
       },
     };
   });

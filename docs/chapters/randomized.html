@@ -13,7 +13,7 @@
 <p>In the summer of 1991, at Bell Labs in New Jersey, Allan Wilks and Rick Becker started a sort that should have taken a few minutes. Hours later it was still running. Had they not stopped it, it would have gone on for weeks.</p>
 <p>The sort wasn't new, and it wasn't careless. It was <code>qsort</code>, the standard sort in the C library, a quicksort that Lee McMahon had written almost twenty years earlier. It shipped with the Seventh Edition of Unix, became the model for many other systems' sorts, and had worked faithfully the whole time. What was new was the input: a list that rises and then falls, 1, 2, 3, …, n, n, …, 3, 2, 1. It's called an <b>organ-pipe</b> list, after the shape of a row of organ pipes.</p>
 <p>Their colleagues Jon Bentley and Doug McIlroy went looking for a better sort. They checked a dozen versions of Unix and found that every one had a <code>qsort</code> that could easily be driven to the same kind of slowdown.</p>
-<p>Here's the same thing in miniature: one quicksort, always pivoting on the middle item, run on two lists of the same 80 numbers. Both get the same number of comparisons per frame. A bar turns green once it's in its final place.</p>
+<p>Here's the same thing in miniature: one quicksort, always pivoting on the middle item, run on two lists of the same 80 numbers. Both get the same number of comparisons per frame. A bar turns strong plum once it's in its final place.</p>
 <div data-walk="reel-organ" data-caption="Left, the numbers shuffled: sorted after 444 comparisons. Right, the same numbers as an organ pipe: 1,600 comparisons, more than three times as many, and the gap grows with the list."></div>
 <p>Here's that quicksort in code. It isn't the Bell Labs code, but it trips over the same input. Try it at full size, on 4,000 numbers:</p>
 <div class="py" data-title="A sort that should have taken minutes">
@@ -142,7 +142,7 @@ for name, rule in rules.items():
 </table>
 </div>
 
-<p>First, the total number of comparisons is the number of lit squares. Each lit square counts 1 and each dark one counts 0, so adding up every square's counter gives the total:</p>
+<p>First, the total number of comparisons is the number of lit squares. Each lit square counts 1 and each unlit one counts 0, so adding up every square's counter gives the total:</p>
 \[ X = \sum_{i&lt;j} X_{ij} \]
 <p class="say-it"><b>Say it:</b> "X equals the sum, over all i less than j, of X i j." In English: the number of comparisons is the number of pairs that got compared.</p>
 <pre class="code">X = 0

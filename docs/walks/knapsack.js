@@ -69,9 +69,9 @@
       cls: (i, j) => {
         if (st.cur && st.cur[0] === i && st.cur[1] === j) return 'st-cur';
         if (onPath.has(`${i},${j}`)) return 'st-ans';
-        if (isDep.has(`${i},${j}`)) return 'st-front';
-        if (st.copied && i === st.row && j < st.copied) return 'st-front';
-        if (st.row === 0 && i === 0) return 'st-front';
+        if (isDep.has(`${i},${j}`)) return 'st-look';
+        if (st.copied && i === st.row && j < st.copied) return 'st-cur';
+        if (st.row === 0 && i === 0) return 'st-cur';
         return st.K[i][j] === null ? '' : 'st-done';
       },
       colLabels: [...Array(CAP + 1).keys()], rowLabels: ['0', ...ITEMS.map((_, k) => k + 1)],

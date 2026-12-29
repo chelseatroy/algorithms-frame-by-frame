@@ -54,7 +54,7 @@
     steps.push({
       title: `Swap the pivot to the boundary`,
       body: `<p>Every number has been compared with the pivot once: <b>${comps} comparisons for ${n} numbers</b>. Now swap the pivot into the boundary spot.</p>
-        <p>The pivot is in its <b>final sorted position</b> (green): ${i} numbers are smaller and ${hi - i} are bigger. Quicksort now sorts each side on its own, and the two sides never need to be compared with each other.</p>`,
+        <p>The pivot is in its <b>final sorted position</b> (strong plum): ${i} numbers are smaller and ${hi - i} are bigger. Quicksort now sorts each side on its own, and the two sides never need to be compared with each other.</p>`,
       state: snap({ pivot: pivot.id, i, scanned: hi, placed: true }),
     });
     return steps;

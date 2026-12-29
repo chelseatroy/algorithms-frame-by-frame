@@ -62,7 +62,7 @@
     steps.push({
       title: `The answer: ${D[m][n]} edits`,
       body: `<p>The bottom-right cell says the edit distance is <b>${D[m][n]}</b>. Notice that a naive letter-by-letter comparison would make 3 substitutions (R→E, E→A, A→R). The table found something cheaper.</p>
-        <p>To find <i>which</i> edits, start at the corner and walk backward, each time stepping to a neighbor that could have produced the current value. The green path is one such walk.</p>
+        <p>To find <i>which</i> edits, start at the corner and walk backward, each time stepping to a neighbor that could have produced the current value. The strong plum path is one such walk.</p>
         <p>You've been watching it build all along: the faint arrows in the gaps show which neighbor each cell's number came from. The path just follows them home from the corner.</p>`,
       state: snap({ path }),
     });
@@ -86,8 +86,8 @@
       cls: (i, j) => {
         if (st.cur && st.cur[0] === i && st.cur[1] === j) return 'st-cur';
         if (onPath.has(`${i},${j}`)) return 'st-ans';
-        if (isDep.has(`${i},${j}`)) return 'st-front';
-        if ((st.hlRow === 0 && i === 0) || (st.hlCol === 0 && j === 0)) return 'st-front';
+        if (isDep.has(`${i},${j}`)) return 'st-look';
+        if ((st.hlRow === 0 && i === 0) || (st.hlCol === 0 && j === 0)) return 'st-cur';
         return st.D[i][j] === null ? '' : 'st-done';
       },
       colLabels: ['ε', ...B], rowLabels: ['ε', ...A],

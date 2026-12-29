@@ -12,7 +12,7 @@
 <div class="opener">
 <p>In November 1957, R. C. Prim published a paper in the <i>Bell System Technical Journal</i> about a problem that, he wrote, came up in planning “large-scale communication, distribution and transportation networks,” and also in connection with the rate structure for Bell System leased-line services. He stated it simply: given a set of points, connect them “by a network of direct terminal-to-terminal links having the smallest possible total length.” His example joined Washington and the 48 state capitals.</p>
 <p>A network that connects every point with no loops is a <b>spanning tree</b>. With n points it always has exactly n − 1 links. The obvious way to find the shortest is to try them all. Here it is on six towns, where there are 1,296 different spanning trees:</p>
-<div data-walk="reel-many-trees" data-caption="Every spanning tree of six towns, 1,296 in all (a sample of them is shown), each with its total length. The shortest, in green at the end, is 67 miles."></div>
+<div data-walk="reel-many-trees" data-caption="Every spanning tree of six towns, 1,296 in all (a sample of them is shown), each with its total length. The shortest, in strong plum at the end, is 67 miles."></div>
 <p>Six towns is easy. But the number of spanning trees that join n points, when any two can be linked, is \(n^{n-2}\) (“n to the n minus 2,” a result known as Cayley's formula). Here's what trying them all costs as the towns go up:</p>
 <div class="py" data-title="Trying every network">
 <textarea class="src">import math, random, time
@@ -70,7 +70,7 @@ print(f"49 points: {49 ** 47:.1e} trees, about {per_tree * 49 ** 47 / 3.15e7:.0e
 
 <h2>The cut property</h2>
 <p>Split the points into two sides, any way you like. Some edges cross from one side to the other, and any spanning tree has to use at least one of them, or the two sides wouldn't be connected.</p>
-<div data-walk="fig-cut" data-caption="A cut: a, b and d on one side, everything else on the other. Three edges cross it (amber). The lightest of them, b–e with weight 2 (green), belongs to a minimum spanning tree."></div>
+<div data-walk="fig-cut" data-caption="A cut: a, b and d on one side, everything else on the other. Three edges cross it (faint plum). The lightest of them, b–e with weight 2 (strong plum), belongs to a minimum spanning tree."></div>
 <p><b>The cut property:</b> for any cut, the lightest edge crossing it belongs to some minimum spanning tree. The proof is an <b>exchange argument</b>. Take any MST T that doesn't use the lightest crossing edge e. Add e to T: now there's exactly one cycle, and it crosses the cut once on e, so it must cross back somewhere else, on another edge f. Take f out. The result is a spanning tree again, and since e is no heavier than f,</p>
 \[ w(T + e - f) = w(T) + w(e) - w(f) \le w(T) \]
 <p class="say-it"><b>Say it:</b> "The weight of T plus e minus f equals the weight of T, plus the weight of e, minus the weight of f, which is at most the weight of T." So swapping f for e never makes the tree heavier, and the new tree is an MST that uses e.</p>

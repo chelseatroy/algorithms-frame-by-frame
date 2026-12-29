@@ -35,7 +35,7 @@
       const pivot = a[r];
       steps.push({
         title: `Range of ${hi - lo + 1}: the random pivot is ${pivot.v}`,
-        body: `<p>The answer is somewhere in the amber range. Pick a pivot from it at random: <b>${pivot.v}</b>.</p>`,
+        body: `<p>The answer is somewhere in the faint plum range. Pick a pivot from it at random: <b>${pivot.v}</b>.</p>`,
         state: snap({ pivot: pivot.id }),
       });
       // Lomuto partition of a[lo..hi] around the pivot.

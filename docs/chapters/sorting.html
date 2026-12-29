@@ -35,7 +35,7 @@ print("After the tens pass:", [c for pocket in pockets for c in pocket])</textar
 <h2>Sorting by comparing</h2>
 <p>The sorts in this book so far work by comparing two items and acting on the answer. <a href="#reasoning">Insertion sort</a> compares each new item with the ones before it until it finds its place. <a href="#divide-and-conquer">Merge sort</a> compares the fronts of two sorted halves. <a href="#randomized">Quicksort</a> compares every item with a pivot. A sort that learns about the order only by comparing two items at a time is called a <b>comparison sort</b>.</p>
 <p>Here's how many comparisons each makes on the same 1,000 numbers:</p>
-<div data-walk="fig-compare" data-caption="All three, run on the same 1,000 numbers in random order, each comparison counted. The green line is a limit this chapter proves: no comparison sort can do better than it on every input."></div>
+<div data-walk="fig-compare" data-caption="All three, run on the same 1,000 numbers in random order, each comparison counted. The strong plum line is a limit this chapter proves: no comparison sort can do better than it on every input."></div>
 <p>Insertion sort's n × n behavior leaves it far behind. Merge sort and quicksort both do about n × log₂ n. Python's own <code>sorted</code> is a comparison sort too, and on random numbers it lands about 1% above the line:</p>
 <div class="py" data-title="Python's sorted, counted">
 <textarea class="src">import functools, math, random

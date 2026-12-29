@@ -44,9 +44,9 @@
           if (st.show === 'middle') { fill = corner ? 'v-fill-green' : 'v-fill-amber'; stroke = corner ? 'var(--s-ans)' : 'var(--s-front)'; }
           const x = xs[b.c], y = ys[b.r], w = CW[b.c], h = RH[b.r];
           S.put(`kb:${b.k}`, 'rect', { x: x + 3, y: y + 3, width: w - 6, height: h - 6, rx: 8, class: fill, style: `stroke:${stroke};stroke-width:2` }, 'nodes');
-          S.put(`kt:${b.k}`, 'text', { x: x + w / 2, y: y + h / 2 - 4, 'text-anchor': 'middle', class: 'v-title', text: b.txt }, 'labels');
+          S.put(`kt:${b.k}`, 'text', { x: x + w / 2, y: y + h / 2 - 4, 'text-anchor': 'middle', class: `v-title ${fill === 'v-fill-green' ? 'v-on-ans' : ''}`, text: b.txt }, 'labels');
           const known = st.show === 'all' || (corner && st.show !== 'whole') || (!corner && st.show === 'middle');
-          S.put(`kv:${b.k}`, 'text', { x: x + w / 2, y: y + h / 2 + 18, 'text-anchor': 'middle', class: 'v-cap', text: !known ? '' : !corner && st.show === 'middle' ? 'never computed' : `${b.val}  ${b.place}` }, 'labels');
+          S.put(`kv:${b.k}`, 'text', { x: x + w / 2, y: y + h / 2 + 18, 'text-anchor': 'middle', class: `v-cap ${fill === 'v-fill-green' ? 'v-on-ans' : ''}`, text: !known ? '' : !corner && st.show === 'middle' ? 'never computed' : `${b.val}  ${b.place}` }, 'labels');
         });
         if (st.show === 'whole') {
           S.put('kwhole', 'rect', { x: X - 4, y: Y - 4, width: CW[0] + CW[1] + 8, height: RH[0] + RH[1] + 8, rx: 10, style: 'fill:none;stroke:var(--s-front);stroke-width:3;stroke-dasharray:8 5' }, 'top');

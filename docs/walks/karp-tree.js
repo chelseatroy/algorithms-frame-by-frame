@@ -74,7 +74,7 @@
     }
     out.push({
       title: 'Problems you have met',
-      body: `<p>Green marks the problems this chapter has used. Some of its routes differ from Karp's (here, Vertex Cover came from 3SAT), and that's fine: any chain of reductions back to SAT is a proof.</p>
+      body: `<p>The strongest-colored circles are the problems this chapter has used. Some of its routes differ from Karp's (here, Vertex Cover came from 3SAT), and that's fine: any chain of reductions back to SAT is a proof.</p>
         <p>Read the tree in the other direction too. <b>A fast algorithm for any one of these problems would run backward through the branches to the center</b>, and from SAT to every problem in NP. That's why no one expects to find one.</p>`,
       state: { depth: MAXD, met: true },
     });
@@ -87,7 +87,7 @@
     }
     nodes.forEach((n, i) => {
       const shown = n.depth <= st.depth;
-      const cls = st.met ? (MET.has(n.name) ? 'st-ans' : '') : n.depth === st.fresh ? 'st-front' : 'st-done';
+      const cls = st.met ? (MET.has(n.name) ? 'st-ans' : '') : n.depth === st.fresh ? 'st-cur' : 'st-done';
       if (n.parent) {
         const [x0, y0] = xy(n.parent.a, n.parent.depth * RING), [x1, y1] = xy(n.a, n.depth * RING);
         const rm = (n.parent.depth + 0.5) * RING;

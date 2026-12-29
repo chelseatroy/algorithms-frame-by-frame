@@ -123,13 +123,13 @@
           xs.forEach((x, i) => {
             const id = `x${r}_${i}`, isMinus = x === n - 1n, isOne = x === 1n;
             const firstOne = xs.indexOf(1n), bad = i === firstOne && i > 0 && xs[i - 1] !== n - 1n;
-            const cls = isMinus ? 'st-ans' : bad ? 'st-cur' : isOne ? 'st-done' : '';
+            const cls = isMinus ? 'st-ans' : bad ? 'st-no' : isOne ? 'st-done' : '';
             S.put(id, 'g', { cls: `v-cell ${cls}`, pos: [20 + i * 120, y] }, 'nodes');
             S.put(`${id}:r`, 'rect', { parent: id, width: 96, height: 32, rx: 5 });
             S.put(`${id}:t`, 'text', { parent: id, x: 48, y: 21, 'text-anchor': 'middle', text: isMinus ? `${x} = −1` : String(x), cls: 'mono' });
             if (i) S.put(`a${r}_${i}`, 'line', { x1: 20 + i * 120 - 22, y1: y + 16, x2: 20 + i * 120 - 4, y2: y + 16, 'marker-end': 'url(#v-arrow-idle)', style: 'stroke:var(--s-idle);stroke-width:1.5' }, 'edges');
           });
-          d.text(S, `v${r}`, 20, y + 54, r === 0 ? 'Reaches −1, then 1: what a prime always does. Base 2 can’t tell.' : 'Reaches 1 from 67, not from −1: 67 is a square root of 1 that isn’t ±1. 561 is composite.', { cls: `v-cap ${r ? 'v-txt-red' : ''}` });
+          d.text(S, `v${r}`, 20, y + 54, r === 0 ? 'Reaches −1, then 1: what a prime always does. Base 2 can’t tell.' : 'Reaches 1 from 67, not from −1: 67 is a square root of 1 that isn’t ±1. 561 is composite.', { cls: `v-cap ${r ? 'v-txt-bad' : ''}` });
         });
       },
     };

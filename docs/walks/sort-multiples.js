@@ -66,7 +66,7 @@
         title: `After ${BUDGETS[b].toLocaleString()} comparisons`,
         body: b === 1
           ? `<p>Quicksort's first passes split each list around a pivot. Wherever the pivot was a good one, you can see the list break into a low block and a high block.</p>`
-          : stuck > 3 ? `<p>${9 - stuck ? `<b>${9 - stuck} of 9 are sorted</b> (green). ` : ''}Wherever pivots land near the middle, the list comes into order block by block, and each block gets smaller fast.</p>`
+          : stuck > 3 ? `<p>${9 - stuck ? `<b>${9 - stuck} of 9 are sorted</b> (plum). ` : ''}Wherever pivots land near the middle, the list comes into order block by block, and each block gets smaller fast.</p>`
             : stuck === 3 && b > 3 ? `<p>Still going. Each pass costs almost as much as the last, because it shrinks the range by only two numbers. The rest of the list waits its turn, unsorted.</p>`
             : stuck === 3 ? `<p><b>6 of 9 are sorted</b>, all for under 1,800 comparisons. The 3 still going are each a fixed rule meeting the input that defeats it. Every pivot is the smallest or largest number left, so each pass peels just one pair of numbers off the end, and the rest of the picture barely moves.</p><p>The strangest is first item on the already-sorted list. It looks finished because it <i>was</i> finished before the sort began, but quicksort can't know that, and it's grinding through it pair by pair.</p>`
               : `<p>At last, all nine are sorted. The three stuck sorts each needed exactly 10,000 comparisons, against fewer than 1,800 for every other cell.</p>`,
@@ -90,7 +90,7 @@
       draw.text(S, `row${ri}`, X0 - 12, Y0 + ri * (CH + GY) + CH / 2 + 4, rule.name, { cls: 'v-title', anchor: 'end' });
       INPUTS.forEach((inp, ii) => {
         const sn = RUNS[ri][ii].snaps[st.b], x0 = X0 + ii * (CW + GX), y0 = Y0 + ri * (CH + GY);
-        const tone = sn.done ? 'ans' : 'idle';
+        const tone = sn.done ? 'done' : 'idle';
         S.put(`cell${ri}${ii}`, 'rect', { x: x0, y: y0, width: CW, height: CH, rx: 8,
           style: `fill:var(--s-${tone}-fill);stroke:var(--s-${tone});stroke-width:${sn.done ? 2 : 1};transition:fill .4s, stroke .4s` }, 'bg');
         const px = x0 + (CW - PW) / 2, py = y0 + 8;
@@ -101,7 +101,7 @@
         });
         S.put(`dots${ri}${ii}`, 'path', { d, style: `fill:var(--ink);stroke:var(--ink);stroke-width:0.6` }, 'nodes');
         const label = sn.done ? `sorted: ${RUNS[ri][ii].total.toLocaleString()} comparisons` : `${sn.comps.toLocaleString()} so far`;
-        draw.text(S, `lab${ri}${ii}`, x0 + CW / 2, y0 + CH - 6, label, { cls: `v-cap ${sn.done ? 'v-txt-green' : ''}`, anchor: 'middle' });
+        draw.text(S, `lab${ri}${ii}`, x0 + CW / 2, y0 + CH - 6, label, { cls: `v-cap ${sn.done ? 'v-ink' : ''}`, anchor: 'middle' });
       });
     });
     draw.text(S, 'budget', X0 + 3 * CW + 2 * GX, 18, `up to ${BUDGETS[st.b].toLocaleString()} comparisons each`, { cls: 'v-cap', anchor: 'end' });

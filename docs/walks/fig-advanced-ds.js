@@ -114,7 +114,7 @@
       const mid = (lo + hi) / 2; q(2 * node, lo, mid); q(2 * node + 1, mid, hi);
     })(1, 0, SIZE);
     const total = used.reduce((s, n) => s + sum[n], 0);
-    steps.push({ title: `${used.map((n) => sum[n]).join(' + ')} = ${total}`, body: `<p>${used.length} green nodes cover the range exactly. On any level, at most two nodes are partly inside, so a range sum visits about 4 × log₂ n nodes, not up to n values. Changing one value fixes the log₂ n sums above it.</p>`, state: { used: [...used], partial: [...partial] } });
+    steps.push({ title: `${used.map((n) => sum[n]).join(' + ')} = ${total}`, body: `<p>${used.length} strong plum nodes cover the range exactly. On any level, at most two nodes are partly inside, so a range sum visits about 4 × log₂ n nodes, not up to n values. Changing one value fixes the log₂ n sums above it.</p>`, state: { used: [...used], partial: [...partial] } });
     return {
       title: 'A segment tree answering a range sum', w: 560, h: 250, steps,
       render({ S }, st) {
@@ -123,7 +123,7 @@
           const depth = Math.floor(Math.log2(n)), first = 2 ** depth, count = first, slot = 520 / count;
           const x = 20 + (n - first) * slot + slot / 2, y = 30 + depth * 56;
           if (n > 1) { const p = n >> 1, pd = depth - 1, ps = 520 / 2 ** pd; S.put(`e${n}`, 'line', { x1: 20 + (p - 2 ** pd) * ps + ps / 2, y1: y - 56 + 14, x2: x, y2: y - 14, style: 'stroke:var(--s-idle);stroke-width:1.5' }, 'edges'); }
-          const cls = n === st.cur ? (st.out ? 'st-front' : 'st-cur') : st.used.includes(n) ? 'st-ans' : st.partial.includes(n) ? 'st-done' : '';
+          const cls = n === st.cur ? 'st-cur' : st.used.includes(n) ? 'st-ans' : st.partial.includes(n) ? 'st-done' : '';
           S.put(`s${n}`, 'g', { cls: `v-cell ${cls}`, pos: [x - 17, y - 14] }, 'nodes');
           S.put(`s${n}:r`, 'rect', { parent: `s${n}`, width: 34, height: 28, rx: 4 });
           S.put(`s${n}:t`, 'text', { parent: `s${n}`, x: 17, y: 19, 'text-anchor': 'middle', text: sum[n], cls: 'mono' });
@@ -158,7 +158,7 @@
           return x;
         }
         place(root, 0, 'r', '');
-        d.text(S, 'k', 470, 40, 'Green: a word ends here.', { cls: 'v-cap' });
+        d.text(S, 'k', 470, 40, 'Filled in: a word ends here.', { cls: 'v-cap' });
         d.text(S, 'k2', 470, 64, 'Every word starting “sk”', { cls: 'v-cap' });
         d.text(S, 'k3', 470, 86, 'is below the s, then k.', { cls: 'v-cap' });
       },

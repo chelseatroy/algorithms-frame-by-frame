@@ -106,7 +106,7 @@
     }
     draw.text(S, 'lt', 14, 92, 'text', { cls: 'v-cap' });
     cells(S, 'txt', T, X0, 70, (k) => {
-      if (k === st.i) return st.bad ? 'st-cur' : st.found ? 'st-ans' : 'st-front';
+      if (k === st.i) return st.bad ? 'st-no' : st.found ? 'st-ans' : 'st-cur';
       if (st.found && k >= st.s && k <= st.i) return 'st-ans';
       if (k >= st.s && k < st.i) return 'st-done';
       return k < st.i ? 'st-bad' : '';
@@ -116,7 +116,7 @@
     // The pattern row keeps its cells' identities, so the whole row slides when the alignment changes.
     draw.row(S, [...P].map((ch, k) => ({
       id: k, v: ch,
-      cls: st.found ? 'st-ans' : k === st.q ? (st.bad ? 'st-cur' : 'st-front') : k < st.q ? 'st-done' : '',
+      cls: st.found ? 'st-ans' : k === st.q ? (st.bad ? 'st-no' : 'st-cur') : k < st.q ? 'st-done' : '',
     })), { x: X0 + st.s * W, y: 150, w: W - 4, h: 36, gap: 4, prefix: 'pat' });
     draw.ptr(S, 'i', X0 + st.i * W + 18, 66, 'i');
     draw.text(S, 'cmp', 14, 250, `comparisons so far: ${st.comps}`, { cls: 'v-cap' });

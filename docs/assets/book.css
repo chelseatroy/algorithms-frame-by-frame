@@ -28,18 +28,36 @@ LAYOUT  narrow title strip, contents rail on the left, reading column with full-
   --error: light-dark(#b3261e, #ff8a7c);
   --good: light-dark(#466b14, #a9d264);
 
-  /* The state language every walkthrough shares */
+  /* The state language every walkthrough shares: one color that fills in as things get further along
+     (not reached, being considered, finished, part of the answer), and yellow for what's happening right now. */
   --s-idle: light-dark(#b8a3a5, #75565f);
   --s-idle-fill: light-dark(#fffdfa, #2a1721);
-  --s-front: light-dark(#c27a0c, #f2b544);
-  --s-front-text: light-dark(#945600, #f2b544); /* amber words need a deeper amber than amber shapes */
-  --s-front-fill: light-dark(#fdeab0, #45320c);
-  --s-cur: light-dark(#c92f2b, #ff7d6b);
-  --s-cur-fill: light-dark(#fddcd5, #511a17);
-  --s-done: light-dark(#1f6288, #7cc0e0);
-  --s-done-fill: light-dark(#d3e6ee, #17394a);
-  --s-ans: light-dark(#4b7a16, #a9d264);
-  --s-ans-fill: light-dark(#e2efc6, #2c3f12);
+  --s-front: light-dark(#c184a5, #a8688a);
+  --s-front-text: light-dark(#96436f, #eeb6d2);
+  --s-front-fill: light-dark(#f7e4ee, #3f2131);
+  --s-done: light-dark(#8d3a68, #e49cc2);
+  --s-done-fill: light-dark(#dba6c3, #7d3a5c);
+  --s-ans: light-dark(#54103a, #ffe3f0);
+  --s-ans-fill: light-dark(#7a2456, #f0a6cb);
+  --s-ans-on: light-dark(#ffffff, #2b1420); /* words on top of an answer */
+  --s-cur: light-dark(#a85400, #ffd84d);
+  --s-cur-fill: light-dark(#ffd43b, #8a6400);
+
+  /* The same colors for arrowheads. Arrowheads are shared by the whole page, so they can't follow one figure's settings. */
+  --a-idle: var(--s-idle); --a-front: var(--s-front); --a-cur: var(--s-cur); --a-done: var(--s-done); --a-ans: var(--s-ans);
+
+  /* Plain hues, for figures whose colors aren't stages of an algorithm (class "hues" on the figure) */
+  --h-idle: light-dark(#b8a3a5, #75565f);
+  --h-idle-fill: light-dark(#fffdfa, #2a1721);
+  --h-front: light-dark(#c27a0c, #f2b544);
+  --h-front-text: light-dark(#945600, #f2b544); /* amber words need a deeper amber than amber shapes */
+  --h-front-fill: light-dark(#fdeab0, #45320c);
+  --h-cur: light-dark(#c92f2b, #ff7d6b);
+  --h-cur-fill: light-dark(#fddcd5, #511a17);
+  --h-done: light-dark(#1f6288, #7cc0e0);
+  --h-done-fill: light-dark(#d3e6ee, #17394a);
+  --h-ans: light-dark(#4b7a16, #a9d264);
+  --h-ans-fill: light-dark(#e2efc6, #2c3f12);
 
   --display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --body: "Inter", -apple-system, system-ui, "Segoe UI", sans-serif;
@@ -116,6 +134,7 @@ pre.code { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border-rad
 .legend .front { border-color: var(--s-front); background: var(--s-front-fill); }
 .legend .cur { border-color: var(--s-cur); background: var(--s-cur-fill); }
 .legend .done { border-color: var(--s-done); background: var(--s-done-fill); }
+.legend .look { border-color: var(--s-cur); background: var(--s-done-fill); }
 .legend .ans { border-color: var(--s-ans); background: var(--s-ans-fill); }
 .volumes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
 .volume { border-top: 4px solid var(--accent); padding-top: 14px; }
@@ -206,6 +225,11 @@ pre.code { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border-rad
 .st-cur circle, .st-cur rect { fill: var(--s-cur-fill); stroke: var(--s-cur); stroke-width: 3.5; }
 .st-done circle, .st-done rect { fill: var(--s-done-fill); stroke: var(--s-done); }
 .st-ans circle, .st-ans rect { fill: var(--s-ans-fill); stroke: var(--s-ans); stroke-width: 3; }
+.v-node.st-ans text:not(.v-note), .v-cell.st-ans text { fill: var(--s-ans-on); }
+/* Finished, and being looked at again for this step */
+.st-look circle, .st-look rect { fill: var(--s-done-fill); stroke: var(--s-cur); stroke-width: 3.5; }
+/* Tried just now, and it failed. Red is only for things that went wrong. */
+.st-no circle, .st-no rect { fill: var(--h-cur-fill); stroke: var(--error); stroke-width: 3.5; }
 .st-bad circle, .st-bad rect { opacity: 0.45; stroke-dasharray: 4 3; }
 .v-edge.st-front line, .v-edge.st-front path { stroke: var(--s-front); stroke-width: 3.5; }
 .v-edge.st-cur line, .v-edge.st-cur path { stroke: var(--s-cur); stroke-width: 4.5; }
@@ -226,7 +250,7 @@ pre.code { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border-rad
 .v-ptr.green text { fill: var(--s-ans); } .v-ptr.green path { fill: var(--s-ans); }
 .v-dep { stroke: var(--s-front); stroke-width: 2.2; fill: none; marker-end: url(#v-arrow-front); }
 .v-cap { font-size: 13px; fill: var(--muted); }
-.v-deplab { font: 700 10px var(--mono); fill: var(--s-front-text); paint-order: stroke; stroke: var(--s-front-fill); stroke-width: 3px; }
+.v-deplab { font: 700 10px var(--mono); fill: var(--ink); paint-order: stroke; stroke: var(--s-done-fill); stroke-width: 3px; }
 .v-title { font: 600 14px var(--display); fill: var(--ink); }
 .fade-out { opacity: 0 !important; }
 
@@ -237,7 +261,9 @@ pre.code { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border-rad
 .chip.st-front { border-color: var(--s-front); background: var(--s-front-fill); }
 .chip.st-cur { border-color: var(--s-cur); background: var(--s-cur-fill); }
 .chip.st-done { border-color: var(--s-done); background: var(--s-done-fill); }
-.chip.st-ans { border-color: var(--s-ans); background: var(--s-ans-fill); }
+.chip.st-ans { border-color: var(--s-ans); background: var(--s-ans-fill); color: var(--s-ans-on); }
+.chip.st-no { border-color: var(--error); background: var(--h-cur-fill); }
+.chip.st-look { border-color: var(--s-cur); background: var(--s-done-fill); }
 .chip.st-bad { opacity: 0.5; text-decoration: line-through; }
 
 /* Predict, then check */
@@ -259,8 +285,8 @@ pre.code { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border-rad
 .quiz .opts { display: grid; gap: 8px; }
 .quiz .opt { text-align: left; font: 15.5px var(--body); min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--zone2); color: var(--ink); cursor: pointer; }
 .quiz .opt:hover { border-color: var(--accent); }
-.quiz .opt.right { border-color: var(--good); background: var(--s-ans-fill); }
-.quiz .opt.wrong { border-color: var(--error); background: var(--s-cur-fill); }
+.quiz .opt.right { border-color: var(--good); background: var(--h-ans-fill); }
+.quiz .opt.wrong { border-color: var(--error); background: var(--h-cur-fill); }
 .quiz .why { margin-top: 10px; font-size: 15px; }
 .quiz .why .verdict { font-weight: 700; }
 
@@ -340,7 +366,7 @@ pre.code { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border-rad
 @media (prefers-reduced-motion: reduce) {
   .walk svg *, .hero svg * { transition: none !important; }
 }
-.v-title.bad { fill: var(--s-cur); }
+.v-title.bad { fill: var(--error); }
 .tick { display: inline-block; width: 1.4em; font-weight: 700; }
 .tick.yes { color: var(--good); } .tick.no { color: var(--error); }
 .halo { paint-order: stroke; stroke: var(--zone2); stroke-width: 5px; }
@@ -356,7 +382,7 @@ pre.code { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border-rad
 .v-box { fill: none; stroke-width: 2.5; stroke-dasharray: 7 5; rx: 14; }
 .v-box.blue { stroke: var(--s-done); } .v-box.amber { stroke: var(--s-front); } .v-box.green { stroke: var(--s-ans); } .v-box.red { stroke: var(--s-cur); }
 .v-fill-blue { fill: var(--s-done-fill); } .v-fill-amber { fill: var(--s-front-fill); } .v-fill-green { fill: var(--s-ans-fill); } .v-fill-red { fill: var(--s-cur-fill); }
-.v-txt-blue { fill: var(--s-done) !important; } .v-txt-amber { fill: var(--s-front-text) !important; } .v-txt-green { fill: var(--s-ans) !important; } .v-txt-red { fill: var(--s-cur) !important; }
+.v-txt-blue { fill: var(--s-done) !important; } .v-txt-amber { fill: var(--s-front-text) !important; } .v-txt-green { fill: var(--s-ans) !important; } .v-txt-red { fill: var(--s-cur) !important; } .v-txt-bad { fill: var(--error) !important; } .v-ink { fill: var(--ink) !important; } .v-on-ans { fill: var(--s-ans-on) !important; }
 .v-arrow { stroke: var(--muted); stroke-width: 2; fill: none; marker-end: url(#v-arrow-idle); }
 .v-arrow.blue { stroke: var(--s-done); marker-end: url(#v-arrow-done); } .v-arrow.amber { stroke: var(--s-front); marker-end: url(#v-arrow-front); }
 .v-arrow.green { stroke: var(--s-ans); marker-end: url(#v-arrow-ans); } .v-arrow.red { stroke: var(--s-cur); marker-end: url(#v-arrow-cur); }
@@ -373,6 +399,9 @@ pre.code { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border-rad
 .v-region.blue { fill: var(--s-done-fill); stroke: var(--s-done); } .v-region.green { fill: var(--s-ans-fill); stroke: var(--s-ans); }
 .v-region.gray { fill: var(--s-idle-fill); stroke: var(--s-idle); } .v-region.amber { fill: var(--s-front-fill); stroke: var(--s-front); }
 .v-region.red { fill: var(--s-cur-fill); stroke: var(--s-cur); }
+.hues { --s-idle: var(--h-idle); --s-idle-fill: var(--h-idle-fill); --s-front: var(--h-front); --s-front-text: var(--h-front-text); --s-front-fill: var(--h-front-fill); --s-cur: var(--h-cur); --s-cur-fill: var(--h-cur-fill); --s-done: var(--h-done); --s-done-fill: var(--h-done-fill); --s-ans: var(--h-ans); --s-ans-fill: var(--h-ans-fill); --s-ans-on: var(--ink); }
+.hues .v-arrow.blue { marker-end: url(#h-arrow-done); } .hues .v-arrow.amber { marker-end: url(#h-arrow-front); }
+.hues .v-arrow.green { marker-end: url(#h-arrow-ans); } .hues .v-arrow.red { marker-end: url(#h-arrow-cur); }
 .v-arrow.dashed { stroke-dasharray: 6 5; }
 
 /* Controls must not move between steps: the Play/Pause swap keeps one width. */

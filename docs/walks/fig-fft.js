@@ -203,9 +203,9 @@
           for (let jj = 0; jj < j; jj++) { done.add(b + jj); done.add(b + jj + half); }
           steps.push({
             title: `Pieces of ${m}: butterfly ${b / m * half + j + 1} of ${N / 2}`,
-            body: `<p>Yellow: E = ${fmt(E)} and O = ${fmt(O)}, the values of the even piece and the odd piece at the same point. ` +
+            body: `<p>Outlined in yellow: E = ${fmt(E)} and O = ${fmt(O)}, the values of the even piece and the odd piece at the same point. ` +
               `The multiplier is ${twName}${j ? ` (${j} ${m === 2 ? 'half' : m === 4 ? 'quarter' : 'eighth'}${j === 1 ? '' : 's'} of a turn)` : ''}, so ${twName} × O = ${fmt(t)}.</p>` +
-              `<p>Red: E + ${twName} × O = <b>${fmt(next[b + j])}</b> and E − ${twName} × O = <b>${fmt(next[b + j + half])}</b>. One multiplication gives two values.</p>`,
+              `<p>Filled in yellow: E + ${twName} × O = <b>${fmt(next[b + j])}</b> and E − ${twName} × O = <b>${fmt(next[b + j + half])}</b>. One multiplication gives two values.</p>`,
             state: { col: s, cols: [...cols.map((c) => c.slice()), next.slice()], ins: [b + j, b + j + half], outs: [b + j, b + j + half], done: [...done], m },
           });
         }
@@ -254,7 +254,7 @@
             if (c === st.col && st.ins) {
               if (st.outs.includes(r)) { text = fmt(st.cols[c][r]); cls = 'st-cur'; } else if (st.done.includes(r)) { text = fmt(st.cols[c][r]); cls = 'st-done'; }
             }
-            if (c === st.col - 1 && st.ins && st.ins.includes(r)) cls = 'st-front';
+            if (c === st.col - 1 && st.ins && st.ins.includes(r)) cls = 'st-look';
             S.put(`b${c}:${r}`, 'g', { cls: `v-cell ${cls}`, pos: [cx(c), cy(r)], fadeIn: false }, 'nodes');
             S.put(`b${c}:${r}:r`, 'rect', { parent: `b${c}:${r}`, width: CW, height: CH, rx: 5 });
             S.put(`b${c}:${r}:t`, 'text', { parent: `b${c}:${r}`, x: CW / 2, y: CH / 2 + 5, 'text-anchor': 'middle', text, cls: 'mono' });

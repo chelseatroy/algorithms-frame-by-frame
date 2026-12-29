@@ -22,7 +22,7 @@
         (f.picks || []).forEach((r, i) => d.text(S, `p${i}`, 24, 82 + 24 * i, `swap card ${i + 1} with place ${r + 1}`, { cls: 'v-cap' }));
         if (f.o) d.text(S, 'r', 24, 164, `ends as ${f.o.split('').join(' ')}`, { cls: 'v-cap v-txt-red' });
         ORD.forEach((o, i) => {
-          for (let k = 0; k < f.tally[o]; k++) S.put(`b${o}${k}`, 'rect', { x: X + W * i, y: Y - U * (k + 1), width: W - 12, height: U - 3, rx: 3, style: `fill:var(${f.o === o && k === f.tally[o] - 1 ? '--s-cur' : '--s-done'})` }, 'nodes');
+          for (let k = 0; k < f.tally[o]; k++) S.put(`b${o}${k}`, 'rect', { x: X + W * i, y: Y - U * (k + 1), width: W - 12, height: U - 3, rx: 3, style: `fill:var(${f.o === o && k === f.tally[o] - 1 ? '--s-cur-fill' : '--s-done'})` }, 'nodes');
           d.text(S, `l${o}`, X + W * i + (W - 12) / 2, Y + 20, o.split('').join(' '), { cls: 'v-axis mono', anchor: 'middle' });
           d.text(S, `n${o}`, X + W * i + (W - 12) / 2, Y + 42, f.tally[o], { cls: 'v-title', anchor: 'middle' });
         });
@@ -117,7 +117,7 @@
         p.forEach((v, i) => { const on = v === i + 1; stay += on; d.box(S, `c${k}-${i}`, X + 23 * i, Y, 21, 30, v, on ? 'st-ans' : ''); });
       });
       if (stay !== 24) throw new Error('fig-fixed');
-      d.text(S, 't', 24, 272, `${all.length} orders, ${stay} green cards: 1 per order, on average.`, { cls: 'v-title' });
+      d.text(S, 't', 24, 272, `${all.length} orders, ${stay} filled-in cards: 1 per order, on average.`, { cls: 'v-title' });
     },
   }));
 })();

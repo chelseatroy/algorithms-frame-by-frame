@@ -12,7 +12,7 @@
 <p>In June 2013, a programmer who goes by cboylan <a href="https://github.com/pypa/pip/issues/988">reported a problem</a> with pip, the tool Python programmers use to install code that other people have written. That code usually needs other packages in order to run, and only certain versions of them. So when you ask pip for one package, it has to find versions of all of them that work together. pip wasn't doing that. When two packages wanted different versions of a third, pip went with whichever request it came across first, and ignored the other.</p>
 <p>It didn't always say so, either. Even in early 2020, you could ask for <code>virtualenv</code> 20.0.2, which needs version 1.12 or later of a package called <code>six</code>, and for a version of <code>six</code> older than 1.12. pip would install both, and report success.</p>
 <p>The fix sounds easy: when two versions clash, go back and try another one. Here's what that looks like for four made-up packages, with three versions each:</p>
-<div data-walk="reel-install" data-caption="Choosing versions from left to right, newest first. Red is the version being tried, blue is chosen for now, and faded versions didn't work out."></div>
+<div data-walk="reel-install" data-caption="Choosing versions from left to right, newest first. Yellow is the version being tried, plum is chosen for now, and faded versions didn't work out."></div>
 <p>That took 9 tries. But look at how many combinations there are to choose from as a project grows:</p>
 <div class="py" data-title="How many combinations?">
 <textarea class="src">versions = 10                          # say each package has 10 versions

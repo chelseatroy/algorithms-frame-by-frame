@@ -12,7 +12,7 @@
 <div class="opener">
 <p>In September 1958, E. N. Gilbert and E. F. Moore at Bell Telephone Laboratories sent in a paper about codes for letters, made of 0s and 1s, that use fewer digits for common letters and more for rare ones. Huffman's 1952 method, from the <a href="#greedy">Greedy</a> chapter, gives the fewest digits possible. But Gilbert and Moore wanted a code with one more property: the codes should be in the same order as the letters, so that A's code is the smallest binary number, B's the next, and so on.</p>
 <p>They gave their reasons. With such a code, two coded words “could be compared for alphabetical order merely by putting the two entire phrases into a simple comparison circuit of the kind which would be used to compare binary numbers.” It “might be used as a means of saving memory space needed for names or other alphabetical data that are to be sorted into alphabetical order on a data-processing machine,” or for the words of a dictionary in “a language-translating machine.” A Huffman code doesn't keep the order:</p>
-<div data-walk="reel-alphabetical" data-caption="HAT and HEN, coded letter by letter. Comparing the coded words digit by digit, the first difference (red) decides which comes first. Both codes are the best of their kind for the letter frequencies in Gilbert and Moore's Table I."></div>
+<div data-walk="reel-alphabetical" data-caption="HAT and HEN, coded letter by letter. Comparing the coded words digit by digit, the first difference (yellow) decides which comes first. Both codes are the best of their kind for the letter frequencies in Gilbert and Moore's Table I."></div>
 <div class="py" data-title="Huffman codes don't keep the order">
 <textarea class="src">import heapq, itertools
 

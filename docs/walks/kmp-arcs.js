@@ -39,7 +39,7 @@
     out.push({
       title: 'Falling back is stepping down an arch',
       body: `<p>Suppose KMP has matched all of ${P} and then hits a mismatch. It falls back to the border: <b>${chain[0]}</b> letters still match. If that fails too, it falls back again, to the border of the border: <b>${chain.slice(1).join(', then ')}</b>.</p>
-        <p>In the picture, the fallbacks are the green arches: each one smaller, standing inside the left end of the one before. It's the border of a border. Every arch says "these letters were already matched," so KMP never needs to reread the text. It just steps down to the next arch and carries on.</p>`,
+        <p>In the picture, the fallbacks are the strong plum arches: each one smaller, standing inside the left end of the one before. It's the border of a border. Every arch says "these letters were already matched," so KMP never needs to reread the text. It just steps down to the next arch and carries on.</p>`,
       state: { upto: n - 1, chain: true },
     });
     return out;
@@ -59,7 +59,7 @@
     const inChain = (q) => st.chain && (q === n - 1 || chain.slice(0, -1).some((k) => q === k - 1));
     ORDER.forEach((q) => {
       const L = pi[q], shown = q <= st.upto;
-      const tone = !shown ? null : st.chain ? (inChain(q) ? 'ans' : 'idle') : q === st.fresh ? 'front' : 'done';
+      const tone = !shown ? null : st.chain ? (inChain(q) ? 'ans' : 'idle') : q === st.fresh ? 'cur' : 'done';
       const { d, w } = arch(L, q);
       S.put(`arc${q}`, 'path', {
         d, style: `fill:none;stroke-linecap:round;stroke-width:${w};transition:stroke .4s, opacity .4s;` +
@@ -69,7 +69,7 @@
     const L = st.fresh !== undefined ? pi[st.fresh] : 0;
     P.split('').forEach((ch, i) => {
       const copy = L && !st.chain && (i < L || (i > st.fresh - L && i <= st.fresh));
-      const cls = st.chain ? '' : i === st.fresh ? 'st-cur' : copy ? 'st-front' : i <= st.upto ? 'st-done' : '';
+      const cls = st.chain ? '' : i === st.fresh ? 'st-cur' : copy ? 'st-look' : i <= st.upto ? 'st-done' : '';
       draw.box(S, `ch${i}`, X0 + i * CW + 3, BASE + 4, CW - 6, 36, ch, cls);
       draw.text(S, `ix${i}`, cx(i), BASE + 58, String(i), { cls: 'v-axis mono', anchor: 'middle' });
       draw.text(S, `pi${i}`, cx(i), BASE + 80, i <= st.upto ? String(pi[i]) : '', { cls: 'v-title mono', anchor: 'middle' });

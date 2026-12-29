@@ -55,7 +55,7 @@
     }
     steps.push({
       title: 'Done: every distance is the fewest links',
-      body: `<p>The queue is empty. The blue edges are the <b>BFS tree</b>: follow them back from any node for a shortest chain to s.</p>
+      body: `<p>The queue is empty. The strong plum edges are the <b>BFS tree</b>: follow them back from any node for a shortest chain to s.</p>
         <p>The queue always held nodes in order of distance, at most two distances at a time. So everything at distance 1 was taken before anything at distance 2, and so on: the search went ring by ring.</p>`,
       state: snap({ final: true }),
     });
@@ -107,7 +107,7 @@
     visit('s');
     steps.push({
       title: 'Done: one deep path, then back up',
-      body: `<p>The blue edges are the <b>DFS tree</b>. It's long and thin: s to g along it takes ${(() => { let n = 0; for (let v = 'g'; par[v]; v = par[v]) n++; return n; })()} links, though g is only 3 from s.</p>
+      body: `<p>The strong plum edges are the <b>DFS tree</b>. It's long and thin: s to g along it takes ${(() => { let n = 0; for (let v = 'g'; par[v]; v = par[v]) n++; return n; })()} links, though g is only 3 from s.</p>
         <p>The times nest like parentheses: each node's interval from discovery to finish holds the intervals of everything discovered from it. That nesting is what makes DFS useful for ordering tasks, later in this chapter.</p>`,
       state: snap({ final: true }),
     });

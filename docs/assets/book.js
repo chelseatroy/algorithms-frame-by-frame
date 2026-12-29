@@ -263,9 +263,13 @@
       <h2>The colors</h2>
       <div class="legend" aria-label="Color key">
         <span><i class="idle"></i>not reached yet</span><span><i class="front"></i>frontier: being considered</span>
-        <span><i class="cur"></i>happening right now</span><span><i class="done"></i>finished</span><span><i class="ans"></i>part of the answer</span>
+        <span><i class="done"></i>finished</span><span><i class="ans"></i>part of the answer</span>
       </div>
-      <p>The colors mean the same thing in every walkthrough in the book.</p>
+      <p>The further along something is, the stronger its color.</p>
+      <div class="legend" aria-label="Color key: the current step">
+        <span><i class="cur"></i>happening right now</span><span><i class="look"></i>finished, and being looked at again</span>
+      </div>
+      <p>Yellow marks the current step. Some charts and pictures use other colors, and they say what those mean.</p>
       <h2>Advanced chapters</h2>
       <p>Chapters marked <i class="adv">Advanced</i> go beyond a first course in algorithms.</p>
     </div>`,

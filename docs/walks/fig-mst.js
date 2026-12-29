@@ -92,7 +92,7 @@
       }
     });
     const total = G.edges.filter((e) => chosen.includes(K(e))).reduce((s, e) => s + e.w, 0);
-    steps.push({ title: `Done: total length ${total}`, body: `<p>The green links are a <b>minimum spanning tree</b>: every town connected, no loops, total length ${total}. Sorting costs O(E log E); the union–find work is almost nothing on top.</p>`, state: { chosen, rejected, groups: groups(), final: true, k: order.length } });
+    steps.push({ title: `Done: total length ${total}`, body: `<p>The strong plum links are a <b>minimum spanning tree</b>: every town connected, no loops, total length ${total}. Sorting costs O(E log E); the union–find work is almost nothing on top.</p>`, state: { chosen, rejected, groups: groups(), final: true, k: order.length } });
     return { steps, order };
   }
 
@@ -100,7 +100,7 @@
     const inTree = new Set(['a']), chosen = [];
     const steps = [{
       title: 'Prim: grow one tree from a',
-      body: `<p>Start with a alone. At every step, look at the links that cross from the tree to the rest (amber), and take the shortest. That's Prim's “Principle 2”: connect the fragment to a nearest neighbor by a shortest available link.</p>
+      body: `<p>Start with a alone. At every step, look at the links that cross from the tree to the rest (faint plum), and take the shortest. That's Prim's “Principle 2”: connect the fragment to a nearest neighbor by a shortest available link.</p>
         <p>To find the shortest crossing link fast, keep the candidates in a <a href="#heaps">heap</a>.</p>`,
       state: { inTree: new Set(inTree), chosen: [] },
     }];

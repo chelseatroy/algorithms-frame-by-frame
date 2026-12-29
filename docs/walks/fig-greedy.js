@@ -146,7 +146,7 @@
       d.text(S, `tl${t}`, X0 + t * U, Y0 + TALKS.length * DY + 16, t, { cls: 'v-axis', anchor: 'middle' });
     }
     TALKS.forEach((t, i) => {
-      const cls = st.cur === t.id ? (st.bad ? 'st-cur' : 'st-front') : st.taken.includes(t.id) ? (st.final ? 'st-ans' : 'st-done') : st.skipped.includes(t.id) ? 'st-skip' : '';
+      const cls = st.cur === t.id ? (st.bad ? 'st-no' : 'st-cur') : st.taken.includes(t.id) ? (st.final ? 'st-ans' : 'st-done') : st.skipped.includes(t.id) ? 'st-skip' : '';
       S.put(`iv${t.id}`, 'g', { cls: `v-cell ${cls}`, pos: [X0 + t.s * U, Y0 + i * DY], fadeIn: false }, 'nodes');
       S.put(`iv${t.id}:r`, 'rect', { parent: `iv${t.id}`, width: (t.f - t.s) * U, height: DY - 6, rx: 4, style: st.skipped.includes(t.id) && st.cur !== t.id ? 'opacity:.35' : '' });
       S.put(`iv${t.id}:t`, 'text', { parent: `iv${t.id}`, x: 8, y: DY / 2 + 2, text: t.id, cls: 'mono' });

@@ -68,7 +68,7 @@
           const hgt = Math.max(2, 90 * Math.sqrt(k / tallest));
           S.put(`b${b}`, 'rect', { x: b * 4 - 1.5, y: Y - hgt, width: 3, height: hgt, style: 'fill:var(--s-done);opacity:.55' }, 'edges');
         });
-        S.put('curdot', 'circle', { cx: x(f.cur.cost), cy: Y, r: 5, style: 'fill:var(--s-cur)' }, 'top');
+        S.put('curdot', 'circle', { cx: x(f.cur.cost), cy: Y, r: 5, style: 'fill:var(--s-cur-fill);stroke:var(--s-cur);stroke-width:2' }, 'top');
         S.put('bestmk', 'line', { x1: x(f.best.cost), y1: Y - 104, x2: x(f.best.cost), y2: Y, style: 'stroke:var(--s-ans);stroke-width:2.5' }, 'top');
         const right = x(f.best.cost) < 430;
         d.label(S, 'bestl', x(f.best.cost) + (right ? 6 : -6), Y - 92, `cheapest so far: $${f.best.cost.toFixed(2)}`, 'v-txt-green', right ? 'start' : 'end');
@@ -174,14 +174,14 @@
     const touches = (c) => c >= best.cost - 1e-9;
     const steps = [{
       title: 'Every diet on a line costs the same',
-      body: `<p>The dashed line is every diet that costs exactly 20 cents a day: 20 cents of peanut butter and none of bread, none of peanut butter and 20 of bread, 10 of each, and everything between. Part of it runs through the blue region, so some 20-cent diets meet all three needs.</p><p>A cheaper price makes a parallel line closer to the corner at 0. Slide it down and watch where it last touches the region.</p>`,
+      body: `<p>The dashed line is every diet that costs exactly 20 cents a day: 20 cents of peanut butter and none of bread, none of peanut butter and 20 of bread, 10 of each, and everything between. Part of it runs through the plum region, so some 20-cent diets meet all three needs.</p><p>A cheaper price makes a parallel line closer to the corner at 0. Slide it down and watch where it last touches the region.</p>`,
       state: { c: 20 },
     }];
     for (const c of [16, 14, best.cost, 12]) {
       if (Math.abs(c - best.cost) < 1e-9) {
         steps.push({ title: `At ${fmt(c)}¢ the line just touches`, body: `<p>At ${fmt(c)} cents a day, the line touches the region at a single point: the corner where the protein line crosses the thiamine line. That diet is <b>${fmt(best.p[0])}¢ of peanut butter and ${fmt(best.p[1])}¢ of bread</b> a day.</p><p>Any cheaper line misses the region entirely, so this is the cheapest diet that meets all three needs.</p>`, state: { c, best: true } });
       } else if (touches(c)) {
-        steps.push({ title: `${c}¢ a day: still possible`, body: `<p>At ${c} cents a day, part of the line is still inside the blue region: there are ${c}-cent diets that meet all three needs.</p>`, state: { c } });
+        steps.push({ title: `${c}¢ a day: still possible`, body: `<p>At ${c} cents a day, part of the line is still inside the plum region: there are ${c}-cent diets that meet all three needs.</p>`, state: { c } });
       } else {
         steps.push({ title: `${c}¢ a day: impossible`, body: `<p>At ${c} cents a day, the line misses the region completely. No mix of peanut butter and bread that cheap meets all three needs.</p>`, state: { c, miss: true } });
       }

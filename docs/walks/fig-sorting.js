@@ -249,7 +249,7 @@
         S.put('half', 'line', { x1: X0 + 8 * BW - 3, y1: Y0 - 8 * sc, x2: X0 + 16 * BW, y2: Y0 - 8 * sc, style: 'stroke:var(--s-cur);stroke-width:2.5;stroke-dasharray:6 4' }, 'edges');
         d.text(S, 'hl', X0 + 16 * BW + 4, Y0 - 8 * sc + 5, '8', { cls: 'v-title v-txt-red' });
         d.text(S, 't1', X0, 30, '16! = 1 × 2 × 3 × ⋯ × 16', { cls: 'v-title' });
-        d.text(S, 't2', X0, 54, 'The 8 blue factors are each at least 8, so 16! ≥ 8⁸.', { cls: 'v-cap' });
+        d.text(S, 't2', X0, 54, 'The 8 plum factors are each at least 8, so 16! ≥ 8⁸.', { cls: 'v-cap' });
       },
     };
   });
@@ -286,7 +286,7 @@
         d.row(S, st.count.map((c, k) => ({ id: k, v: c, cls: st.ck === k && st.phase === 'count' ? 'st-cur' : '' })), { x: 110, y: 88, w: 44, h: 30, prefix: 'cnt', gap: 4, index: true });
         if (st.start) {
           d.text(S, 'sl', 360, 104, st.next ? 'next free position' : 'starts at', { cls: 'v-axis' });
-          d.row(S, (st.next || st.start).map((v, k) => ({ id: k, v, cls: st.cur !== undefined && st.phase === 'place' && items[st.cur].k === k ? 'st-front' : '' })), { x: 500, y: 88, w: 40, h: 30, prefix: 'st', gap: 4, index: true });
+          d.row(S, (st.next || st.start).map((v, k) => ({ id: k, v, cls: st.cur !== undefined && st.phase === 'place' && items[st.cur].k === k ? 'st-cur' : '' })), { x: 500, y: 88, w: 40, h: 30, prefix: 'st', gap: 4, index: true });
         }
         d.text(S, 'ol', 20, 178, 'output', { cls: 'v-axis' });
         for (let i = 0; i < items.length; i++) {

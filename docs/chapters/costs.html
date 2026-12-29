@@ -13,7 +13,7 @@
 <p>In February 2021, a programmer who goes by t0st got tired of waiting for a video game. <i>Grand Theft Auto Online</i> had been out for seven years, and it was famous for how long it took to start. On t0st's computer, that was six minutes. Players had theories about the network and the servers. t0st wanted to play, so they measured it instead.</p>
 <p>The disk was idle and so was the network. For four of those minutes, one processor core was working flat out. t0st didn't have the game's source code, so they stopped the running game over and over to see what it was doing. It was loading a list of things you can buy: about 63,000 items, in a 10-megabyte text file. That shouldn't take four minutes. Two small pieces of the loading code were using nearly all of it.</p>
 <p>One of them ran each time an item had been read. It checked whether the item was already in the list, by comparing it with every item there:</p>
-<div data-walk="reel-catalog" data-caption="Each row is one new item (blue) and the items it's compared with. Red is the row for the newest item."></div>
+<div data-walk="reel-catalog" data-caption="Each row is one new item (strongest color) and the items it's compared with. Yellow is the row for the newest item."></div>
 <p>In Python that check is four words, <code>if item in catalog</code>. Here's what it adds up to:</p>
 <div class="py" data-title="Loading a catalog">
 <textarea class="src">def load(items):

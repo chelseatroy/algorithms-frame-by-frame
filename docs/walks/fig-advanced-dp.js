@@ -93,7 +93,7 @@
       title: knuth ? 'Only between the neighbors’ splits' : 'Try every split',
       body: knuth
         ? '<p>The same table, filled in the same order. But now, for the letters i to j, only the splits from the best split for i to j − 1 up to the best split for i + 1 to j are tried: the two cells beside it, to the left and below.</p>'
-        : `<p>Cell (i, j) will hold the cheapest alphabetical code for the letters from i to j, and the best place to split them: the green number. One letter alone costs 0. Fill in pairs, then threes, and so on, up to all ${n}. Each cell tries every split.</p>`,
+        : `<p>Cell (i, j) will hold the cheapest alphabetical code for the letters from i to j, and the best place to split them: the small number underneath. One letter alone costs 0. Fill in pairs, then threes, and so on, up to all ${n}. Each cell tries every split.</p>`,
       state: { upto: -1 },
     }];
     log.forEach((e, s) => {
@@ -124,7 +124,7 @@
               for (let j = i; j < n; j++) {
                 const e = done.get(`${i},${j}`), isCur = cur && cur.i === i && cur.j === j;
                 const neighbor = cur && ((i === cur.i && j === cur.j - 1) || (i === cur.i + 1 && j === cur.j));
-                const cls = isCur ? 'st-cur' : neighbor ? 'st-front' : e || i === j ? 'st-done' : '';
+                const cls = isCur ? 'st-cur' : neighbor ? 'st-look' : e || i === j ? 'st-done' : '';
                 S.put(`t${i}_${j}`, 'g', { cls: `v-cell ${cls}`, pos: [X0 + j * C, Y0 + i * 40], fadeIn: false }, 'nodes');
                 S.put(`t${i}_${j}:r`, 'rect', { parent: `t${i}_${j}`, width: C - 4, height: 36, rx: 4 });
                 S.put(`t${i}_${j}:t`, 'text', { parent: `t${i}_${j}`, x: (C - 4) / 2, y: 15, 'text-anchor': 'middle', text: i === j ? '0' : e ? e.c.toFixed(3) : '', cls: 'mono' });
@@ -219,9 +219,9 @@
           S.put(`i${j}:r`, 'rect', { parent: `i${j}`, width: C - 3, height: 26, rx: 3 });
           S.put(`i${j}:t`, 'text', { parent: `i${j}`, x: (C - 3) / 2, y: 18, 'text-anchor': 'middle', text: j, style: 'font:600 10px var(--mono)' });
         }
-        d.text(S, 'il', X0, 120, 'where its last run starts, i: the yellow ones are tried, green is best', { cls: 'v-axis' });
+        d.text(S, 'il', X0, 120, 'where its last run starts, i: the faint ones are tried, the strong one is best', { cls: 'v-axis' });
         Object.entries(st.done).forEach(([j, i]) => d.text(S, `b${j}`, X0 + j * C + (C - 3) / 2, 96, i, { cls: 'v-axis v-txt-green', anchor: 'middle' }));
-        d.text(S, 'bl', X0, 196, 'Green numbers under the done cells: where their last run starts. They never go down, left to right.', { cls: 'v-cap' });
+        d.text(S, 'bl', X0, 196, 'Numbers under the done cells: where their last run starts. They never go down, left to right.', { cls: 'v-cap' });
         return '';
       },
     };

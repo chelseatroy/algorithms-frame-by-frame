@@ -139,7 +139,7 @@ for d in range(max(distance.values()) + 1):
     print(f"  {d} links: {count:,} {'person' if count == 1 else 'people'}")</textarea>
 </div>
 <p>Plunging ahead reported chains averaging 821 links. The true average is 6, and nobody is more than 9 links away. The same idea, on the real collaboration graph, gives the Erdős Number Project's counts. Here they are as rings, drawn so that each ring's <b>area</b> is the number of people at that distance:</p>
-<div data-walk="fig-erdos-rings" data-caption="Erdős is the red dot at the center. Each ring holds the people at one more link from him, and its area is how many there are. The rings at 4 and 5 links hold more than half of everyone. Past 7, the rings are too thin to see: 1,159 people in all, out to 13 links. Data: the Erdős Number Project’s table of Erdős numbers."></div>
+<div data-walk="fig-erdos-rings" data-caption="Erdős is at the center. Each ring holds the people at one more link from him, and its area is how many there are. The rings at 4 and 5 links hold more than half of everyone. Past 7, the rings are too thin to see: 1,159 people in all, out to 13 links. Data: the Erdős Number Project’s table of Erdős numbers."></div>
 
 <h2>Your turn: Erdős numbers</h2>
 <p>Write <code>erdos_numbers(graph, source)</code>. It returns a dictionary giving every person connected to <code>source</code> their distance from it, and leaves out anyone who isn't connected. The tests check your distances against a correct answer, and count how many times your code reads an entry of a neighbor list: each list should be read once.</p>
@@ -261,7 +261,7 @@ def erdos_numbers(graph, source):
 <h2>Topological order: what to do first</h2>
 <p>In 1962, A. B. Kahn of the Westinghouse Electric Corporation in Baltimore published a way to put the tasks of a big project in order. Projects were planned as networks: each task, and arrows saying which tasks must be done before which. Kahn's procedure, he wrote, could order “a PERT network of 30,000 activities” in less than an hour on an IBM 7090.</p>
 <p>An order that puts every task after everything it waits on is a <b>topological order</b>. Kahn's idea: count each task's unfinished prerequisites. A task with none left is ready. Do a ready task, cross it off everywhere, and see what becomes ready next. Here it is on a few of this book's chapters, where an arrow means "read this first":</p>
-<div data-walk="toposort" data-caption="Kahn’s algorithm on nine chapters of this book. A chapter is ready (amber) when every chapter it leans on has been read."></div>
+<div data-walk="toposort" data-caption="Kahn’s algorithm on nine chapters of this book. A chapter is ready (faint plum) when every chapter it leans on has been read."></div>
 <p>If some tasks never become ready, they're waiting on each other around a <b>cycle</b>: a before b before c before a. Then no order exists, and Kahn's algorithm finds that out for free, because its output comes up short.</p>
 <p>DFS gives a topological order too. Run it over every node; a node finishes only after everything reachable from it has finished. So list the nodes in order of <i>decreasing</i> finish time, and every arrow points forward.</p>
 <p class="source">Source: A. B. Kahn, “<a href="https://doi.org/10.1145/368996.369025">Topological sorting of large networks</a>,” <i>Communications of the ACM</i> 5(11), 1962.</p>

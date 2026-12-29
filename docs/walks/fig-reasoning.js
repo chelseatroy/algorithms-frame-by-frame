@@ -278,12 +278,12 @@
         Object.entries(st.pos).forEach(([v, i]) => {
           v = +v;
           const isKey = v === st.key, isOther = v === st.other;
-          const fill = st.sorted ? 'v-fill-green' : isKey ? 'v-fill-red' : isOther ? 'v-fill-amber' : 'v-fill-blue';
-          const stroke = st.sorted ? 'var(--s-ans)' : isKey ? 'var(--s-cur)' : isOther ? 'var(--s-front)' : 'var(--s-done)';
+          const fill = st.sorted ? 'v-fill-green' : isKey ? 'v-fill-red' : 'v-fill-blue';
+          const stroke = st.sorted ? 'var(--s-ans)' : isKey || isOther ? 'var(--s-cur)' : 'var(--s-done)';
           const y = AY - (isKey && st.lifted ? 50 : 0);
           S.put(`a${v}`, 'g', { pos: [AX + i * AW, y] }, 'nodes');
-          S.put(`a${v}:r`, 'rect', { parent: `a${v}`, width: CELL, height: 36, rx: 7, class: fill, style: `stroke:${stroke};stroke-width:2` });
-          S.put(`a${v}:t`, 'text', { parent: `a${v}`, x: CELL / 2, y: 24, 'text-anchor': 'middle', class: 'v-title', text: v });
+          S.put(`a${v}:r`, 'rect', { parent: `a${v}`, width: CELL, height: 36, rx: 7, class: fill, style: `stroke:${stroke};stroke-width:${isOther && !st.sorted ? 3.5 : 2}` });
+          S.put(`a${v}:t`, 'text', { parent: `a${v}`, x: CELL / 2, y: 24, 'text-anchor': 'middle', class: `v-title ${st.sorted ? 'v-on-ans' : ''}`, text: v });
         });
         d.label(S, 'cmp', 590, 30, `comparisons: ${st.total}`, 'v-txt-blue', 'end');
 
@@ -304,8 +304,8 @@
             const newest = active && j === n - 1;
             const col = moved ? target + j : j;
             const just = moved && k === paired && !st.done;
-            const cls = st.done ? 'v-fill-green' : (newest || just) ? 'v-fill-amber' : 'v-fill-blue';
-            const stroke = st.done ? 'var(--s-ans)' : (newest || just) ? 'var(--s-front)' : 'var(--s-done)';
+            const cls = st.done ? 'v-fill-green' : (newest || just) ? 'v-fill-red' : 'v-fill-blue';
+            const stroke = st.done ? 'var(--s-ans)' : (newest || just) ? 'var(--s-cur)' : 'var(--s-done)';
             S.put(`c${k}:${j}`, 'g', { pos: [X0 + col * C + 3, Y0 + (target - 1) * C + 3] }, 'nodes');
             S.put(`c${k}:${j}:r`, 'rect', { parent: `c${k}:${j}`, width: C - 6, height: C - 6, rx: 6, class: cls, style: `stroke:${stroke};stroke-width:${newest ? 2.5 : 1.5}` });
           }

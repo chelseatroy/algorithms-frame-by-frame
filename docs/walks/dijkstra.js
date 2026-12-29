@@ -28,7 +28,7 @@
       title: 'The question: how far is every node from s?',
       body: `<p>Each arrow is a one-way road with a length. We want the shortest distance from <b>s</b> to every node, and especially to <b>t</b>.</p>
         <p>Dijkstra keeps a <b>tentative distance</b> for each node, the best route found <i>so far</i>. At the start only s has one: it is 0 from itself. Everything else is ∞ because we haven't found any route yet.</p>
-        <p class="aside">Watch the numbers above the nodes. They can only go down, and once a node turns blue its number never changes again.</p>`,
+        <p class="aside">Watch the numbers above the nodes. They can only go down, and once a node turns plum its number never changes again.</p>`,
       state: snap(),
     });
 
@@ -41,8 +41,8 @@
         title: `Settle ${u}: its distance ${dist[u]} is final`,
         body: settled.size === 0
           ? `<p>The frontier holds only s, at distance 0, so s is settled first.</p><p>Settling a node means: <b>we will never find a shorter route to it</b>. Now we look at every road leaving s.</p>`
-          : `<p>Of the frontier nodes (amber), <b>${u}</b> has the smallest tentative distance: <b>${dist[u]}</b>${others.length ? ` (the others: ${others.map((o) => `${o} = ${dist[o]}`).join(', ')})` : ''}.</p>
-            <p>Why is ${dist[u]} final? Any other route to ${u} must leave the blue region through some frontier node, and every frontier node is already at least ${dist[u]} away. Edge lengths are never negative, so continuing from there can't come in under ${dist[u]}.</p>`,
+          : `<p>Of the frontier nodes (faint plum), <b>${u}</b> has the smallest tentative distance: <b>${dist[u]}</b>${others.length ? ` (the others: ${others.map((o) => `${o} = ${dist[o]}`).join(', ')})` : ''}.</p>
+            <p>Why is ${dist[u]} final? Any other route to ${u} must leave the plum region through some frontier node, and every frontier node is already at least ${dist[u]} away. Edge lengths are never negative, so continuing from there can't come in under ${dist[u]}.</p>`,
         state: snap({ cur: u }),
       });
       settled.add(u);
@@ -138,7 +138,7 @@
       steps.push({
         title: k === 0 ? 'Settle s: the ripple starts' : `Settle ${u}, at distance ${dist[u]}`,
         body: k === 0
-          ? `<p>The settled region (blue) starts as a single point.</p>`
+          ? `<p>The settled region (plum) starts as a single point.</p>`
           : `<p>Dijkstra always settles the <b>nearest</b> unsettled node, so the settled region grows outward like a ripple in a pond, and is always a disc. It now reaches distance ${dist[u]}, and ${u} joins it.</p>
              <p>${u}'s route comes from ${par[u]}: a new branch of the tree.</p>`,
         state: { k: k + 1 },

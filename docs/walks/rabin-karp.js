@@ -60,7 +60,7 @@
     const matchAt = T.indexOf(P);
     draw.row(S, [...T].map((ch, k) => {
       let cls = '';
-      if (k >= st.s && k < st.s + m) cls = st.kind === 'match' || (st.done && false) ? 'st-ans' : st.kind === 'spurious' ? 'st-cur' : 'st-front';
+      if (k >= st.s && k < st.s + m) cls = st.kind === 'match' || (st.done && false) ? 'st-ans' : st.kind === 'spurious' ? 'st-no' : 'st-cur';
       else if (st.done && k >= matchAt && k < matchAt + m) cls = 'st-ans';
       else if (k < st.s) cls = 'st-done';
       return { id: k, v: ch, cls };
@@ -69,7 +69,7 @@
     S.put('win', 'rect', { x: 0, y: 0, width: m * W, height: 50, rx: 9, pos: [X0 - 4 + st.s * W, 70], style: 'fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 4' }, 'top');
     draw.text(S, 'wl', X0, 50, 'text', { cls: 'v-cap' });
     const eq = st.h === st.ph;
-    S.put('fp', 'g', { cls: `v-cell ${eq ? (st.kind === 'spurious' ? 'st-cur' : 'st-ans') : 'st-front'}`, pos: [X0 + st.s * W + (m * W) / 2 - 60, 160] }, 'nodes');
+    S.put('fp', 'g', { cls: `v-cell ${eq ? (st.kind === 'spurious' ? 'st-no' : 'st-ans') : 'st-cur'}`, pos: [X0 + st.s * W + (m * W) / 2 - 60, 160] }, 'nodes');
     S.put('fp:r', 'rect', { parent: 'fp', width: 120, height: 40, rx: 8 });
     S.put('fp:t', 'text', { parent: 'fp', x: 60, y: 26, 'text-anchor': 'middle', text: `window ≡ ${st.h}` });
     S.put('pp', 'g', { cls: 'v-cell st-done', pos: [X0 + st.s * W + (m * W) / 2 - 60, 236] }, 'nodes');

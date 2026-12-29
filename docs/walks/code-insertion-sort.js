@@ -49,7 +49,7 @@
     const cx = (k) => X0 + k * W + (W - 8) / 2;
     if (st.sorted) S.put('region', 'rect', { x: X0 - 7, y: Y - 6, width: st.sorted * W + 6, height: 57, rx: 12, cls: `v-region ${st.done ? 'green' : 'blue'}` }, 'bg');
     draw.row(S, st.a.map((v, k) => ({
-      id: k, v, cls: st.done ? 'st-ans' : k === st.dropped ? 'st-cur' : k === st.cmp || k === st.moved ? 'st-front' : k < (st.sorted || 0) ? 'st-done' : '',
+      id: k, v, cls: st.done ? 'st-ans' : k === st.dropped ? 'st-cur' : k === st.cmp || k === st.moved ? 'st-look' : k < (st.sorted || 0) ? 'st-done' : '',
     })), { x: X0, y: Y, w: W - 8, h: 46, gap: 8, prefix: 'c', index: false });
     st.a.forEach((_, k) => draw.text(S, `ix${k}`, cx(k), Y + 66, k, { cls: 'v-axis mono', anchor: 'middle' }));
     if (st.key !== undefined) {
