@@ -30,6 +30,6 @@ window.REVIEW_QUESTIONS = [
   },
 ];
 
-// The "Hear about new chapters" box on the Review Status page links to this GitHub issue number.
+// The "Hear about new chapters" box on the Review Status page links to this Github issue number.
 // People subscribe to the issue, and get a notification when you comment on it. While it's 0, the box is hidden on the live site.
 window.REVIEW_NEWS_ISSUE = 1;

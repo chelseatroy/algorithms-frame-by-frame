@@ -28,7 +28,7 @@ for packages in [4, 10, 20, 30]:
 <p class="source">Sources: pip <a href="https://github.com/pypa/pip/issues/988">issue 988</a>, opened 11 June 2013, for the report; the Python Software Foundation's posts of <a href="https://pyfound.blogspot.com/2020/03/new-pip-resolver-to-roll-out-this-year.html">March 2020</a>, for the <code>six</code> example, and <a href="https://pyfound.blogspot.com/2020/11/pip-20-3-new-resolver.html">November 2020</a>, for the release and its funding.</p>
 </div>
 
-<p>To answer that, you need to know what a running time is really telling you. It's always about some inputs and not others, and it's easy to lose track of which. So first we'll practice asking that question about an algorithm you've already met, insertion sort. Then we'll come back to pip.</p>
+<p>To answer that, you need to know what a running time is really telling you. It's always about some inputs and not others, and it's easy to lose track of which. So first we'll practice asking that question about an algorithm you've already met: insertion sort. Then we'll come back to pip.</p>
 
 <h2>The spherical cow: what a running time leaves out</h2>
 <p>Physicists tell a joke about a <a href="https://en.wikipedia.org/wiki/Spherical_cow">spherical cow</a>: a theorist is asked to help a dairy farm, and comes back with a solution that works only for spherical cows in a vacuum. Simplifying is how you get to do the math at all. The joke is about forgetting what you simplified away.</p>
@@ -75,7 +75,7 @@ for packages in [4, 10, 20, 30]:
 
 <div data-walk="fig-distribution"></div>
 
-<p>So the honest picture isn't one number. It's a spread of costs, one for each input you might get, and best, worst and average are three summaries of it. The worst case is the right edge. The average case is the middle of the pile you'd get from shuffled input. Neither tells you where <i>your</i> inputs land.</p>
+<p>So the honest picture isn't one number: it's a spread of costs, one for each input you might get. Best, worst and average are three summaries of it. The worst case is the right edge. The average case is the middle of the pile you'd get from shuffled input. Neither tells you where <i>your</i> inputs land.</p>
 <p>For insertion sort we can say exactly what decides it: how many pairs of numbers are out of order. Insertion sort makes at least one comparison for each out-of-order pair, and at most \(n - 1\) more. Sorted input has no such pairs. Reversed input has every possible pair out of order: 28 of them for 8 numbers, which is why sorting 8 reversed numbers took 28 comparisons in <a href="#reasoning">the last chapter</a>.</p>
 
 <h2>Your turn: how out of order is it?</h2>
@@ -188,7 +188,7 @@ print(f"ordinary, 30 packages: {install(30, ordinary):>9,} versions tried")
 for n in [3, 4, 5, 6]:
     print(f"hostile, {n:>3} packages: {install(n, hostile(n)):>9,} versions tried")</textarea>
 </div>
-<p>The ordinary project has 30 packages, and so 10<sup>30</sup> combinations. The installer looks at 50 versions and it's done, because the first thing it tries nearly always fits. The hostile project multiplies the work by about 10 with each package you add. At 30 packages, it would run for trillions of years.</p>
+<p>The ordinary project has 30 packages, and so 10<sup>30</sup> combinations. The installer looks at 50 versions and it's done because the first thing it tries nearly always fits. The hostile project multiplies the work by about 10 with each package you add. At 30 packages, it would run for trillions of years.</p>
 <p>You might spot a shortcut for that hostile project: go straight back to the first package, since that's the one causing the clash. Real installers have shortcuts like that one. What nobody has found is a set of shortcuts that covers every hostile project.</p>
 <p>So that's how pip gets away with it. "Nobody can solve this quickly" was true, and it was about the worst projects anyone could build. The packages people really install almost never look like that. Almost never isn't never, though: pip's own <a href="https://pip.pypa.io/en/stable/topics/dependency-resolution/">documentation</a> warns that "it can take a long time to complete when pip starts backtracking."</p>
 <div class="quiz">

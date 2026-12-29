@@ -149,7 +149,7 @@
     const why = status.failed
       ? `<h3>We couldn’t check whether this chapter is ready</h3><p>The server that keeps track isn’t answering. Check your connection, or try again in a minute.</p><p><button type="button" class="btn primary retry">Try again</button></p>`
       : `<h3>This chapter is a draft</h3><p>It isn’t ready for review yet. The <a href="#review-status">Review Status page</a> shows which chapters are.</p>` +
-        (status.me ? '' : `<p class="small">Are you the author? <a href="${esc(signInUrl())}">Sign in with GitHub</a></p>`);
+        (status.me ? '' : `<p class="small">Are you the author? <a href="${esc(signInUrl())}">Sign in with Github</a></p>`);
     return `<div class="page"><p class="eyebrow">${eyebrow(c)}</p><h1>${esc(c.title)}</h1><p class="lede">${esc(c.blurb)}</p><div class="planned-box">${why}</div></div>`;
   }
 
@@ -160,7 +160,7 @@
     if (!qs.length) return '';
     return `<section class="questions"><h2>Questions I have right now</h2>
       <p>These are some overarching things on my mind about this book's design. I'm putting them here for reviewers to see going into review, so you can think about what your answers might be for the chapters you review.</p>
-      <p>You can use the review tool on the chapters you review to opine on these questions in addition to your other thoughts. Click <b>✎ Review this page</b> in the corner, sign in with GitHub, point at a question (or tap it, on a phone), and click the <b>+</b> beside it. Write your answer in the box marked <b>Anything else?</b></p>
+      <p>You can use the review tool on the chapters you review to opine on these questions in addition to your other thoughts. Click <b>✎ Review this page</b> in the corner, sign in with Github, point at a question (or tap it, on a phone), and click the <b>+</b> beside it. Write your answer in the box marked <b>Anything else?</b></p>
       <ol>${qs.map((q) => `<li id="question-${esc(q.id)}"><b>${esc(q.ask)}</b>${q.why ? ` <span>${esc(q.why)}</span>` : ''}</li>`).join('')}</ol></section>`;
   }
 
@@ -188,22 +188,22 @@
       <h3>How to use the review tool</h3>
       <ol>
         <li>Open a chapter marked <b>Ready for review</b> in the table below.</li>
-        <li>Click <b>✎ Review this page</b> in the corner, and sign in with GitHub. You’ll need a GitHub account, which is free.</li>
+        <li>Click <b>✎ Review this page</b> in the corner, and sign in with Github. You’ll need a Github account, which is free.</li>
         <li>Pick what you’re commenting on. Select some text and click <b>💬 Comment</b>, or point at a paragraph, picture or walkthrough (on a phone, tap it) and click the <b>+</b> beside it.</li>
         <li>Choose any buttons that fit, like “This clicked for me” or “Confusing / lost me here.” Add a note if you like, then click <b>Save</b>. Comment on as many things as you want.</li>
         <li>When you’ve finished the chapter, check <b>Accuracy</b>, <b>Pedagogy</b> or both, and click <b>I’ve reviewed this chapter</b>. That adds you to the counts in the table.</li>
       </ol></section>`;
   }
 
-  // People subscribe to one GitHub issue. Chelsea comments on it when a chapter is released, and GitHub notifies them.
+  // People subscribe to one Github issue. Chelsea comments on it when a chapter is released, and Github notifies them.
   // REVIEW_NEWS_ISSUE in assets/questions.js is the issue's number. Until it's filled in, the box shows only on this computer.
   function signupBox() {
     const n = window.REVIEW_NEWS_ISSUE;
     if (!n && !LOCAL) return '';
     return `<section class="signup"><h2>Hear about new chapters</h2>
-      <p>I’m releasing chapters for review one at a time. To hear when there’s a new one, click the button below, then click <b>Subscribe</b> on the GitHub page that opens. GitHub will notify you each time, by email if that’s how your notifications are set up. You can unsubscribe there at any time.</p>
-      <p>${n ? `<a class="btn primary" href="https://github.com/chelseatroy/algorithms-frame-by-frame/issues/${n}" target="_blank" rel="noopener">Get notified on GitHub ↗</a>` : '<button type="button" class="btn primary" disabled>Get notified on GitHub ↗</button>'}</p>
-      ${n ? '' : '<p class="small"><b>Not connected yet.</b> This box is hidden on the live site until the GitHub issue exists.</p>'}
+      <p>I’m releasing chapters for review one at a time. To hear when there’s a new one, click the button below, then click <b>Subscribe</b> on the Github page that opens. Github will notify you each time, by email if that’s how your notifications are set up. You can unsubscribe there at any time.</p>
+      <p>${n ? `<a class="btn primary" href="https://github.com/chelseatroy/algorithms-frame-by-frame/issues/${n}" target="_blank" rel="noopener">Get notified on Github ↗</a>` : '<button type="button" class="btn primary" disabled>Get notified on Github ↗</button>'}</p>
+      ${n ? '' : '<p class="small"><b>Not connected yet.</b> This box is hidden on the live site until the Github issue exists.</p>'}
     </section>`;
   }
 
@@ -217,7 +217,7 @@
         `${who ? `<span class="who">${who}</span>` : ''}</td><td>${pill(c)}${owner() && READY.has(c.slug) ? releaseButton(c.slug) : ''}</td>${count('reviewers')}${count('accuracy')}${count('pedagogy')}</tr>`;
     };
     return `<div class="page wide status-page"><h1>Review Status</h1>
-      <p class="lede">${LOCAL ? 'Statuses load on the live site. On this computer, every chapter is open.' : `${out} of ${all.length} chapters ${out === 1 ? 'is' : 'are'} ready for review. The rest are drafts, and will open here as they’re finished.`}</p>
+      <p class="lede">${LOCAL ? 'Statuses load on the live site. On this computer, every chapter is open.' : `${out} of ${all.length} chapters ${out === 1 ? 'is' : 'are'} ready for review. The rest are drafts; they'll open here as they’re finished.`}</p>
       ${status.failed && !LOCAL ? '<p class="note">The server that keeps the review counts isn’t answering, so this page may be out of date.</p>' : ''}
       ${welcomeNote()}
       ${howReviewWorks()}
@@ -310,7 +310,7 @@
       </ul>
       <p>You can quote my stuff and then sell it (multiple people do it), but when you do, please credit me, and your work automatically can also be remixed and sold.</p>
       <p>One exception: two chapters use data that other people put together. They’re the food prices and nutrients in <a href="#linear-programming">Linear Programming</a> and the map of deaths and pumps in <a href="#geometry">Computational Geometry</a>. My license doesn’t cover that data. It keeps its own terms, so check those before you reuse it.</p>
-      <p>The exact version is CC BY-SA 4.0. The <a href="https://github.com/chelseatroy/algorithms-frame-by-frame/blob/main/LICENSE">full legal text</a> is on GitHub.</p>
+      <p>The exact version is CC BY-SA 4.0. The <a href="https://github.com/chelseatroy/algorithms-frame-by-frame/blob/main/LICENSE">full legal text</a> is on Github.</p>
     </div>`,
   };
 

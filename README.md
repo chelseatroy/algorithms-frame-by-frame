@@ -9,7 +9,7 @@ predict-then-check cards, quizzes, and Python that runs in the browser.
 
 ## How it's built
 
-- `docs/` is the site. GitHub Pages builds it with Jekyll on every push to `main` (`.github/workflows/pages.yml`).
+- `docs/` is the site. Github Pages builds it with Jekyll on every push to `main` (`.github/workflows/pages.yml`).
 - Preview locally: `cd docs && python3 -m http.server 8765`, then open http://localhost:8765/.
 - `tools/shoot.mjs` takes screenshots, `tools/pycheck.mjs` runs every Python cell, and `tools/quizcheck.mjs` clicks every quiz option. They need Playwright.
 
