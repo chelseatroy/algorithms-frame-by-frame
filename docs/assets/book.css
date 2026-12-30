@@ -80,8 +80,8 @@ h3 { font-size: 19px; margin: 1.6em 0 0.4em; }
 .strip { background: var(--strip); color: var(--on-strip); position: sticky; top: 0; z-index: 20; }
 .strip .bar { max-width: 1320px; margin: 0 auto; padding: 10px max(2.5vw, 16px); display: flex; gap: 8px 20px; align-items: center; flex-wrap: wrap; }
 .strip .brand { font: 600 19px/1.2 var(--display); color: inherit; text-decoration: none; display: flex; gap: 10px; align-items: center; }
-.strip .brand svg { flex: none; }
-.strip .sub { opacity: 0.82; font-size: 14px; }
+.logo { display: flex; gap: 4px; flex: none; }
+.logo svg { display: block; }
 .strip .toc-toggle { margin-left: auto; display: none; }
 .strip button { font: 600 14px var(--body); color: var(--strip); background: #fff; border: 0; border-radius: 8px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
 
@@ -347,7 +347,7 @@ pre.code { font: 13.5px/1.55 var(--mono); background: var(--code-bg); border-rad
   .walk-controls .keys { display: none; }
 }
 @media (max-width: 600px) {
-  .strip .sub { display: none; }
+  .logo svg:not(.keep) { display: none; } /* one frame on a phone, the same one as the tab icon */
   .pager { grid-template-columns: minmax(0, 1fr); }
   .pager .next { grid-column: 1; }
 }
